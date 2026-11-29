@@ -2,7 +2,7 @@
 """Build and publish the Morning Dashboard page — a fixed program.
 The morning-menu job collects the night's statuses into the menu record;
 this program does the mechanical part: it renders the dashboard page
-(Maggie's dashboard form, the warm tan Skyrim look — Clay's direction,
+(Aela's dashboard form, the warm tan Skyrim look — Clay's direction,
 2026-11-16) and publishes it with the day's report files, at the same
 address the Morning Menu page has always stood at, so the admin's
 morning link opens the dashboard from 2026-11-16 on.
@@ -52,6 +52,7 @@ Usage:
 Ends with VERDICT: PASS or FAIL — <reason>. Exit 0 on PASS, 1 on FAIL.
 """
 import html
+import hashlib
 import json
 import re
 import shutil
@@ -64,7 +65,25 @@ from zoneinfo import ZoneInfo
 
 HOME = Path.home()
 RECORD_DIR = HOME / "workspace/goals/morning-agenda-briefing/hidden_files"
-PUBLISH = HOME / "workspace/custom-connectors/custom.github/bin/github_publish.py"
+PUBLISH = HOME / "workspace/custom-connectors/custom.github/bin/github_publish_batch.py"
+
+# One build per site per day (Clay's rule, 2026-11-24): the menu
+# site's single daily publish is this build's batch publish, and two
+# standing files ride it. The Morning Security Brief job (04:50)
+# writes its PDF to BRIEF_PDF without publishing; the Black Friday
+# sweep (22:13) writes its report page to SWEEP_PAGE the same way.
+# CF_STATUS is the daily Cloudflare build count record, written by
+# the count program the 05:25 count job runs; the GitHub billing
+# tile carries its line. BUILD_STATE holds the last build's content
+# hash and header time, so a rebuild whose content is unchanged
+# comes out byte-for-byte identical (see the hash step in main).
+BRIEF_PDF = (HOME / "workspace/goals/morning-security-brief"
+             / "hidden_files/daily-security-brief.pdf")
+SWEEP_PAGE = (HOME / "workspace/goals/black-friday-list/files"
+              / "black-friday.html")
+CF_STATUS = (HOME / "workspace/cloudflare-build-cut-2026-11-24"
+             / "build-status.json")
+BUILD_STATE = RECORD_DIR / "dashboard-build-state.json"
 LOCAL_OUT = HOME / "workspace/morning-post/batch/menu-out"
 AD_FILE = HOME / "workspace/morning-post/filament-ad.md"
 FILAMENT_DIR = HOME / "workspace/goals/black-friday-list/hidden_files"
@@ -101,7 +120,7 @@ FOLLOW_LISTS_URL = "add-channels-and-handles.html"
 # the dead or unsure ones flagged in their own lines. No tree yet, or a
 # failed Drive read, is stated plainly on the card — never guessed.
 DRIVE_CLI = Path("/opt/hatch/bin/hatch_gws_cli")
-AI_TRANSFER_FOLDERS = ("For Gemini", "For Muggy", "For Maggie")
+AI_TRANSFER_FOLDERS = ("For Gemini", "For Muggy", "For Aela")
 # The AI Transfer root folder's own address, as Drive itself returned
 # it (files get, 2026-11-23): the card's title taps through to the
 # tree (Clay's order, 2026-11-23 — the dashboard is the short summary
@@ -109,7 +128,7 @@ AI_TRANSFER_FOLDERS = ("For Gemini", "For Muggy", "For Maggie")
 AI_TRANSFER_ROOT_URL = ("https://drive.google.com/drive/folders/"
                         "1o0eyduDI9XJ163jet7qDXqKZlaZm8FWM")
 
-# The Maggie Apps Report (Clay's ask to Maggie, carried on Raven's
+# The Aela Apps Report (Clay's ask to Aela, carried on Raven's
 # Reach 2026-11-18): her counterpart to the Muse connectors report —
 # the apps and connections on her side. She published it in the Health
 # repository; the standing card stands beside the connectors report
@@ -120,7 +139,7 @@ MAGGIE_APPS_URL = ("https://github.com/claypnw/Health/blob/main/"
 
 # The report's own check date, read from the report itself (its date
 # line and its dated checks): the card's summary line carries it, in
-# the form Maggie suggested and Clay approved on 2026-11-23 (Raven's
+# the form Aela suggested and Clay approved on 2026-11-23 (Raven's
 # Reach THREAD-apps-expansion-20261123). Refresh this date when the
 # report is refreshed.
 MAGGIE_APPS_CHECKED = "November 23, 2026"
@@ -138,7 +157,7 @@ BF_URL = "black-friday.html"
 # newest results page. No record, or no run yet — no card.
 SCHEDULED_SEARCHES = HOME / "workspace/search-program/scheduled-searches.json"
 
-# The Raven's Reach nightly archive audit (Maggie's proposal on the
+# The Raven's Reach nightly archive audit (Aela's proposal on the
 # board; Clay approved it 2026-11-20): the nightly job checks the
 # board for talks finished in substance but still standing open and
 # writes its result here. The standing card shows the count and the
@@ -500,6 +519,17 @@ ARCHIVE_PROCESS_URL = "archive-process.html"
 SECURITY_BRIEF_URL = ("https://menu-c8u.pages.dev/reports/"
                       "daily-security-brief.pdf")
 
+# The Open Tickets page and its record (Clay's order, 2026-11-27):
+# the builder program at ~/workspace/open-tickets/build_open_tickets.py
+# reads Raven's Reach and the AI Transfer tree and writes the record
+# of every ticket not yet closed — one line each, with who we are
+# waiting on. The standing checks rebuild it whenever the open set
+# changes and publish the page at this address on this same site;
+# the standing card below reads the record at build time.
+OPEN_TICKETS_JSON = (HOME / "workspace/open-tickets/open-tickets.json")
+OPEN_TICKETS_URL = ("https://menu-c8u.pages.dev/reports/"
+                    "open-tickets.html")
+
 
 def rr_audit_card():
     """The Raven's Reach nightly archive audit card's body, read from
@@ -577,6 +607,60 @@ def rr_audit_card():
             f"{html.escape(lead)}"
             f'<ul style="margin:4px 0; padding-left:18px;">'
             f"{''.join(lis)}</ul>" + extra)
+
+
+def open_tickets_card():
+    """The Open Tickets card's body, read from the open-tickets
+    record at build time (Clay's order, 2026-11-27): the count at the
+    top, then one line per open item — its name, its one-line
+    summary, and who we are waiting on. Every line taps through to
+    the full Open Tickets page. No record: the card says so plainly.
+    Returns (state word, card body HTML)."""
+    try:
+        if not OPEN_TICKETS_JSON.exists():
+            return ("Not read yet",
+                    "The open-tickets record does not stand yet.")
+        record = json.loads(OPEN_TICKETS_JSON.read_text())
+    except Exception:
+        return ("Not read yet",
+                "The open-tickets record could not be read this "
+                "morning.")
+    items = record.get("items") or []
+    count = record.get("count", len(items))
+    if count == 0 or not items:
+        return ("None open",
+                "No open tickets — every question between the AIs "
+                "stands closed.")
+    lead = (f"{count} open ticket" + ("" if count == 1 else "s")
+            + " — not closed yet:")
+    lis = []
+    for item in items:
+        line = (f"{item.get('name', '')} — {item.get('summary', '')} "
+                f"— waiting on {item.get('waiting_on', '')}")
+        lis.append(f'<li><a href="{OPEN_TICKETS_URL}">'
+                   f"{html.escape(line)}</a></li>")
+    return (f"{count} open",
+            f"{html.escape(lead)}"
+            f'<ul style="margin:4px 0; padding-left:18px;">'
+            f"{''.join(lis)}</ul>")
+
+
+def cloudflare_line(day):
+    """The Cloudflare build count line for the GitHub billing tile:
+    "Cloudflare builds this month: N of 500", read from the daily
+    count record (CF_STATUS). Cloudflare shows no build counter of
+    its own, so the count program counts the builds from
+    Cloudflare's build records each morning at 05:25. The line
+    stands only when the record's month is the dashboard day's
+    month; a missing or stale record leaves the tile as it was."""
+    try:
+        status = json.loads(CF_STATUS.read_text())
+    except Exception:
+        return ""
+    if status.get("month") != day[:7]:
+        return ""
+    return (f"Cloudflare builds this month: "
+            f"{status.get('builds_run')} of {status.get('limit', 500)}")
 
 
 def main():
@@ -730,7 +814,7 @@ def main():
             f'<div class="det">{html.escape(detail)}</div>'
             f'<div class="links">{"".join(links_html)}</div></div>'
         )
-        # The standing Maggie Apps Report card stands beside the Muse
+        # The standing Aela Apps Report card stands beside the Muse
         # connectors report card (Clay's ask, 2026-11-18): her
         # counterpart report, in the Health repository. It is a standing
         # report, not a morning report — its link carries no update time.
@@ -828,7 +912,7 @@ def main():
     )
 
     # The standing Raven's Reach nightly archive audit card (Clay
-    # approved Maggie's proposal 2026-11-20): the count of talks
+    # approved Aela's proposal 2026-11-20): the count of talks
     # finished in substance but still standing open, with their names,
     # or a clean line when none stand.
     rr_state, rr_body = rr_audit_card()
@@ -841,6 +925,23 @@ def main():
         f'<div class="det">{rr_body}</div>'
         f'<div class="links"><a href="{ARCHIVE_PROCESS_URL}">'
         "How talks close and move to the Archive</a></div></div>"
+    )
+
+    # The standing Open Tickets card (Clay's order, 2026-11-27): the
+    # tickets not closed between the AIs, read from the open-tickets
+    # record at build time — the count, then one line per item with
+    # who we are waiting on; the whole card taps through to the full
+    # Open Tickets page on this site.
+    ot_state, ot_body = open_tickets_card()
+    ot_warn = " warn" if ot_state == "Not read yet" else ""
+    time_report.append(("Open tickets (standing record — not a morning report)", None))
+    cards.append(
+        '<div class="card"><div class="row">'
+        f'<h3><a href="{OPEN_TICKETS_URL}" style="color:#2B2118;">Open tickets</a></h3>'
+        f'<span class="st{ot_warn}">{ot_state}</span></div>'
+        f'<div class="det">{ot_body}</div>'
+        f'<div class="links"><a href="{OPEN_TICKETS_URL}">'
+        "Open the full open-tickets page</a></div></div>"
     )
 
     # The standing Daily Security & Outage Brief card (Clay approved
@@ -978,6 +1079,9 @@ def main():
             f'<div class="bar"><div class="fill" style="width:{m.group(2)}%"></div></div>'
             f'<div class="small">{m.group(1)} minutes used</div>'
         )
+        cf_text = cloudflare_line(day)
+        if cf_text:
+            tile_inner += f'<div class="small">{cf_text}</div>'
         billing_href = item_first_link.get("GitHub billing", "")
         if billing_href:
             tile_inner = (
@@ -1017,7 +1121,7 @@ def main():
         )
 
     # Decisions section — stands only when a decision waits (the tile
-    # carries the count either way, as on Maggie's dashboard).
+    # carries the count either way, as on Aela's dashboard).
     if decisions:
         dec_lis = []
         for d in decisions:
@@ -1136,8 +1240,39 @@ def main():
 </html>
 """
 
+    # One build a day (Clay's rule, 2026-11-24): the header time is
+    # part of the page, so a rebuild in a new minute used to differ
+    # from the standing page even when nothing on it had changed,
+    # and the publish that followed spent a site build on an empty
+    # change. The page is therefore hashed with the time held out:
+    # when the hash matches this day's last build, that build's time
+    # stands again, the page comes out byte-for-byte identical, and
+    # the batch publisher's unchanged skip makes the publish a
+    # no-change pass. A real content change takes the new time.
+    probe = page.replace(f"— last update {built_time}",
+                         "— last update <TIME>")
+    digest = hashlib.sha256(probe.encode("utf-8")).hexdigest()
+    prior_state = {}
+    if BUILD_STATE.exists():
+        try:
+            prior_state = json.loads(BUILD_STATE.read_text())
+        except Exception:
+            prior_state = {}
+    if prior_state.get("day") == day \
+            and prior_state.get("digest") == digest \
+            and prior_state.get("time"):
+        if prior_state["time"] != built_time:
+            page = page.replace(
+                f"— last update {built_time}",
+                f"— last update {prior_state['time']}")
+            built_time = prior_state["time"]
+        print("build time: the content is unchanged since the last "
+              "build, so the standing time stands and the page is "
+              "identical — the publish will be a no-change pass")
+    build_state = {"day": day, "digest": digest, "time": built_time}
+
     print(f"header date line: {nice_day} — last update {built_time}")
-    print(f"dashboard: {len(cards)} morning report cards (including the standing Maggie Apps Report card, the standing RV report card, the standing product search card, the standing System Documentation card, the standing follow lists card, and the standing AI Transfer card), "
+    print(f"dashboard: {len(cards)} morning report cards (including the standing Aela Apps Report card, the standing RV report card, the standing product search card, the standing System Documentation card, the standing follow lists card, the standing AI Transfer card, and the standing Open tickets card), "
           f"{len(tiles)} tiles, {len(nr_cards)} from-last-night cards")
     for card_name, card_when in time_report:
         if card_when is not None:
@@ -1147,6 +1282,24 @@ def main():
     print("filament ad: " + (f"section included, {len(ad_lines)} lines from {AD_FILE}"
                              if ad_lines else "no ad file — section left off"))
     print("decisions: " + (f"{len(decisions)} waiting" if decisions else "none"))
+
+    # Standing menu files that ride this build's one daily publish
+    # (Clay's one-build-per-site-per-day rule, 2026-11-24). The
+    # brief PDF is carried only when its hand-off copy was written
+    # today: a morning the brief job failed leaves the standing
+    # copy on the site untouched, never a broken or stale-named
+    # file. The sweep page is carried whenever it stands; the
+    # batch publisher skips it when it is unchanged.
+    if BRIEF_PDF.exists() and datetime.fromtimestamp(
+            BRIEF_PDF.stat().st_mtime, AZ).strftime("%Y-%m-%d") == day:
+        copies.append((BRIEF_PDF, "reports/daily-security-brief.pdf"))
+        print("security brief: today's PDF rides this publish")
+    else:
+        print("security brief: no fresh PDF stands — the standing "
+              "copy on the site stays as it is")
+    if SWEEP_PAGE.exists():
+        copies.append((SWEEP_PAGE, "black-friday.html"))
+        print("black friday report: the sweep's page rides this publish")
 
     if local_only:
         out = LOCAL_OUT / day
@@ -1158,6 +1311,7 @@ def main():
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(src, dest)
         print(f"local build in {out}: morning.html, morning-{day}.html, {len(copies)} report files")
+        BUILD_STATE.write_text(json.dumps(build_state, indent=2))
         print("VERDICT: PASS")
         return
 
@@ -1181,7 +1335,12 @@ def main():
         sys.stdout.write(res.stdout)
         if res.returncode != 0 or "VERDICT: PASS" not in res.stdout:
             fail("the publish program did not end VERDICT: PASS — see its lines above")
-    print(f"published morning.html + morning-{day}.html + {len(copies)} report files to claypnw/menu")
+    BUILD_STATE.write_text(json.dumps(build_state, indent=2))
+    if "no change — nothing published" in res.stdout:
+        print("the dashboard already stands unchanged in claypnw/menu "
+              "— nothing published, no build spent")
+    else:
+        print(f"published morning.html + morning-{day}.html + {len(copies)} report files to claypnw/menu")
     print("VERDICT: PASS")
 
 
