@@ -1,0 +1,15 @@
+START: family-photo-access-count run 2026-12-02 (Arizona time) — counting yesterday 2026-12-01
+Source check: Google Drive folder "Family Photo Sign-in Records" (folder id returned by Drive search), listed in full — files present: signin-2026-10-21.json only. No signin-2026-12-01.json file present. A Drive-wide name search for signin-2026-12-01.json returned no files. Drive status: connected (searches returned normally).
+Counts as read, from the file only: no record file for 2026-12-01 exists, so no counts can be read — yesterday is recorded as absent, never as zeros.
+- total tries: no record
+- grants: no record
+- contributor grants: no record
+- viewer grants: no record
+- not granted: no record
+- grants by device kind: no record
+- grants by place as the record carries it: no record
+Store check before writing: ~/workspace/family-photo-site/access-counts/daily-counts.csv held header plus lines for 2026-10-21 through 2026-11-30 (2026-11-30 reading "2026-11-30,no record"); no line for 2026-12-01 was present.
+Store line as written:
+2026-12-01,no record
+Store read-back after writing: header plus 2026-10-21 line unchanged, plus "no record" lines for 2026-10-22 through 2026-11-30 unchanged, plus exactly one line for 2026-12-01 reading "2026-12-01,no record" — verified by read-back (grep count for 2026-12-01 = 1).
+VERDICT: PASS

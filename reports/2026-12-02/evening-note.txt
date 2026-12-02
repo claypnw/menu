@@ -1,0 +1,16 @@
+TIE: progress-only
+Evening note — Tuesday, December 1, 2026
+1. The Payson Morning Scroll for today — the daily paper — was published and checked live, with its recordings in place: https://morning-scroll-53x.pages.dev/edition-2026-12-01.html
+2. The morning menu page — the page that lists the day's pages — was published, with 6 items on it and no choice waiting on you: https://menu-c8u.pages.dev/morning.html
+3. My Daily Review for today — the page of news stories with listen buttons — was made, with 20 stories across 7 subjects: https://claypnw.github.io/my-daily-review/
+4. The Steward's Ledger, Edition 51 — the daily record of town and council work — was made and checked live: https://morning-scroll-53x.pages.dev/stewards-ledger-2026-12-01.html
+5. The yard and estate sales sheets for today — the lists of local sales — were made, with no sales that fit the rules today, and a second check found no new sales: https://morning-scroll-53x.pages.dev/payson-yard-estate-sales-today.pdf
+6. The Gilded Pages health care list — the list of health care places — gained 7 new entries for Prescott and Prescott Valley, and 8 new names joined the list: https://claypnw.github.io/gilded-pages/
+7. The Muse connectors report — the sheet that lists every connector and whether it is in use — was updated, with 210 connectors on it and 1 new one today: https://docs.google.com/spreadsheets/d/1pGHJRfGREGoPCgHGpMFamBjKqZLDzfoQ5sWOjX9_UMA/edit
+8. The AI stories podcast — the recording made from the AI community check — was made from the November 30 check, with 22 stories, in 3 parts.
+9. The AI community learning check — the check of what people say about Muse in public groups — was done, with 1 useful find folded in and 1 topic updated: https://claypnw.github.io/report-on-muse-ai-communities/
+10. The Morning Security Brief for today — the daily brief on safety, outages, and job logs — was made, with 2 pages: https://menu-c8u.pages.dev/reports/daily-security-brief.pdf
+11. The Class C motorhome search — the search for a Class C motorhome under 30 feet — gained 3 new listings, numbers 63, 64, and 65, with 65 listings in all: https://class-c-motorhome-search.pages.dev/
+12. The one-time jobs procedure draft — the written plan for where one-time jobs live and how they are kept — was finished as a draft, with a readable copy made for review.
+13. The Google One final check — the check of whether any other plan beats the current one — was finished: nothing beat Google AI Pro with 5 TB at $199.99 a year.
+✅
