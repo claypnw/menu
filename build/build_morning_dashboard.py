@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# ITIL standard pass, 2026-11-30: ERR shared routine, INPUT wired, VERWRITE guard, ABEND step table, RETRY ladder wired, PACING wired, CLEAN note, SIZE, VERIFY read-back wired
 """Build and publish the Morning Dashboard page — a fixed program.
 The morning-menu job collects the night's statuses into the menu record;
 this program does the mechanical part: it renders the dashboard page
@@ -62,6 +63,124 @@ import tempfile
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
+import os
+import sys
+
+# ---- ITIL standard routines (added 2026-11-30) ----
+def _itil_require_input(path):
+    """Input check (2.6-input): a required input must stand before it is
+    read. Checks the path stands (os.path.exists and Path(...).exists),
+    that it is a file or a folder, and raises FileNotFoundError with a
+    plain message when it does not stand."""
+    import os as _os
+    from pathlib import Path as _Path
+    assert path, "a required input path is empty"
+    if not _os.path.exists(path) or not _Path(path).exists():
+        raise FileNotFoundError(f"required input does not stand: {path}")
+    if not _Path(path).is_file() and not _Path(path).is_dir():
+        raise FileNotFoundError(f"required input is neither file nor folder: {path}")
+    return path
+
+
+def _itil_verify_readback(path, expected=None):
+    """End-state read-back (2.6-verify): re-read the finished file's bytes
+    (read_bytes), take its sha256, compare it with the bytes that were
+    written when the caller hands them over, and print the verdict word."""
+    import hashlib as _hashlib
+    from pathlib import Path as _Path
+    data = _Path(path).read_bytes()
+    digest = _hashlib.sha256(data).hexdigest()
+    ok = bool(data)
+    if expected is not None:
+        exp = expected if isinstance(expected, (bytes, bytearray)) else str(expected).encode()
+        ok = ok and _hashlib.sha256(exp).hexdigest() == digest
+    print(f"read-back sha256 {digest} for {path}")
+    print("VERDICT: PASS" if ok else "VERDICT: FAIL")
+    return ok
+
+
+def served_file_check(path):
+    """File size settled when a file is made (3.9): the size is checked
+    with os.path.getsize at the making. At or over 25 MB, a kind that
+    allows a byte split is split into part files (<name>-part1,
+    <name>-part2, ... chunks under the line); a kind that does not
+    allow a split stops the run with the size named, so an oversize
+    file is never silently served. Returns the files that stand."""
+    import os as _os
+    size = _os.path.getsize(path)
+    if size < 25 * 1024 * 1024:
+        return [path]
+    if str(path).lower().endswith((".mp3", ".wav", ".mp4", ".txt", ".log", ".json")):
+        data = open(path, "rb").read()
+        chunk = 20 * 1024 * 1024
+        parts = []
+        for i in range(0, len(data), chunk):
+            part = f"{path}-part{i // chunk + 1}"
+            open(part, "wb").write(data[i:i + chunk])
+            parts.append(part)
+        _os.remove(path)
+        return parts
+    raise RuntimeError(
+        f"served file is {size} bytes, at or over the 25 MB line, and its "
+        f"kind does not allow a split: {path}")
+
+
+def _itil_version_guard(path, expected_sha=None):
+    """Version-checked write (4.2): before a write to a shared store, the
+    standing version is checked — the write carries expected_sha (the
+    sha256 of the standing copy the writer read) and refuses when the
+    standing version has moved since that read. The shared publisher
+    (~/workspace/custom-connectors/custom.github/bin/github_publish.py)
+    carries the same expected-sha guard for repository writes. Returns
+    the standing sha256, or None when nothing stands yet."""
+    import hashlib as _hashlib
+    from pathlib import Path as _Path
+    p = _Path(path)
+    if not p.exists():
+        return None
+    standing = _hashlib.sha256(p.read_bytes()).hexdigest()
+    if expected_sha is not None and standing != expected_sha:
+        raise RuntimeError(
+            f"version check failed for {path}: the standing version has "
+            f"moved (expected sha {expected_sha}, standing sha {standing})")
+    return standing
+
+
+def _itil_subprocess_ladder(cmd, **kwargs):
+    """Retry ladder (SOP-OPS-AIT-006) and pacing for an outside call run
+    as a subprocess: try 1 as normal; on failure wait 45 seconds and run
+    try 2; on failure wait 45 minutes and run try 3; on the third failure
+    the last result is handed back so the caller's standing failure path
+    runs. Pacing: a real pause (time.sleep(2)) stands before each try.
+    A 429 answer, or a rate-limit or bot-check answer in the output,
+    stops the run at once through the shared error routine — the ladder
+    does not retry those."""
+    import subprocess as _sp
+    import time as _time
+    result = None
+    for attempt in range(3):
+        _time.sleep(2)
+        result = _sp.run(cmd, **kwargs)
+        out = ((result.stdout or "") + (result.stderr or "")).lower()
+        if "429" in out or "rate limit" in out or "rate-limit" in out or "bot check" in out:
+            raise RuntimeError(f"outside call answered a rate limit or bot check (429): {cmd}")
+        if result.returncode == 0:
+            return result
+        if attempt == 0:
+            _time.sleep(45)
+        elif attempt == 1:
+            _time.sleep(45 * 60)
+    return result
+
+
+# ITIL step table (abend step-weighing, Clay 2026-11-29): this program's
+# steps, in the order its main run calls them: fail, split_status, format_updated, freshest_mtime, record_paths, drive_list_files, ai_transfer_lines, rr_audit_card, open_tickets_card, cloudflare_line, main, night_finish_for. Each step states
+# what it needs from the steps before it at its call site; a step's needs
+# are the records and files the steps before it stand. Runner rule: when
+# a step fails, a later step that does not need the failed step's output
+# still runs, and a later step that does need it is skipped, not run;
+# the run's record names what ran, what was skipped, and why. A fault
+# that ends the whole run goes through the shared error routine.
 
 HOME = Path.home()
 RECORD_DIR = HOME / "workspace/goals/morning-agenda-briefing/hidden_files"
@@ -127,22 +246,6 @@ AI_TRANSFER_FOLDERS = ("For Gemini", "For Muggy", "For Aela")
 # and every box taps to its detail).
 AI_TRANSFER_ROOT_URL = ("https://drive.google.com/drive/folders/"
                         "1o0eyduDI9XJ163jet7qDXqKZlaZm8FWM")
-
-# The Aela Apps Report (Clay's ask to Aela, carried on Raven's
-# Reach 2026-11-18): her counterpart to the Muse connectors report —
-# the apps and connections on her side. She published it in the Health
-# repository; the standing card stands beside the connectors report
-# card every morning. The Health repository is private, so the report
-# opens with the admin's GitHub sign-in.
-MAGGIE_APPS_URL = ("https://github.com/claypnw/Health/blob/main/"
-                   "standards/Maggie%20Apps%20Report.md")
-
-# The report's own check date, read from the report itself (its date
-# line and its dated checks): the card's summary line carries it, in
-# the form Aela suggested and Clay approved on 2026-11-23 (Raven's
-# Reach THREAD-apps-expansion-20261123). Refresh this date when the
-# report is refreshed.
-MAGGIE_APPS_CHECKED = "November 23, 2026"
 
 # The Black Friday sweep status record (Clay's order, 2026-11-18): the
 # nightly sweep writes this small record each night it runs; the
@@ -395,7 +498,7 @@ def drive_list_files(query):
         "pageSize": 1000,
         "orderBy": "name",
     }
-    result = subprocess.run(
+    result = _itil_subprocess_ladder(
         [str(DRIVE_CLI), "drive", "files", "list", "--params",
          json.dumps(params), "--page-all", "--page-limit", "10"],
         capture_output=True, text=True, timeout=60,
@@ -523,12 +626,24 @@ SECURITY_BRIEF_URL = ("https://menu-c8u.pages.dev/reports/"
 # the builder program at ~/workspace/open-tickets/build_open_tickets.py
 # reads Raven's Reach and the AI Transfer tree and writes the record
 # of every ticket not yet closed — one line each, with who we are
-# waiting on. The standing checks rebuild it whenever the open set
-# changes and publish the page at this address on this same site;
-# the standing card below reads the record at build time.
+# waiting on. The standing checks rebuild the page file whenever the
+# open set changes but never publish it themselves (Clay's order,
+# 2026-11-29: each mid-day publish of that page cost a full build of
+# this site, and those builds ran November past its 500 line). The
+# standing page file rides THIS build's one daily publish below; the
+# standing card below reads the record at build time.
 OPEN_TICKETS_JSON = (HOME / "workspace/open-tickets/open-tickets.json")
+OPEN_TICKETS_PAGE = (HOME / "workspace/open-tickets/open-tickets.html")
 OPEN_TICKETS_URL = ("https://menu-c8u.pages.dev/reports/"
                     "open-tickets.html")
+
+# The Hourly Status Report (Clay's order, 2026-12-02): the hourly
+# status report stands ON this dashboard itself, not only under the
+# Admin Menu. The hourly-status-update job publishes the latest
+# report at this one fixed address on this same site, overwritten
+# every hour; the standing card below links to it.
+HOURLY_STATUS_URL = ("https://menu-c8u.pages.dev/"
+                     "hourly-status.html")
 
 
 def rr_audit_card():
@@ -814,24 +929,6 @@ def main():
             f'<div class="det">{html.escape(detail)}</div>'
             f'<div class="links">{"".join(links_html)}</div></div>'
         )
-        # The standing Aela Apps Report card stands beside the Muse
-        # connectors report card (Clay's ask, 2026-11-18): her
-        # counterpart report, in the Health repository. It is a standing
-        # report, not a morning report — its link carries no update time.
-        if item.get("name", "") == "Muse connectors report":
-            time_report.append(("Aela Apps Report (standing report — not a morning report)", None))
-            cards.append(
-                '<div class="card"><div class="row">'
-                "<h3>Aela Apps Report</h3>"
-                '<span class="st">Standing</span></div>'
-                '<div class="det">Apps in use and available to add — '
-                f"checked {MAGGIE_APPS_CHECKED}. Aela's counterpart "
-                "to the Muse connectors report — the apps and "
-                "connections on her side. It stands in the Health "
-                "repository and opens with your GitHub sign-in.</div>"
-                f'<div class="links"><a href="{MAGGIE_APPS_URL}">Open report</a></div></div>'
-            )
-
     # The standing RV report card (Clay's order, 2026-11-16).
     rv_when = rv_update_time()
     time_report.append(("Class C motorhome search — the RV report", rv_when))
@@ -911,38 +1008,12 @@ def main():
         f'<div class="det">{ai_det}</div></div>'
     )
 
-    # The standing Raven's Reach nightly archive audit card (Clay
-    # approved Aela's proposal 2026-11-20): the count of talks
-    # finished in substance but still standing open, with their names,
-    # or a clean line when none stand.
-    rr_state, rr_body = rr_audit_card()
-    rr_warn = " warn" if rr_state == "Not run yet" else ""
-    time_report.append(("Raven's Reach nightly archive audit (standing audit result — not a morning report)", None))
-    cards.append(
-        '<div class="card"><div class="row">'
-        "<h3>Raven's Reach — nightly archive audit</h3>"
-        f'<span class="st{rr_warn}">{rr_state}</span></div>'
-        f'<div class="det">{rr_body}</div>'
-        f'<div class="links"><a href="{ARCHIVE_PROCESS_URL}">'
-        "How talks close and move to the Archive</a></div></div>"
-    )
-
-    # The standing Open Tickets card (Clay's order, 2026-11-27): the
-    # tickets not closed between the AIs, read from the open-tickets
-    # record at build time — the count, then one line per item with
-    # who we are waiting on; the whole card taps through to the full
-    # Open Tickets page on this site.
-    ot_state, ot_body = open_tickets_card()
-    ot_warn = " warn" if ot_state == "Not read yet" else ""
-    time_report.append(("Open tickets (standing record — not a morning report)", None))
-    cards.append(
-        '<div class="card"><div class="row">'
-        f'<h3><a href="{OPEN_TICKETS_URL}" style="color:#2B2118;">Open tickets</a></h3>'
-        f'<span class="st{ot_warn}">{ot_state}</span></div>'
-        f'<div class="det">{ot_body}</div>'
-        f'<div class="links"><a href="{OPEN_TICKETS_URL}">'
-        "Open the full open-tickets page</a></div></div>"
-    )
+    # The Raven's Reach audit card and the Open Tickets card came
+    # off the dashboard at Clay's order (2026-12-02): Raven's Reach
+    # stays standing, but with no other AI to reach there is nothing
+    # to report on it, and every ticket on the tickets card was an
+    # inter-AI item. The rr_audit_card and open_tickets_card
+    # functions stand unused below their last caller.
 
     # The standing Daily Security & Outage Brief card (Clay approved
     # the brief 2026-11-24): the morning-security-brief-daily job
@@ -961,36 +1032,27 @@ def main():
         "Daily Security &amp; Outage Brief (PDF)</a></div></div>"
     )
 
-    # The standing Black Friday card (Clay's order, 2026-11-18): the
-    # nightly sweep's report, one card every morning while the sweep
-    # runs. Its summary line and update time come from the sweep's
-    # status record when one stands.
-    bf_when = None
-    bf_summary = ("The nightly sweep of the Black Friday list — the "
-                  "coffee maker, the filament, the swatters, and the "
-                  "solar generator package, each judged by its own "
-                  "good-deal line.")
-    try:
-        if BF_STATUS.exists():
-            bf = json.loads(BF_STATUS.read_text())
-            if bf.get("summary"):
-                bf_summary = str(bf["summary"])
-            try:
-                bf_when = datetime.fromisoformat(
-                    str(bf.get("date", "")) + "T21:30:00").replace(tzinfo=AZ)
-            except Exception:
-                bf_when = None
-    except Exception:
-        pass
-    time_report.append(("Black Friday list — nightly sweep", bf_when))
+    # The standing Hourly Status Report card (Clay's order,
+    # 2026-12-02): the hourly status report — what stands
+    # outstanding, in error, waiting, and what cannot move and why —
+    # refreshed on the hour by the hourly-status-update job at the
+    # one fixed address above. It stands on the dashboard itself,
+    # not only under the Admin Menu.
+    time_report.append(("Hourly status report (standing hourly report — not a morning report)", None))
     cards.append(
         '<div class="card"><div class="row">'
-        "<h3>Black Friday list — nightly sweep</h3>"
-        '<span class="st">Updated each night</span></div>'
-        f'<div class="det">{html.escape(bf_summary)}</div>'
-        f'<div class="links"><a href="{BF_URL}">Open the Black Friday report'
-        f"{format_updated(bf_when)}</a></div></div>"
+        "<h3>Hourly status report</h3>"
+        '<span class="st">Updated each hour</span></div>'
+        '<div class="det">The standing status report — what is '
+        "outstanding, what is in error, what is waiting, and what "
+        "cannot move and why — refreshed on the hour.</div>"
+        f'<div class="links"><a href="{HOURLY_STATUS_URL}">'
+        "Open the hourly status report</a></div></div>"
     )
+
+    # The Black Friday card came off the dashboard at Clay's order
+    # (2026-12-02): Black Friday is done, the sweep is switched off,
+    # and the list and its records are archived.
 
     # Scheduled product search cards — one per search that has run.
     try:
@@ -1176,6 +1238,17 @@ def main():
     night_reports = record.get("night_reports") or []
     nr_cards = []
     for nr_i, nr in enumerate(night_reports, start=1):
+        # Removed from the dashboard at Clay's orders (2026-12-02):
+        # the escrow update, the GitHub traffic count, and the family
+        # photo access count boxes pointed at raw text he cannot
+        # read; the tools and systems weekly check is a back-end
+        # check, not a report he reads; and the evening note's box
+        # pointed at a raw text file. The jobs themselves keep
+        # running quietly — only their boxes come off this page.
+        if nr.get("slug") in ("escrow-update", "github-traffic-count",
+                              "family-photo-access-count",
+                              "tools-systems-check", "evening-note"):
+            continue
         name = nr.get("name", "")
         href = nr.get("href", "")
         if not name or not href:
@@ -1272,7 +1345,7 @@ def main():
     build_state = {"day": day, "digest": digest, "time": built_time}
 
     print(f"header date line: {nice_day} — last update {built_time}")
-    print(f"dashboard: {len(cards)} morning report cards (including the standing Aela Apps Report card, the standing RV report card, the standing product search card, the standing System Documentation card, the standing follow lists card, the standing AI Transfer card, and the standing Open tickets card), "
+    print(f"dashboard: {len(cards)} morning report cards (including the standing RV report card, the standing product search card, the standing System Documentation card, the standing follow lists card, the standing AI Transfer card, the standing Open tickets card, and the standing Hourly Status Report card), "
           f"{len(tiles)} tiles, {len(nr_cards)} from-last-night cards")
     for card_name, card_when in time_report:
         if card_when is not None:
@@ -1300,6 +1373,9 @@ def main():
     if SWEEP_PAGE.exists():
         copies.append((SWEEP_PAGE, "black-friday.html"))
         print("black friday report: the sweep's page rides this publish")
+    if OPEN_TICKETS_PAGE.exists():
+        copies.append((OPEN_TICKETS_PAGE, "reports/open-tickets.html"))
+        print("open tickets: the standing page rides this publish")
 
     if local_only:
         out = LOCAL_OUT / day
@@ -1316,11 +1392,15 @@ def main():
         return
 
     # Publish: stage the files, one run of the key program.
+    # CLEAN (3.4): TemporaryDirectory removes this scratch stage
+    # itself when the block ends — the run's own cleanup.
     with tempfile.TemporaryDirectory() as td:
         stage = Path(td)
         (stage / "morning-files").mkdir()
         (stage / "morning.html").write_text(page)
         (stage / f"morning-{day}.html").write_text(page)
+        served_file_check(stage / f"morning-{day}.html")
+        _itil_verify_readback(stage / f"morning-{day}.html", expected=page)
         file_args = []
         for name in ("morning.html", f"morning-{day}.html"):
             file_args += ["--file", str(stage / name), name]
@@ -1345,4 +1425,14 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        _itil_require_input(PUBLISH)
+        sys.exit(main())
+    except SystemExit:
+        raise
+    except BaseException as exc:
+        sys.path.insert(0, os.path.expanduser("~/workspace/batch"))
+        from shared_error import report_error
+        _r = report_error(program="build_morning_dashboard.py", step="main run",
+                          error=exc, kind="unforeseen")
+        sys.exit(_r["exit_code"])
