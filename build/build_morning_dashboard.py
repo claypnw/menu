@@ -619,7 +619,7 @@ ARCHIVE_PROCESS_URL = "archive-process.html"
 # 2026-11-24): the morning-security-brief-daily job writes each
 # morning's brief as a PDF at this one fixed address on this same
 # site, overwritten every day; the standing card below links to it.
-SECURITY_BRIEF_URL = ("https://menu-c8u.pages.dev/reports/"
+SECURITY_BRIEF_URL = ("https://claypnw.github.io/menu/reports/"
                       "daily-security-brief.pdf")
 
 # The Open Tickets page and its record (Clay's order, 2026-11-27):
@@ -634,7 +634,7 @@ SECURITY_BRIEF_URL = ("https://menu-c8u.pages.dev/reports/"
 # standing card below reads the record at build time.
 OPEN_TICKETS_JSON = (HOME / "workspace/open-tickets/open-tickets.json")
 OPEN_TICKETS_PAGE = (HOME / "workspace/open-tickets/open-tickets.html")
-OPEN_TICKETS_URL = ("https://menu-c8u.pages.dev/reports/"
+OPEN_TICKETS_URL = ("https://claypnw.github.io/menu/reports/"
                     "open-tickets.html")
 
 # The Hourly Status Report (Clay's order, 2026-12-02): the hourly
@@ -642,7 +642,7 @@ OPEN_TICKETS_URL = ("https://menu-c8u.pages.dev/reports/"
 # Admin Menu. The hourly-status-update job publishes the latest
 # report at this one fixed address on this same site, overwritten
 # every hour; the standing card below links to it.
-HOURLY_STATUS_URL = ("https://menu-c8u.pages.dev/"
+HOURLY_STATUS_URL = ("https://claypnw.github.io/menu/"
                      "hourly-status.html")
 
 
