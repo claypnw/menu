@@ -96,10 +96,15 @@
 // this small script points the button at today's edition page once
 // that page answers; if today's is not up yet it tries yesterday's;
 // if neither answers, the button keeps the archive address written
-// in the page, where every edition stands.
+// in the page, where every edition stands. The menu's own name
+// (?from= in the written address) rides along to the edition page,
+// so the paper and the archive can send the reader back to the
+// menu they came from (Clay's order, 2026-12-08).
 (function () {
   var a = document.getElementById('scroll-link');
   if (!a || !window.fetch) return;
+  var from = '';
+  try { from = new URL(a.href).searchParams.get('from') || ''; } catch (e) {}
   function arizonaDay(offset) {
     var now = new Date(Date.now() - offset * 86400000);
     var parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Phoenix', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(now);
@@ -115,7 +120,7 @@
     if (offset > 1) return;
     var url = 'https://morning-scroll-53x.pages.dev/edition-' + arizonaDay(offset) + '.html';
     fetch(url, { method: 'HEAD' }).then(function (r) {
-      if (r.ok) { a.href = url; } else { tryDay(offset + 1); }
+      if (r.ok) { a.href = url + (from ? '?from=' + encodeURIComponent(from) : ''); } else { tryDay(offset + 1); }
     }).catch(function () { tryDay(offset + 1); });
   }
   tryDay(0);
