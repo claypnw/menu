@@ -131,12 +131,24 @@ footer{ margin-top:34px; border-top:3px double var(--gold-deep); padding-top:12p
 @media (max-width: 900px) { .tiles, .cards4 { grid-template-columns: repeat(2, 1fr); } .cards { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px) { .tiles, .cards, .cards4 { grid-template-columns: 1fr; } .filament ul { column-count:1; } h1 { font-size:31px; } .headrow { flex-direction:column; align-items:flex-start; } .refresh { text-align:left; } .wrap { margin:0; padding:16px 14px 24px; border-radius:0; } h2.group { font-size:18px; letter-spacing:1.6px; } }
 </style>
+<style>
+/* The Menu button (Clay, 2026-12-08): top left, the same dress as
+   the other pages' buttons; the return script before </body>
+   points it at the menu the reader came from. */
+.menu-back { position: fixed; top: 10px; left: 10px; z-index: 60;
+  display: inline-block; padding: 8px 14px; color: #e8b64c;
+  background: rgba(24,15,9,.88); border: 2px solid #8f8068;
+  border-radius: 10px; font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700; font-size: 11pt; text-decoration: none; }
+@media print { .menu-back { display: none; } }
+</style>
 </head>
 <body>
+<a class="menu-back" href="https://claypnw.github.io/menu/hearth-menu.html">&larr; Menu</a>
 <div class="wrap">
 <div class="topbar"><div class="brand">✦ Mogollon's Hearth</div></div>
 <div class="headrow">
-  <div><h1>Morning Dashboard</h1><div class="date">Tuesday, December 8, 2026 — last update 8:55 AM</div></div>
+  <div><h1>Morning Dashboard</h1><div class="date">Tuesday, December 8, 2026 — last update 12:48 PM</div></div>
   <div class="refresh"><button onclick="location.reload()">↻ Refresh reports</button>
   <div class="note">Latest reports · checked this morning</div></div>
 </div>
@@ -153,7 +165,7 @@ footer{ margin-top:34px; border-top:3px double var(--gold-deep); padding-top:12p
 <div class="card"><div class="row"><h3>AI community report</h3><span class="st">Finished</span></div><div class="det">230 items last night, 410 seen</div><div class="links"><a href="https://claypnw.github.io/report-on-muse-ai-communities/">Open report (updated December 8, 12:17 AM)</a></div></div>
 <div class="card"><div class="row"><h3>Maker finds</h3><span class="st warn">Finished with an exception</span></div><div class="det">9 pieces shown, first #170 Oval Wood Grain Coffee Table, $25, Payson</div><div class="links"><a href="https://test-stand-6ku.pages.dev/maker-finds.html">Open report (updated December 8, 4:04 AM)</a><a href="https://www.facebook.com/marketplace/item/1853331622374141">The first piece&#x27;s listing (updated December 8, 4:04 AM)</a></div></div>
 <div class="card"><div class="row"><h3>My Daily Review</h3><span class="st">Finished</span></div><div class="det">9 stories across its subjects</div><div class="links"><a href="https://claypnw.github.io/my-daily-review/">Open report (updated December 8, 5:46 AM)</a></div></div>
-<div class="card"><div class="row"><h3>Muse connectors report</h3></div><div class="det">Standing report — the Sheet, updated in place each day</div><div class="links"><a href="https://docs.google.com/spreadsheets/d/1pGHJRfGREGoPCgHGpMFamBjKqZLDzfoQ5sWOjX9_UMA">Open report (updated December 8, 7:02 AM)</a></div></div>
+<div class="card"><div class="row"><h3>Muse connectors report</h3></div><div class="det">Standing report — the Sheet, updated in place each day</div><div class="links"><a href="https://docs.google.com/spreadsheets/d/1pGHJRfGREGoPCgHGpMFamBjKqZLDzfoQ5sWOjX9_UMA">Open report (updated December 8, 11:58 AM)</a></div></div>
 <div class="card"><div class="row"><h3>Class C motorhome search — the RV report</h3><span class="st">Updated each night</span></div><div class="det">Class C, under 30 feet, under $25,000 — Payson first. Each listing stands with the seller's full write-up.</div><div class="links"><a href="https://class-c-motorhome-search.pages.dev/">Open report (updated December 8, 3:55 AM)</a></div></div>
 <div class="card"><div class="row"><h3>Product search</h3><span class="st">Standing</span></div><div class="det">The search page — set the words, the place, and the stores, then search now or set a search to run on a schedule.</div><div class="links"><a href="https://product-search-9qc.pages.dev/product-search.html">Open the search page</a></div></div>
 <div class="card"><div class="row"><h3>System Documentation</h3><span class="st">Standing</span></div><div class="det">The documentation library — the standards, the systems, and who does what. Everything a new AI reads to come in cold.</div><div class="links"><a href="https://github.com/claypnw/system-documentation">Open the documentation</a></div></div>
@@ -169,5 +181,26 @@ footer{ margin-top:34px; border-top:3px double var(--gold-deep); padding-top:12p
 <h2 class="group" id="filament">Filament sales — Friday, November 27</h2><div class="filament"><ul><li><a href="https://www.walmart.com/ip/Official-Creality-15-Pack-PETG-3D-Printer-Filament-Non-Toxic-High-Toughness-Accuracy-White/15990806872">PETG, White, $149.99 for 15 spools, $10.00 a kilogram, Walmart</a></li><li><a href="https://www.amazon.com/s?k=Creality+PETG+white+1kg+filament">For Amazon: Creality PETG white 1kg filament</a></li><li><a href="https://www.walmart.com/ip/5000g-3D-Printer-Filament-Bundle-SUNLU-PETG-Filament-1-75mm-Neatly-Wound-Filament-5kg-1000g-Spool-5-Pack-White/1337424388">PETG, White, $54.99 for 5 spools, $11.00 a kilogram, Walmart</a></li><li><a href="https://www.amazon.com/s?k=SUNLU+PETG+white+1kg+filament+5+pack">For Amazon: SUNLU PETG white 1kg filament 5 pack</a></li><li><a href="https://store.jayo3d.com/products/us-jayo-black-friday-20-pack-bundles-2026?variant=57237290189105">PLA Classic, White, $179.80 for 20 rolls, $8.17 a kilogram, JAYO</a></li><li><a href="https://www.amazon.com/s?k=JAYO+PLA+Classic+white+1.1kg+filament">For Amazon: JAYO PLA Classic white 1.1kg filament</a></li><li><a href="https://us.store.bambulab.com/products/pla-basic-pack-sale">PLA, White, Red, and Green, from $85.90 for 10 spools, $8.59 a kilogram, Bambu Lab</a></li><li><a href="https://www.amazon.com/s?k=Bambu+Lab+PLA+Basic+filament+1kg">For Amazon: Bambu Lab PLA Basic filament 1kg</a></li><li><a href="https://us.elegoo.com/collections/elegoo-bundles/products/pla-filament-1-75mm-10kg?variant=52242299551925">PLA, White, Red, and Green, $89.99 for 10 spools, $9.00 a kilogram, ELEGOO</a></li><li><a href="https://www.amazon.com/s?k=ELEGOO+PLA+filament+1kg+10+pack">For Amazon: ELEGOO PLA filament 1kg 10 pack</a></li><li><a href="https://us.store.bambulab.com/pages/filament-sale">PETG Basic refill, White, Red, and Green, $9.09 a kilogram in a bundle of 10 or more, Bambu Lab</a></li><li><a href="https://www.amazon.com/s?k=Bambu+Lab+PETG+Basic+refill+filament">For Amazon: Bambu Lab PETG Basic refill filament</a></li><li><a href="https://store.anycubic.com/products/petg-refill">PETG Refill, White, Red, and Green, $189.99 for 20 kilograms, $9.50 a kilogram, Anycubic</a></li><li><a href="https://www.amazon.com/s?k=Anycubic+PETG+refill+filament+1kg">For Amazon: Anycubic PETG refill filament 1kg</a></li><li><a href="https://store.creality.com/products/soleyin-ultra-pla-3d-printing-filament-1kg">PLA, White and Light Green, $9.59 a kilogram in a bundle of 10 or more, Creality</a></li><li><a href="https://www.amazon.com/s?k=Creality+Soleyin+Ultra+PLA+filament+1kg">For Amazon: Creality Soleyin Ultra PLA filament 1kg</a></li><li><a href="https://store.creality.com/products/soleyin-basic-petg-3d-printing-filament-1kg">PETG, White, Fern Green, and Brick Red, $9.59 a kilogram in a bundle of 10 or more, Creality</a></li><li><a href="https://www.amazon.com/s?k=Creality+Soleyin+Basic+PETG+filament+1kg">For Amazon: Creality Soleyin Basic PETG filament 1kg</a></li><li><a href="https://us.store.bambulab.com/pages/filament-sale">PLA Basic refill, White, Red, and Green, $9.74 a kilogram in a bundle of 10 or more, Bambu Lab</a></li><li><a href="https://www.amazon.com/s?k=Bambu+Lab+PLA+Basic+refill+filament">For Amazon: Bambu Lab PLA Basic refill filament</a></li><li><a href="https://us.elegoo.com/products/petg-pro-filament-20-kg">PETG Pro, White, Red, and Green, $194.99 for 20 spools, $9.75 a kilogram, ELEGOO</a></li><li><a href="https://www.amazon.com/s?k=ELEGOO+PETG+Pro+filament+1kg">For Amazon: ELEGOO PETG Pro filament 1kg</a></li><li><a href="https://store.jayo3d.com/products/jayo-petg-3d-printing-filament-1-1kg-bf2026?variant=57459749781809">PETG, Red, $11.09 for one 1.1 kilogram roll, $10.08 a kilogram, JAYO</a></li><li><a href="https://www.amazon.com/s?k=JAYO+PETG+red+1.1kg+filament">For Amazon: JAYO PETG red 1.1kg filament</a></li><li><a href="https://store.jayo3d.com/products/new-colors-jayo-1-1kg-pla-reusable-spool-3d-printer-filament-bf2026?variant=57459676119345">PLA, Pure Red, $11.09 for one 1.1 kilogram roll, $10.08 a kilogram, JAYO</a></li><li><a href="https://www.amazon.com/s?k=JAYO+PLA+pure+red+1.1kg+filament">For Amazon: JAYO PLA pure red 1.1kg filament</a></li><li><a href="https://us.store.bambulab.com/pages/filament-sale">Silk PLA refill, Gold and White, $10.39 a kilogram in a bundle of 10 or more, Bambu Lab</a></li><li><a href="https://www.amazon.com/s?k=Bambu+Lab+PLA+Silk%2B+filament+gold">For Amazon: Bambu Lab PLA Silk+ filament gold</a></li><li><a href="https://store.anycubic.com/products/pla-filament-sale-for-fdm-3d-printer?variant=44044066095266">PLA, White, Red, and Green, $209.89 for 20 kilograms, $10.49 a kilogram, Anycubic</a></li><li><a href="https://www.amazon.com/s?k=Anycubic+PLA+filament+1kg+white">For Amazon: Anycubic PLA filament 1kg white</a></li><li><a href="https://store.anycubic.com/collections/silk-pla/products/silk-pla-filament-sale-for-fdm-3d-printer">Silk PLA, Christmas Red, Shiny Gold, Christmas Green, and White, $229.89 for 20 kilograms, $11.49 a kilogram, Anycubic</a></li><li><a href="https://www.amazon.com/s?k=Anycubic+silk+PLA+filament+Christmas+red+gold+green+white">For Amazon: Anycubic silk PLA filament Christmas red gold green white</a></li></ul></div>
 <footer>This page is rebuilt every morning. Anyone holding this page's address can open it and the reports behind it.</footer>
 </div>
+<script>
+/* The return road (Clay, 2026-12-08): the Menu button takes the
+   reader back to the menu they came from — the menu that opened
+   this page named itself in the address (?from=...). No name, or
+   a name not in the table: the button keeps the Hearth (guest)
+   menu address printed in this page. */
+(function () {
+  var MENUS = {
+    "admin": "https://claypnw.github.io/menu/admin-menu.html",
+    "locals": "https://claypnw.github.io/menu/locals-menu.html",
+    "locals-admin": "https://claypnw.github.io/menu/locals-menu.html?from=admin",
+    "hearth": "https://claypnw.github.io/menu/hearth-menu.html",
+    "hearth-admin": "https://claypnw.github.io/menu/hearth-menu.html?from=admin",
+    "front": "https://claypnw.github.io/menu/"
+  };
+  var from = new URLSearchParams(window.location.search).get("from");
+  if (!from || !MENUS[from]) return;
+  var back = document.querySelectorAll("a.menu-back");
+  for (var i = 0; i < back.length; i++) back[i].href = MENUS[from];
+})();
+</script>
 </body>
 </html>
