@@ -66,6 +66,9 @@
         <a class="btn" href="morning.html?from=admin">
           <span class="t">Morning Dashboard</span><span class="d">Last night&rsquo;s reports, one tap each</span>
         </a>
+        <a class="btn" id="scroll-link" href="https://morning-scroll-53x.pages.dev/?from=admin">
+          <span class="t">The Payson Morning Scroll</span><span class="d">Today&rsquo;s paper</span>
+        </a>
         <a class="btn" href="https://claypnw.github.io/my-daily-review/?from=admin">
           <span class="t">My Daily Review</span><span class="d">Today&rsquo;s review page</span>
         </a>
@@ -88,5 +91,35 @@
     </div>
   </div>
   <footer>Where the Rim touches the Sky &middot; opens in your browser, no apps needed</footer>
+<script>
+// The Scroll button opens today's paper (Clay's order, 2026-12-08):
+// this small script points the button at today's edition page once
+// that page answers; if today's is not up yet it tries yesterday's;
+// if neither answers, the button keeps the archive address written
+// in the page, where every edition stands.
+(function () {
+  var a = document.getElementById('scroll-link');
+  if (!a || !window.fetch) return;
+  function arizonaDay(offset) {
+    var now = new Date(Date.now() - offset * 86400000);
+    var parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Phoenix', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(now);
+    var y = '', m = '', d = '';
+    for (var i = 0; i < parts.length; i++) {
+      if (parts[i].type === 'year') y = parts[i].value;
+      if (parts[i].type === 'month') m = parts[i].value;
+      if (parts[i].type === 'day') d = parts[i].value;
+    }
+    return y + '-' + m + '-' + d;
+  }
+  function tryDay(offset) {
+    if (offset > 1) return;
+    var url = 'https://morning-scroll-53x.pages.dev/edition-' + arizonaDay(offset) + '.html';
+    fetch(url, { method: 'HEAD' }).then(function (r) {
+      if (r.ok) { a.href = url; } else { tryDay(offset + 1); }
+    }).catch(function () { tryDay(offset + 1); });
+  }
+  tryDay(0);
+})();
+</script>
 </body>
 </html>
