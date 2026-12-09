@@ -10,7 +10,6 @@
   h1 { font-size: 1.5rem; margin: 0 0 4px; }
   p.when { margin: 0 0 16px; color: #5a4d33; }
   img.report { width: 100%; height: auto; border: 1px solid #cbbfa0; background: #fffdf4; }
-  p.pdf { margin-top: 16px; font-size: 1.05rem; }
   a { color: #6b4f1d; }
 /* The Menu button (Clay, 2026-12-08): top left, the same dress
    as the Trails and archive buttons; print drops it. */
@@ -29,21 +28,19 @@
     <p class="when" id="when-line"></p>
     <div id="report-area">
     <img class="report" id="report-img" alt="The latest hourly status report page" />
-    <p class="pdf"><a id="pdf-link" href="hourly-status.pdf">Open the report as a PDF</a></p>
     </div>
   </div>
 <script>
 /* The reader (Clay, 2026-12-09): this page stands as code and reads
    its data file, hourly-status.json, when it opens. Each status run
-   changes only the data file, the report picture, and the PDF — the
+   changes only the data file and the report picture — the
    page itself is never rebuilt. The data file's fields stand in the
-   page's display order: when, png, pdf. A failed read shows the one
+   page's display order: when, png. A failed read shows the one
    settled line in place of the report. */
 (function () {
   var area = document.getElementById("report-area");
   var whenLine = document.getElementById("when-line");
   var img = document.getElementById("report-img");
-  var pdfLink = document.getElementById("pdf-link");
   function showReadError() {
     whenLine.textContent = "";
     area.innerHTML = '<p class="when">The ledger can\u2019t be reached' +
@@ -59,13 +56,12 @@
       return r.json();
     })
     .then(function (data) {
-      if (!data.when || !data.png || !data.pdf) {
+      if (!data.when || !data.png) {
         throw new Error("data file incomplete");
       }
       whenLine.textContent = data.when +
         " \u2014 a new report stands here on the hour." +
         " This page always shows the latest one.";
-      pdfLink.setAttribute("href", data.pdf);
       img.setAttribute("src", data.png);
     })
     .catch(showReadError);
