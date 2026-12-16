@@ -43,10 +43,14 @@
   .status.good { border-color: var(--good); color: var(--good); background: #e8f2e6; font-weight: 700; }
   .status.bad { border-color: var(--bad); color: var(--bad); background: #f9e7e3; font-weight: 700; }
   label { display: block; margin-bottom: 7px; font-weight: 700; }
-  input[type="search"], input[type="text"] {
+  input[type="search"], input[type="text"], input[type="email"], input[type="date"] {
     width: 100%; min-height: 52px; padding: 10px 13px; border: 2px solid var(--line);
     border-radius: 8px; background: white; color: var(--ink); font: inherit;
   }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; margin: 16px 0; }
+  .form-grid .wide { grid-column: 1 / -1; }
+  button.danger { background: var(--bad); border-color: #5f130c; }
+  button.danger.armed { background: #c22e1d; border-color: var(--bad); }
   input:focus, button:focus, a:focus { outline: 4px solid var(--focus); outline-offset: 2px; }
   .searchbox { max-width: 680px; margin: 22px 0 8px; }
   .count { color: var(--muted); }
@@ -102,6 +106,7 @@
     .character dd { padding-top: 1px; }
     .change-grid { grid-template-columns: 1fr; }
     .change-grid button { width: 100%; }
+    .form-grid { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -112,7 +117,7 @@
     <p class="kicker">Mogollon's Hearth</p>
     <h1>Visit PINs</h1>
     <hr class="rule" />
-    <p class="intro">Find a guest's visit by its four-digit PIN. Open a visit to see the information stored for it, or change its PIN when the guest has forgotten the old one.</p>
+    <p class="intro">Find a guest's visit by its four-digit PIN. Open a visit to see the information stored for it, change any of its fields, or change its PIN when the guest has forgotten the old one. You can also make a new character record here, and take a record out whole.</p>
 
     <div id="status" class="status" role="status" aria-live="polite">Loading the PIN list...</div>
     <button id="reloadBtn" class="secondary" type="button">Read the list again</button>
@@ -127,14 +132,77 @@
       <div id="pinList" class="pin-list"></div>
     </section>
 
+    <section aria-labelledby="createHeading">
+      <h2 id="createHeading">Make a new character record</h2>
+      <p class="small">Fill in the record and press <strong>Create record</strong>. The record is saved the same way the character page saves it, so the guest can fetch it with the PIN on any device. The character name, the Government name, the arrival date, and the PIN must stand; the rest can be filled in now or edited later.</p>
+      <div class="form-grid">
+        <label for="cName">Character name
+          <input id="cName" type="text" autocomplete="off" />
+        </label>
+        <label for="cByname">By-name (the name the character is known by)
+          <input id="cByname" type="text" autocomplete="off" />
+        </label>
+        <label for="cGov">Government name
+          <input id="cGov" type="text" autocomplete="off" />
+        </label>
+        <label for="cEmail">Email
+          <input id="cEmail" type="email" autocomplete="off" />
+        </label>
+        <label for="cFrom">Where the character came from
+          <input id="cFrom" type="text" autocomplete="off" />
+        </label>
+        <label for="cGoing">Where the character is going
+          <input id="cGoing" type="text" autocomplete="off" />
+        </label>
+        <label for="cArrival">Arrival date
+          <input id="cArrival" type="date" />
+        </label>
+        <label for="cPin">Four-digit PIN
+          <input id="cPin" type="text" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="1234" />
+        </label>
+      </div>
+      <button id="createBtn" type="button">Create record</button>
+      <p id="createStatus" class="small" role="status" aria-live="polite"></p>
+    </section>
+
     <section id="detail" class="detail" hidden aria-labelledby="detailHeading">
       <h2 id="detailHeading">Visit information</h2>
       <div id="detailBody"></div>
 
+      <div class="change-box">
+        <h3>Edit this record</h3>
+        <p>Change any of these fields and press <strong>Save changes</strong>. The fields stand on the book character — in a one-character record, that is the character itself. Everything else stored in the visit (picks, days, quests, story pieces) is left as it stands. Changing the arrival date also moves the visit's start, and Day 1's date when Day 1 still stands on the old date.</p>
+        <div class="form-grid">
+          <label for="eName">Character name
+            <input id="eName" type="text" autocomplete="off" />
+          </label>
+          <label for="eByname">By-name
+            <input id="eByname" type="text" autocomplete="off" />
+          </label>
+          <label for="eGov">Government name
+            <input id="eGov" type="text" autocomplete="off" />
+          </label>
+          <label for="eEmail">Email
+            <input id="eEmail" type="email" autocomplete="off" />
+          </label>
+          <label for="eFrom">Where the character came from
+            <input id="eFrom" type="text" autocomplete="off" />
+          </label>
+          <label for="eGoing">Where the character is going
+            <input id="eGoing" type="text" autocomplete="off" />
+          </label>
+          <label for="eArrival">Arrival date
+            <input id="eArrival" type="date" />
+          </label>
+        </div>
+        <button id="editBtn" type="button">Save changes</button>
+        <p id="editStatus" class="small" role="status" aria-live="polite"></p>
+      </div>
+
       <div class="change-box warning">
         <h3>Change this visit's PIN</h3>
         <p>Use this when a guest has forgotten the PIN. Type a new four-digit PIN and press <strong>Change PIN</strong>.</p>
-        <p><strong>After a change:</strong> the old PIN will no longer fetch this visit. The old visit file remains in the repository because the Worker has no road to remove a file.</p>
+        <p><strong>After a change:</strong> the old PIN will no longer fetch this visit, because the PIN list no longer names it. The old visit file itself remains in the repository, unfetchable.</p>
         <div class="change-grid">
           <label for="newPin">New four-digit PIN
             <input id="newPin" type="text" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="1234" />
@@ -143,7 +211,12 @@
         </div>
         <p id="changeStatus" class="small" role="status" aria-live="polite"></p>
       </div>
-      <p class="small">There is no Delete button on this page. The Worker has no road to remove a visit file, so this page does not offer a delete that would not work.</p>
+      <div class="change-box warning">
+        <h3>Delete this record</h3>
+        <p>This takes the record out whole: the PIN leaves the list and the visit file is removed from the repository. <strong>This cannot be undone.</strong> The button asks twice — press it once, read the check, then press it again to delete.</p>
+        <button id="deleteBtn" class="danger" type="button">Delete this record</button>
+        <p id="deleteStatus" class="small" role="status" aria-live="polite"></p>
+      </div>
     </section>
   </div>
 </main>
@@ -165,6 +238,28 @@
   var changeBtn = document.getElementById("changeBtn");
   var changeStatus = document.getElementById("changeStatus");
   var reloadBtn = document.getElementById("reloadBtn");
+  var cNameEl = document.getElementById("cName");
+  var cBynameEl = document.getElementById("cByname");
+  var cGovEl = document.getElementById("cGov");
+  var cEmailEl = document.getElementById("cEmail");
+  var cFromEl = document.getElementById("cFrom");
+  var cGoingEl = document.getElementById("cGoing");
+  var cArrivalEl = document.getElementById("cArrival");
+  var cPinEl = document.getElementById("cPin");
+  var createBtn = document.getElementById("createBtn");
+  var createStatus = document.getElementById("createStatus");
+  var eNameEl = document.getElementById("eName");
+  var eBynameEl = document.getElementById("eByname");
+  var eGovEl = document.getElementById("eGov");
+  var eEmailEl = document.getElementById("eEmail");
+  var eFromEl = document.getElementById("eFrom");
+  var eGoingEl = document.getElementById("eGoing");
+  var eArrivalEl = document.getElementById("eArrival");
+  var editBtn = document.getElementById("editBtn");
+  var editStatus = document.getElementById("editStatus");
+  var deleteBtn = document.getElementById("deleteBtn");
+  var deleteStatus = document.getElementById("deleteStatus");
+  var deleteArmedFor = "";
 
   var pinList = null;
   var rows = {};
@@ -472,6 +567,11 @@
     var row = rows[pin];
     if (!row) return;
     selectedPin = pin;
+    deleteArmedFor = "";
+    deleteBtn.textContent = "Delete this record";
+    deleteBtn.className = "danger";
+    deleteStatus.textContent = "";
+    editStatus.textContent = "";
     detailBody.innerHTML = "";
     document.getElementById("detailHeading").textContent = "Visit information — PIN " + pin;
     var facts = document.createElement("dl"); facts.className = "facts";
@@ -498,7 +598,22 @@
     renderOther(row.visit);
     newPinEl.value = "";
     changeStatus.textContent = "";
+    var bc = bookChar(row.visit);
+    if (bc) {
+      eNameEl.value = bc.name || "";
+      eBynameEl.value = bc.byname || "";
+      eGovEl.value = bc.govname || "";
+      eEmailEl.value = bc.email || "";
+      eFromEl.value = bc.from || "";
+      eGoingEl.value = bc.going || "";
+      eArrivalEl.value = row.entry.arrival || "";
+    }
     detailEl.hidden = false;
+  }
+  function bookChar(visit) {
+    var chars = visit && Array.isArray(visit.characters) ? visit.characters : [];
+    for (var i = 0; i < chars.length; i++) if (chars[i] && chars[i].book) return chars[i];
+    return chars[0] || null;
   }
   function selectPin(pin) {
     renderDetail(pin);
@@ -563,9 +678,208 @@
     }).then(function () { changeBtn.disabled = false; });
   }
 
+  /* ---------- Create a record ----------
+     The record is built in the same shape the character page
+     itself writes (its buildVisit): one character, the book
+     person, storyShape "single", visibility "private", the
+     arrival standing as the start and as Day 1's date. The PIN
+     is claimed in the list first, then the visit file goes up —
+     the same order the character page saves in — and both files
+     are read back before the page says the record stands. */
+  function buildNewVisit(pin, arrival, govname, f) {
+    return {
+      kind: "hearths-door-visit",
+      key: { pin: pin, arrival: arrival, govname: govname },
+      savedAt: new Date().toISOString(),
+      characters: [{
+        name: f.name, byname: f.byname, from: f.from, going: f.going,
+        portrait: "", book: true, govname: govname, email: f.email,
+        storyShape: "single", visibility: "private"
+      }],
+      picks: [],
+      start: arrival,
+      dayDates: [arrival],
+      quest: {},
+      savedDays: {},
+      bookOrder: null,
+      day: 0
+    };
+  }
+  function createRecord() {
+    var f = {
+      name: rightName(cNameEl.value), byname: rightName(cBynameEl.value),
+      from: rightName(cFromEl.value), going: rightName(cGoingEl.value),
+      email: rightName(cEmailEl.value)
+    };
+    var govname = rightName(cGovEl.value);
+    var arrival = String(cArrivalEl.value || "");
+    var pin = cPinEl.value.replace(/\s+/g, "");
+    createStatus.textContent = "";
+    if (!f.name) { createStatus.textContent = "Type the character's name."; cNameEl.focus(); return; }
+    if (!govname) { createStatus.textContent = "Type the Government name."; cGovEl.focus(); return; }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(arrival)) { createStatus.textContent = "Pick the arrival date."; cArrivalEl.focus(); return; }
+    if (!/^\d{4}$/.test(pin)) { createStatus.textContent = "The PIN must stand as four digits — no more, no fewer."; cPinEl.focus(); return; }
+    createBtn.disabled = true;
+    createStatus.textContent = "Checking the PIN list before anything is written...";
+    readList().then(function (list) {
+      var taken = list.pins[pin];
+      if (taken) {
+        throw new Error("PIN " + pin + " is already used by another visit (arrival " + taken.arrival + ", " + (taken.govname || "no name stored") + "). Type a different PIN. Nothing was written.");
+      }
+      var visit = buildNewVisit(pin, arrival, govname, f);
+      list.pins[pin] = { arrival: arrival, govname: govname, savedAt: new Date().toISOString() };
+      list.updatedAt = new Date().toISOString();
+      createStatus.textContent = "Claiming PIN " + pin + " in the list...";
+      return writeRepo(LIST_PATH, JSON.stringify(list, null, 2)).then(function () {
+        createStatus.textContent = "Writing the visit file...";
+        return writeRepo(visitPath(pin), JSON.stringify(visit, null, 2));
+      }).then(function () {
+        createStatus.textContent = "Reading both files back...";
+        return Promise.all([readRepo(visitPath(pin)), readList()]);
+      }).then(function (answers) {
+        var back = JSON.parse(answers[0]);
+        var entry = answers[1].pins[pin];
+        var bc = bookChar(back);
+        var stands = back && back.kind === "hearths-door-visit" && back.key &&
+          String(back.key.pin) === pin && back.key.arrival === arrival &&
+          rightName(back.key.govname) === govname && bc && bc.name === f.name &&
+          entry && entry.arrival === arrival && rightName(entry.govname) === govname;
+        if (!stands) throw new Error("The read-back did not prove the new record. Check the list before using this PIN.");
+        cNameEl.value = ""; cBynameEl.value = ""; cGovEl.value = ""; cEmailEl.value = "";
+        cFromEl.value = ""; cGoingEl.value = ""; cArrivalEl.value = ""; cPinEl.value = "";
+        return loadAll(false).then(function () {
+          selectPin(pin);
+          setStatus("Record made and read back: " + f.name + " now stands under PIN " + pin + ".", "good");
+          createStatus.textContent = "Done. The record stands under PIN " + pin + ".";
+        });
+      });
+    }).catch(function (err) {
+      createStatus.textContent = "The record was not made. " + err.message;
+      setStatus("The create did not stand. " + err.message, "bad");
+    }).then(function () { createBtn.disabled = false; });
+  }
+
+  /* ---------- Edit a record ----------
+     The visit is read fresh, the book character's fields and the
+     key are changed, and everything else in the file is written
+     back as it stood. The list entry follows the key. Both files
+     are read back before the page says the changes stand. */
+  function saveEdit() {
+    var pin = selectedPin;
+    var row = rows[pin];
+    editStatus.textContent = "";
+    if (!row || !row.visit) { editStatus.textContent = "Open a visit first."; return; }
+    var f = {
+      name: rightName(eNameEl.value), byname: rightName(eBynameEl.value),
+      from: rightName(eFromEl.value), going: rightName(eGoingEl.value),
+      email: rightName(eEmailEl.value)
+    };
+    var govname = rightName(eGovEl.value);
+    var arrival = String(eArrivalEl.value || "");
+    if (!f.name) { editStatus.textContent = "Type the character's name."; eNameEl.focus(); return; }
+    if (!govname) { editStatus.textContent = "Type the Government name."; eGovEl.focus(); return; }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(arrival)) { editStatus.textContent = "Pick the arrival date."; eArrivalEl.focus(); return; }
+    editBtn.disabled = true;
+    editStatus.textContent = "Reading the visit fresh before anything is written...";
+    Promise.all([readRepo(visitPath(pin)), readList()]).then(function (answers) {
+      var visit = JSON.parse(answers[0]);
+      var list = answers[1];
+      var entry = list.pins[pin];
+      if (!entry) throw new Error("The PIN list no longer names PIN " + pin + ". Nothing was written.");
+      if (!visit || visit.kind !== "hearths-door-visit") throw new Error("The file under PIN " + pin + " was not a visit file. Nothing was written.");
+      var c = bookChar(visit);
+      if (!c) throw new Error("This visit file holds no character to edit. Nothing was written.");
+      var oldArrival = visit.key && visit.key.arrival ? visit.key.arrival : entry.arrival;
+      c.name = f.name; c.byname = f.byname; c.from = f.from; c.going = f.going;
+      c.govname = govname; c.email = f.email;
+      if (!visit.key) visit.key = { pin: pin, arrival: arrival, govname: govname };
+      visit.key.govname = govname;
+      visit.key.arrival = arrival;
+      if (!visit.start || visit.start === oldArrival) visit.start = arrival;
+      if (Array.isArray(visit.dayDates) && visit.dayDates[0] === oldArrival) visit.dayDates[0] = arrival;
+      visit.savedAt = new Date().toISOString();
+      editStatus.textContent = "Writing the visit...";
+      return writeRepo(visitPath(pin), JSON.stringify(visit, null, 2)).then(function () {
+        list.pins[pin] = { arrival: arrival, govname: govname, savedAt: new Date().toISOString() };
+        list.updatedAt = new Date().toISOString();
+        editStatus.textContent = "Updating the PIN list entry...";
+        return writeRepo(LIST_PATH, JSON.stringify(list, null, 2));
+      }).then(function () {
+        editStatus.textContent = "Reading both files back...";
+        return Promise.all([readRepo(visitPath(pin)), readList()]);
+      }).then(function (backs) {
+        var back = JSON.parse(backs[0]);
+        var bc = bookChar(back);
+        var e2 = backs[1].pins[pin];
+        var stands = bc && bc.name === f.name && bc.byname === f.byname &&
+          bc.from === f.from && bc.going === f.going && bc.email === f.email &&
+          rightName(bc.govname) === govname && back.key && back.key.arrival === arrival &&
+          e2 && e2.arrival === arrival && rightName(e2.govname) === govname;
+        if (!stands) throw new Error("The read-back did not prove the changes. Check the record before relying on it.");
+        return loadAll(false).then(function () {
+          renderDetail(pin);
+          setStatus("Changes saved and read back for PIN " + pin + ".", "good");
+          editStatus.textContent = "Done. The changes stand.";
+        });
+      });
+    }).catch(function (err) {
+      editStatus.textContent = "The changes were not saved. " + err.message;
+      setStatus("The edit did not stand. " + err.message, "bad");
+    }).then(function () { editBtn.disabled = false; });
+  }
+
+  /* ---------- Delete a record ----------
+     The Worker takes the visit out whole — the file and the list
+     entry in the same act. The page then reads both back: the
+     file must answer 404 and the list must no longer name the
+     PIN before the page says the record is out. The button asks
+     twice, and opening any record sets the ask back to the start. */
+  function deleteRecord() {
+    var pin = selectedPin;
+    if (!rows[pin]) { deleteStatus.textContent = "Open a visit first."; return; }
+    if (deleteArmedFor !== pin) {
+      deleteArmedFor = pin;
+      deleteBtn.textContent = "Press again to delete PIN " + pin + " for good";
+      deleteBtn.className = "danger armed";
+      deleteStatus.textContent = "Press the button again to take this record out whole. This cannot be undone.";
+      return;
+    }
+    deleteArmedFor = "";
+    deleteBtn.disabled = true;
+    deleteStatus.textContent = "Taking the record out...";
+    road({ path: visitPath(pin), remove: true }).then(function () {
+      deleteStatus.textContent = "Reading both files back...";
+      return Promise.all([
+        readRepo(visitPath(pin)).then(function () { return "the visit file still stands"; },
+          function (err) { return err && err.status === 404 ? "file gone" : "the visit file read faulted: " + err.message; }),
+        readList().then(function (l) { return l.pins[pin] ? "the list entry still stands" : "entry gone"; },
+          function (err) { return "the list read faulted: " + err.message; })
+      ]);
+    }).then(function (halves) {
+      if (halves[0] !== "file gone" || halves[1] !== "entry gone") {
+        throw new Error("The read-back does not prove the record is out — " + halves.join("; ") + ". Open the record and try the delete again.");
+      }
+      selectedPin = "";
+      detailEl.hidden = true;
+      deleteBtn.textContent = "Delete this record";
+      deleteBtn.className = "danger";
+      return loadAll(false).then(function () {
+        setStatus("Record deleted and read back: PIN " + pin + " is out of the list and its visit file is removed.", "good");
+      });
+    }).catch(function (err) {
+      deleteStatus.textContent = "The record was not deleted. " + err.message;
+      setStatus("The delete did not stand. " + err.message, "bad");
+      deleteBtn.textContent = "Delete this record";
+      deleteBtn.className = "danger";
+    }).then(function () { deleteBtn.disabled = false; });
+  }
+
   searchEl.addEventListener("input", renderList);
   reloadBtn.addEventListener("click", function () { loadAll(true); });
   changeBtn.addEventListener("click", changePin);
+  createBtn.addEventListener("click", createRecord);
+  editBtn.addEventListener("click", saveEdit);
+  deleteBtn.addEventListener("click", deleteRecord);
   newPinEl.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); changePin(); } });
   loadAll(false);
 })();
