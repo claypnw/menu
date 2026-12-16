@@ -6,8 +6,9 @@
 <title>Add YouTube Channels and X Handles</title>
 <style>
   body { margin:0; background:#EFE6D0; color:#2B2118;
-         font-family: Georgia, 'Times New Roman', serif; }
-  .wrap { max-width: 760px; margin: 0 auto; padding: 18px 16px 40px; }
+         font-family: Arial, sans-serif; }
+  h1, h2 { font-family: Georgia, 'Times New Roman', serif; }
+  .wrap { max-width: none; margin: 0 auto; padding: 18px 16px 40px; }
   .topbar { background:#2B2118; color:#E8D9B0; padding:10px 16px;
             border-radius:10px; font-size:15px; letter-spacing:.04em; }
   h1 { font-size:30px; margin:18px 0 6px; }
@@ -20,10 +21,10 @@
          gap:10px; padding:9px 0; border-bottom:1px solid #D8C9A3; }
   .row:last-child { border-bottom:none; }
   .name { font-size:18px; word-break:break-all; }
-  button { font-family:inherit; cursor:pointer; border-radius:8px;
-           border:1px solid #6B543A; background:#2B2118; color:#F3E9CF;
-           font-size:15px; padding:9px 16px; }
-  button.remove { background:#FBF6E9; color:#7A2E1D; border-color:#7A2E1D; }
+  button { font-family:inherit; cursor:pointer; border-radius:9px;
+           border:2px solid #2f1a12; background:#542d1b; color:#fff;
+           font-size:15px; font-weight:700; padding:11px 18px; min-height:50px; }
+  button.remove { background:#542d1b; color:#fff; border-color:#2f1a12; }
   button:disabled { opacity:.55; cursor:default; }
   .addrow { display:flex; gap:10px; margin-top:12px; }
   .addrow input { flex:1; font-family:inherit; font-size:17px;
@@ -46,8 +47,7 @@
 <style>
   /* THE HELP TAB (the standing drawing): the one Band-Aid mark of
      help — tan plaster, brown edge, dotted, turned -20 degrees,
-     with the word help written on the bandage itself. The whole
-     bandage is the button: a tap anywhere on it opens help. */
+     pale pad, over the words in the dark chip. */
   .mh-help-tab{
     position:fixed;right:0;top:36%;width:44px;z-index:45;
     text-align:center;text-decoration:none;
@@ -60,16 +60,25 @@
     background-size:8px 8px;background-position:center;
     transform:rotate(-20deg);box-shadow:0 1px 3px rgba(0,0,0,.55);
   }
-  .mh-help-onband{
-    display:block;position:absolute;left:50%;top:50%;
-    transform:translate(-50%,-52%);
-    font-size:10px;font-weight:bold;letter-spacing:.3px;line-height:1;
-    color:#4a2a0e;white-space:nowrap;
+  .mh-help-pad{
+    display:block;position:absolute;left:50%;top:50%;width:13px;height:10px;
+    margin:-5px 0 0 -7px;background:#f0d7ae;border-radius:2px;
+  }
+  .mh-help-words{
+    display:block;margin-top:7px;padding:3px 1px;font-size:12.5px;line-height:1.25;
+    color:#ffe9b0;background:#2e2013;border:1px solid #6b5320;border-radius:7px;
+  }
+  .mh-help-footlink{display:none}
+  @media (max-width:784px){
+    .mh-help-tab{display:none}
+    .mh-help-footlink{
+      display:block;text-align:center;font-size:16px;color:#ffe9b0;margin:12px 0 2px;
+    }
   }
 </style>
 </head>
 <body>
-<a class="mh-help-tab" href="help-keeper.html" aria-label="help"><span class="mh-help-band"><span class="mh-help-onband">help</span></span></a>
+<a class="mh-help-tab" href="help-keeper.html" aria-label="help"><span class="mh-help-band"><span class="mh-help-pad"></span></span><span class="mh-help-words">help</span></a>
 <a class="menu-back" href="https://claypnw.github.io/menu/hearth-menu.html">&larr; Back</a>
 <div class="wrap">
   <div class="topbar">✦ Mogollon's Hearth</div>
@@ -244,5 +253,6 @@ load();
   }
 })();
 </script>
+  <a class="mh-help-footlink" href="help-keeper.html">help</a>
 </body>
 </html>
