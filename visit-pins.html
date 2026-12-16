@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="icon" type="image/png" sizes="32x32" href="hearth-icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="hearth-icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="hearth-icon-512.png">
+<link rel="apple-touch-icon" href="hearth-icon-180.png">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Visit PINs — Mogollon's Hearth</title>
+<style>
+  :root {
+    --bg: #241a12; --paper: #f3eee3; --card: #fffaf0; --ink: #211e19;
+    --muted: #66594a; --wood: #542d1b; --wood-deep: #2f1a12;
+    --ember: #a33f1c; --gold: #e8b64c; --line: #8f8068;
+    --good: #205c2e; --bad: #8f1f16; --focus: #145fc0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; padding: 24px 16px 36px;
+    background: radial-gradient(120% 90% at 50% 0%, #3a2a1c 0%, var(--bg) 60%, #180f09 100%);
+    color: var(--ink); font-family: Arial, "Trebuchet MS", sans-serif; font-size: 18px;
+  }
+  main { width: 100%; max-width: 1060px; margin: 0 auto; }
+  .sheet {
+    background: var(--paper); border: 2px solid var(--line); border-radius: 14px;
+    box-shadow: 0 18px 50px rgba(0,0,0,.5); padding: 28px;
+  }
+  .back {
+    display: inline-block; margin-bottom: 18px; color: var(--wood-deep); font-weight: 700;
+  }
+  .kicker { margin: 0 0 4px; color: var(--ember); font-family: Georgia, serif; letter-spacing: 3px; font-size: .95rem; }
+  h1 { margin: 0; color: var(--wood-deep); font-family: Georgia, serif; font-size: 2.35rem; line-height: 1.1; }
+  h2 { margin: 0 0 14px; color: var(--wood-deep); font-family: Georgia, serif; font-size: 1.65rem; }
+  h3 { margin: 22px 0 10px; color: var(--wood-deep); font-family: Georgia, serif; font-size: 1.3rem; }
+  h4 { margin: 16px 0 8px; color: var(--wood-deep); font-size: 1.08rem; }
+  .rule { width: 72px; margin: 13px 0; border: none; border-top: 3px solid var(--gold); }
+  .intro { max-width: 760px; color: var(--muted); line-height: 1.45; }
+  .status {
+    min-height: 52px; margin: 20px 0; padding: 13px 16px; border: 2px solid var(--line);
+    border-radius: 9px; background: #eee4cf; line-height: 1.35;
+  }
+  .status.good { border-color: var(--good); color: var(--good); background: #e8f2e6; font-weight: 700; }
+  .status.bad { border-color: var(--bad); color: var(--bad); background: #f9e7e3; font-weight: 700; }
+  label { display: block; margin-bottom: 7px; font-weight: 700; }
+  input[type="search"], input[type="text"] {
+    width: 100%; min-height: 52px; padding: 10px 13px; border: 2px solid var(--line);
+    border-radius: 8px; background: white; color: var(--ink); font: inherit;
+  }
+  input:focus, button:focus, a:focus { outline: 4px solid var(--focus); outline-offset: 2px; }
+  .searchbox { max-width: 680px; margin: 22px 0 8px; }
+  .count { color: var(--muted); }
+  .pin-list { display: grid; gap: 14px; margin-top: 16px; }
+  .pin-card {
+    display: grid; grid-template-columns: 150px 1fr auto; gap: 18px; align-items: center;
+    padding: 18px; border: 2px solid var(--line); border-radius: 11px; background: var(--card);
+  }
+  .pin-number { color: var(--wood-deep); font-family: Georgia, serif; font-size: 2.15rem; font-weight: 700; letter-spacing: 2px; }
+  .pin-card p { margin: 4px 0; line-height: 1.35; }
+  .pin-card .label { color: var(--muted); font-size: .9rem; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; }
+  button, .button {
+    min-height: 50px; padding: 11px 18px; border: 2px solid var(--wood-deep); border-radius: 9px;
+    background: var(--wood); color: white; font: inherit; font-weight: 700; cursor: pointer;
+    text-decoration: none; display: inline-block; text-align: center;
+  }
+  button.secondary { background: #e9dfc9; color: var(--wood-deep); border-color: var(--line); }
+  button:disabled { opacity: .55; cursor: wait; }
+  .detail { margin-top: 30px; padding-top: 24px; border-top: 3px solid var(--gold); }
+  .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 26px; margin: 0; }
+  .fact { padding: 10px 0; border-bottom: 1px solid #cfc2ab; }
+  .fact dt { color: var(--muted); font-size: .9rem; font-weight: 700; }
+  .fact dd { margin: 3px 0 0; overflow-wrap: anywhere; line-height: 1.35; }
+  .character, .day, .change-box {
+    margin: 14px 0; padding: 17px; border: 2px solid var(--line); border-radius: 10px; background: var(--card);
+  }
+  .character dl { display: grid; grid-template-columns: 190px 1fr; margin: 0; }
+  .character dt, .character dd { margin: 0; padding: 7px 8px 7px 0; border-bottom: 1px solid #ddd1ba; overflow-wrap: anywhere; line-height: 1.35; }
+  .character dt { color: var(--muted); font-weight: 700; }
+  .portrait { display: block; width: 110px; height: 110px; object-fit: cover; border: 2px solid var(--line); border-radius: 8px; }
+  ol.picks { margin: 8px 0 8px 24px; padding: 0; line-height: 1.45; }
+  ol.picks li { margin: 7px 0; overflow-wrap: anywhere; }
+  pre {
+    max-height: 360px; overflow: auto; padding: 13px; border: 1px solid var(--line); border-radius: 8px;
+    background: #f7f1e4; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .9rem; line-height: 1.4;
+  }
+  .warning { border-color: var(--ember); background: #fff3e4; }
+  .change-grid { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: end; max-width: 620px; }
+  .change-grid label { margin: 0; }
+  .change-grid input { margin-top: 7px; font-size: 1.35rem; letter-spacing: 5px; text-align: center; }
+  .small { color: var(--muted); font-size: .94rem; line-height: 1.45; }
+  .empty { padding: 18px; border: 2px dashed var(--line); border-radius: 10px; color: var(--muted); }
+  footer { max-width: 1060px; margin: 16px auto 0; color: #a08d73; text-align: center; font-size: .85rem; }
+  @media (max-width: 720px) {
+    body { padding: 12px 8px 28px; font-size: 17px; }
+    .sheet { padding: 20px 16px; }
+    h1 { font-size: 2rem; }
+    .pin-card { grid-template-columns: 1fr; gap: 8px; }
+    .pin-card button { width: 100%; }
+    .facts { grid-template-columns: 1fr; }
+    .character dl { grid-template-columns: 1fr; }
+    .character dt { border-bottom: none; padding-bottom: 0; }
+    .character dd { padding-top: 1px; }
+    .change-grid { grid-template-columns: 1fr; }
+    .change-grid button { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="sheet">
+    <a class="back" href="admin-menu.html">&larr; Back to Admin Menu</a>
+    <p class="kicker">Mogollon's Hearth</p>
+    <h1>Visit PINs</h1>
+    <hr class="rule" />
+    <p class="intro">Find a guest's visit by its four-digit PIN. Open a visit to see the information stored for it, or change its PIN when the guest has forgotten the old one.</p>
+
+    <div id="status" class="status" role="status" aria-live="polite">Loading the PIN list...</div>
+    <button id="reloadBtn" class="secondary" type="button">Read the list again</button>
+
+    <div class="searchbox">
+      <label for="search">Search by PIN, name, or arrival date</label>
+      <input id="search" type="search" autocomplete="off" placeholder="Type a PIN, a name, or a date" />
+    </div>
+    <p id="count" class="count"></p>
+    <section aria-labelledby="listHeading">
+      <h2 id="listHeading">PINs in use</h2>
+      <div id="pinList" class="pin-list"></div>
+    </section>
+
+    <section id="detail" class="detail" hidden aria-labelledby="detailHeading">
+      <h2 id="detailHeading">Visit information</h2>
+      <div id="detailBody"></div>
+
+      <div class="change-box warning">
+        <h3>Change this visit's PIN</h3>
+        <p>Use this when a guest has forgotten the PIN. Type a new four-digit PIN and press <strong>Change PIN</strong>.</p>
+        <p><strong>After a change:</strong> the old PIN will no longer fetch this visit. The old visit file remains in the repository because the Worker has no road to remove a file.</p>
+        <div class="change-grid">
+          <label for="newPin">New four-digit PIN
+            <input id="newPin" type="text" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="1234" />
+          </label>
+          <button id="changeBtn" type="button">Change PIN</button>
+        </div>
+        <p id="changeStatus" class="small" role="status" aria-live="polite"></p>
+      </div>
+      <p class="small">There is no Delete button on this page. The Worker has no road to remove a visit file, so this page does not offer a delete that would not work.</p>
+    </section>
+  </div>
+</main>
+<footer>Where the Rim touches the Sky</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var ROAD = "https://mogollons-journal-send.claypnw.workers.dev/";
+  var LIST_PATH = "visits/pins.json";
+  var statusEl = document.getElementById("status");
+  var countEl = document.getElementById("count");
+  var listEl = document.getElementById("pinList");
+  var searchEl = document.getElementById("search");
+  var detailEl = document.getElementById("detail");
+  var detailBody = document.getElementById("detailBody");
+  var newPinEl = document.getElementById("newPin");
+  var changeBtn = document.getElementById("changeBtn");
+  var changeStatus = document.getElementById("changeStatus");
+  var reloadBtn = document.getElementById("reloadBtn");
+
+  var pinList = null;
+  var rows = {};
+  var selectedPin = "";
+
+  function setStatus(text, kind) {
+    statusEl.textContent = text;
+    statusEl.className = "status" + (kind ? " " + kind : "");
+  }
+  function textEl(tag, cls, text) {
+    var el = document.createElement(tag);
+    if (cls) el.className = cls;
+    el.textContent = text === undefined || text === null ? "" : String(text);
+    return el;
+  }
+  function road(body) {
+    return fetch(ROAD, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    }).then(function (r) {
+      return r.json().catch(function () { return null; }).then(function (ans) {
+        if (!r.ok || !ans || ans.ok !== true) {
+          var err = new Error("The Worker answered " + r.status + (ans && ans.error ? ": " + ans.error : ""));
+          err.status = r.status;
+          throw err;
+        }
+        return ans;
+      });
+    });
+  }
+  function readRepo(path) {
+    return road({ path: path, read: true }).then(function (ans) { return String(ans.text || ""); });
+  }
+  function writeRepo(path, text) {
+    return road({ path: path, text: text });
+  }
+  function parseList(text) {
+    var list = JSON.parse(text);
+    if (!list || list.kind !== "hearths-door-pins" || !list.pins || typeof list.pins !== "object") {
+      throw new Error("The file that answered for the PIN list was not the PIN list.");
+    }
+    return list;
+  }
+  function readList() {
+    return readRepo(LIST_PATH).then(parseList);
+  }
+  function visitPath(pin) { return "visits/by-pin/" + pin + ".json"; }
+  function rightName(s) { return String(s || "").replace(/\s+/g, " ").replace(/^\s+|\s+$/g, ""); }
+
+  var WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  function dateWords(iso) {
+    var m = String(iso || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!m) return String(iso || "");
+    var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    if (isNaN(d.getTime())) return String(iso || "");
+    return WEEKDAYS[d.getUTCDay()] + ", " + MONTHS[d.getUTCMonth()] + " " + d.getUTCDate() + ", " + d.getUTCFullYear();
+  }
+  function timeWords(iso) {
+    if (!iso) return "Not stored";
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return String(iso);
+    try {
+      return new Intl.DateTimeFormat("en-US", {
+        timeZone: "America/Phoenix", weekday: "long", year: "numeric", month: "long", day: "numeric",
+        hour: "numeric", minute: "2-digit", timeZoneName: "short"
+      }).format(d) + " (" + String(iso) + ")";
+    } catch (e) {
+      return d.toLocaleString() + " (" + String(iso) + ")";
+    }
+  }
+  function characterLine(c) {
+    if (!c) return "";
+    var s = String(c.name || "");
+    if (c.byname && String(c.byname) !== s) s += " — " + String(c.byname);
+    return s;
+  }
+  function rowSearchText(pin, row) {
+    var parts = [pin, row.entry.arrival, row.entry.govname, row.entry.savedAt];
+    if (row.visit && row.visit.characters) {
+      row.visit.characters.forEach(function (c) {
+        if (!c) return;
+        parts.push(c.name, c.byname, c.govname, c.email, c.from, c.going);
+      });
+    }
+    return parts.join(" ").toLowerCase();
+  }
+
+  function loadAll(keepSelection) {
+    setStatus("Loading the PIN list and the visit files...");
+    reloadBtn.disabled = true;
+    return readList().then(function (list) {
+      pinList = list;
+      var pins = Object.keys(list.pins).sort();
+      var jobs = pins.map(function (pin) {
+        return readRepo(visitPath(pin)).then(function (text) {
+          var visit = null, error = "";
+          try {
+            visit = JSON.parse(text);
+            if (!visit || visit.kind !== "hearths-door-visit") throw new Error("The file under this PIN was not a visit file.");
+          } catch (e) { error = e.message; visit = null; }
+          rows[pin] = { entry: list.pins[pin], visit: visit, error: error };
+        }).catch(function (err) {
+          rows[pin] = { entry: list.pins[pin], visit: null, error: err.message };
+        });
+      });
+      return Promise.all(jobs).then(function () { return pins; });
+    }).then(function (pins) {
+      Object.keys(rows).forEach(function (pin) { if (!pinList.pins[pin]) delete rows[pin]; });
+      renderList();
+      if (keepSelection && selectedPin && rows[selectedPin]) renderDetail(selectedPin);
+      else if (selectedPin && !rows[selectedPin]) { selectedPin = ""; detailEl.hidden = true; }
+      setStatus(pins.length ? "The PIN list is loaded." : "No PINs stand in the list yet.", pins.length ? "good" : "");
+    }).catch(function (err) {
+      setStatus("The PIN list could not be loaded. " + err.message, "bad");
+    }).then(function () { reloadBtn.disabled = false; });
+  }
+
+  function renderList() {
+    var q = searchEl.value.replace(/^\s+|\s+$/g, "").toLowerCase();
+    var pins = pinList ? Object.keys(pinList.pins).sort() : [];
+    var shown = pins.filter(function (pin) { return !q || rowSearchText(pin, rows[pin]).indexOf(q) >= 0; });
+    listEl.innerHTML = "";
+    countEl.textContent = shown.length + " of " + pins.length + (pins.length === 1 ? " PIN shown." : " PINs shown.");
+    if (!shown.length) {
+      listEl.appendChild(textEl("p", "empty", pins.length ? "No PIN matches the search." : "No PINs stand in the list yet."));
+      return;
+    }
+    shown.forEach(function (pin) {
+      var row = rows[pin];
+      var card = document.createElement("article");
+      card.className = "pin-card";
+      var pinBox = document.createElement("div");
+      pinBox.appendChild(textEl("div", "label", "PIN"));
+      pinBox.appendChild(textEl("div", "pin-number", pin));
+      card.appendChild(pinBox);
+
+      var facts = document.createElement("div");
+      facts.appendChild(textEl("p", "", "Arrival: " + dateWords(row.entry.arrival) + " (" + row.entry.arrival + ")"));
+      facts.appendChild(textEl("p", "", "Book name: " + (row.entry.govname || "Not stored")));
+      var names = [];
+      if (row.visit && row.visit.characters) row.visit.characters.forEach(function (c) { var s = characterLine(c); if (s) names.push(s); });
+      facts.appendChild(textEl("p", "", "Characters: " + (names.length ? names.join("; ") : (row.error ? "The visit file could not be read" : "No character names stored"))));
+      facts.appendChild(textEl("p", "", "Saved: " + timeWords(row.entry.savedAt)));
+      if (row.error) facts.appendChild(textEl("p", "", "Visit file problem: " + row.error));
+      card.appendChild(facts);
+
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = "View visit";
+      btn.setAttribute("data-view-pin", pin);
+      btn.addEventListener("click", function () { selectPin(pin); });
+      card.appendChild(btn);
+      listEl.appendChild(card);
+    });
+  }
+
+  function addFact(parent, label, value) {
+    var wrap = document.createElement("div");
+    wrap.className = "fact";
+    wrap.appendChild(textEl("dt", "", label));
+    wrap.appendChild(textEl("dd", "", value));
+    parent.appendChild(wrap);
+  }
+  function displayValue(v) {
+    if (v === undefined) return "Not stored";
+    if (v === null) return "Stored as empty (null)";
+    if (typeof v === "boolean") return v ? "Yes" : "No";
+    if (Array.isArray(v)) return v.length ? JSON.stringify(v) : "Empty list";
+    if (typeof v === "object") return JSON.stringify(v);
+    return String(v);
+  }
+  function addSection(title) {
+    var h = textEl("h3", "", title);
+    detailBody.appendChild(h);
+    return h;
+  }
+  function renderCharacters(visit) {
+    addSection("Characters");
+    var chars = Array.isArray(visit.characters) ? visit.characters : [];
+    if (!chars.length) { detailBody.appendChild(textEl("p", "empty", "No characters stand in this visit file.")); return; }
+    chars.forEach(function (c, i) {
+      var box = document.createElement("div");
+      box.className = "character";
+      box.appendChild(textEl("h4", "", "Character " + (i + 1) + (c && c.name ? ": " + c.name : "")));
+      if (!c || typeof c !== "object") { box.appendChild(textEl("p", "", displayValue(c))); detailBody.appendChild(box); return; }
+      var dl = document.createElement("dl");
+      Object.keys(c).forEach(function (key) {
+        var dt = textEl("dt", "", key);
+        var dd = document.createElement("dd");
+        if (key === "portrait") {
+          var p = String(c[key] || "");
+          if (!p) dd.textContent = "No portrait stored";
+          else if (p.indexOf("data:image/") === 0 || /^https?:\/\//.test(p)) {
+            var img = document.createElement("img");
+            img.className = "portrait"; img.src = p; img.alt = "Stored portrait for " + (c.name || "this character");
+            dd.appendChild(img);
+            dd.appendChild(textEl("div", "small", "A portrait is stored."));
+          } else dd.textContent = "A portrait value is stored (" + p.length + " characters).";
+        } else {
+          dd.textContent = displayValue(c[key]);
+        }
+        dl.appendChild(dt); dl.appendChild(dd);
+      });
+      box.appendChild(dl);
+      detailBody.appendChild(box);
+    });
+  }
+  function pickLabel(p, pos) {
+    if (!p || typeof p !== "object") return displayValue(p);
+    var parts = [];
+    parts.push("Place ID: " + (p.id === undefined ? "Not stored" : String(p.id)));
+    if (p.ord !== undefined) parts.push("stored order number: " + String(p.ord));
+    Object.keys(p).forEach(function (k) {
+      if (k !== "id" && k !== "ord" && k !== "day") parts.push(k + ": " + displayValue(p[k]));
+    });
+    return parts.join(" · ");
+  }
+  function renderDays(visit) {
+    addSection("Days, dates, quests, and picks");
+    var picks = Array.isArray(visit.picks) ? visit.picks : [];
+    var dates = Array.isArray(visit.dayDates) ? visit.dayDates : [];
+    var quest = visit.quest && typeof visit.quest === "object" ? visit.quest : {};
+    var savedDays = visit.savedDays && typeof visit.savedDays === "object" ? visit.savedDays : {};
+    var days = {};
+    dates.forEach(function (_, i) { days[i] = true; });
+    picks.forEach(function (p) { if (p && typeof p.day === "number" && isFinite(p.day)) days[p.day] = true; });
+    Object.keys(quest).forEach(function (k) { if (/^\d+$/.test(k)) days[+k] = true; });
+    Object.keys(savedDays).forEach(function (k) { if (/^\d+$/.test(k)) days[+k] = true; });
+    if (typeof visit.day === "number") days[visit.day] = true;
+    var nums = Object.keys(days).map(Number).sort(function (a, b) { return a - b; });
+    if (!nums.length) { detailBody.appendChild(textEl("p", "empty", "No day information stands in this visit file.")); return; }
+    nums.forEach(function (d) {
+      var box = document.createElement("div");
+      box.className = "day";
+      var date = dates[d];
+      box.appendChild(textEl("h4", "", "Day " + (d + 1) + (date ? " — " + dateWords(date) + " (" + date + ")" : " — No date stored")));
+      var q = quest[String(d)];
+      if (q && typeof q === "object") {
+        box.appendChild(textEl("p", "", "Quest day: " + (q.quest ? "Yes" : "No")));
+        box.appendChild(textEl("p", "", "Quest goal: " + (q.goal ? String(q.goal) : "No goal stored")));
+      } else {
+        box.appendChild(textEl("p", "", "Quest information: No quest entry stored for this day."));
+      }
+      var mark = savedDays[String(d)];
+      if (mark) box.appendChild(textEl("p", "", "Saved mark: " + JSON.stringify(mark)));
+      var dayPicks = picks.filter(function (p) { return p && p.day === d; });
+      box.appendChild(textEl("h4", "", "Picks in the order they stand in the file (" + dayPicks.length + ")"));
+      if (!dayPicks.length) box.appendChild(textEl("p", "", "No picks stand on this day."));
+      else {
+        var ol = document.createElement("ol"); ol.className = "picks";
+        dayPicks.forEach(function (p) { ol.appendChild(textEl("li", "", pickLabel(p))); });
+        box.appendChild(ol);
+      }
+      detailBody.appendChild(box);
+    });
+    var noDay = picks.filter(function (p) { return !p || typeof p.day !== "number"; });
+    if (noDay.length) {
+      var box2 = document.createElement("div"); box2.className = "day";
+      box2.appendChild(textEl("h4", "", "Picks with no day number (" + noDay.length + ")"));
+      var ol2 = document.createElement("ol"); ol2.className = "picks";
+      noDay.forEach(function (p) { ol2.appendChild(textEl("li", "", pickLabel(p))); });
+      box2.appendChild(ol2); detailBody.appendChild(box2);
+    }
+  }
+  function renderPieces(visit) {
+    addSection("Story pieces");
+    var found = [];
+    Object.keys(visit).forEach(function (key) {
+      if (key.toLowerCase().indexOf("piece") >= 0 && Array.isArray(visit[key])) found.push({ key: key, items: visit[key] });
+    });
+    if (!found.length) {
+      detailBody.appendChild(textEl("p", "", "No story pieces stand in this visit file."));
+      return;
+    }
+    found.forEach(function (group) {
+      detailBody.appendChild(textEl("h4", "", group.key + ": " + group.items.length + (group.items.length === 1 ? " piece" : " pieces")));
+      if (!group.items.length) return;
+      var ol = document.createElement("ol"); ol.className = "picks";
+      group.items.forEach(function (piece) {
+        var label = "Piece";
+        if (piece && typeof piece === "object") {
+          var date = piece.date || piece.day || piece.dateISO || piece.createdAt || piece.madeOn || "";
+          var place = piece.placeName || piece.name || piece.title || piece.placeCode || "";
+          label = (date ? dateWords(date) || String(date) : "No date stored") + (place ? " — " + String(place) : "");
+        }
+        ol.appendChild(textEl("li", "", label));
+      });
+      detailBody.appendChild(ol);
+    });
+  }
+  function renderOther(visit) {
+    var handled = { kind: 1, key: 1, savedAt: 1, characters: 1, picks: 1, start: 1, dayDates: 1, quest: 1, savedDays: 1, day: 1 };
+    var otherKeys = Object.keys(visit).filter(function (k) { return !handled[k] && k.toLowerCase().indexOf("piece") < 0; });
+    if (!otherKeys.length) return;
+    addSection("Other stored information");
+    otherKeys.forEach(function (key) {
+      detailBody.appendChild(textEl("h4", "", key));
+      var pre = textEl("pre", "", JSON.stringify(visit[key], null, 2));
+      detailBody.appendChild(pre);
+    });
+  }
+  function renderDetail(pin) {
+    var row = rows[pin];
+    if (!row) return;
+    selectedPin = pin;
+    detailBody.innerHTML = "";
+    document.getElementById("detailHeading").textContent = "Visit information — PIN " + pin;
+    var facts = document.createElement("dl"); facts.className = "facts";
+    addFact(facts, "PIN", pin);
+    addFact(facts, "Arrival date", dateWords(row.entry.arrival) + " (" + row.entry.arrival + ")");
+    addFact(facts, "Book / GOVMNT name", row.entry.govname || "Not stored");
+    addFact(facts, "Saved time in the PIN list", timeWords(row.entry.savedAt));
+    if (row.visit) {
+      addFact(facts, "Visit file saved time", timeWords(row.visit.savedAt));
+      addFact(facts, "Visit start", row.visit.start ? dateWords(row.visit.start) + " (" + row.visit.start + ")" : "Not stored");
+      addFact(facts, "Current day number in the file", row.visit.day === undefined ? "Not stored" : "Day " + (+row.visit.day + 1));
+      addFact(facts, "Visit file", visitPath(pin));
+    }
+    detailBody.appendChild(facts);
+    if (row.error) {
+      detailBody.appendChild(textEl("p", "status bad", "The visit file could not be read: " + row.error));
+      detailEl.hidden = false;
+      return;
+    }
+    if (!row.visit) return;
+    renderCharacters(row.visit);
+    renderDays(row.visit);
+    renderPieces(row.visit);
+    renderOther(row.visit);
+    newPinEl.value = "";
+    changeStatus.textContent = "";
+    detailEl.hidden = false;
+  }
+  function selectPin(pin) {
+    renderDetail(pin);
+    detailEl.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function changePin() {
+    var oldPin = selectedPin;
+    var row = rows[oldPin];
+    var newPin = newPinEl.value.replace(/\s+/g, "");
+    changeStatus.textContent = "";
+    if (!row || !row.visit) { changeStatus.textContent = "Open a visit first."; return; }
+    if (!/^\d{4}$/.test(newPin)) { changeStatus.textContent = "The new PIN must stand as four digits — no more, no fewer."; newPinEl.focus(); return; }
+    if (newPin === oldPin) { changeStatus.textContent = "That is the PIN this visit already uses. Type a different PIN."; newPinEl.focus(); return; }
+    changeBtn.disabled = true;
+    changeStatus.textContent = "Checking the PIN list again before anything is written...";
+    readList().then(function (freshList) {
+      var entry = freshList.pins[oldPin];
+      if (!entry) throw new Error("The PIN list no longer names PIN " + oldPin + ". Nothing was written.");
+      var other = freshList.pins[newPin];
+      if (other && (other.arrival !== entry.arrival || rightName(other.govname) !== rightName(entry.govname))) {
+        throw new Error("PIN " + newPin + " is already used by another visit. Nothing was written.");
+      }
+      return readRepo(visitPath(oldPin)).then(function (text) {
+        var visit = JSON.parse(text);
+        if (!visit || visit.kind !== "hearths-door-visit" || !visit.key ||
+            String(visit.key.pin || "") !== oldPin || visit.key.arrival !== entry.arrival ||
+            rightName(visit.key.govname) !== rightName(entry.govname)) {
+          throw new Error("The visit file and the PIN list do not name the same visit. Nothing was written.");
+        }
+        var moved = JSON.parse(JSON.stringify(visit));
+        moved.key.pin = newPin;
+        changeStatus.textContent = "Writing the visit under PIN " + newPin + "...";
+        return writeRepo(visitPath(newPin), JSON.stringify(moved, null, 2)).then(function () {
+          delete freshList.pins[oldPin];
+          freshList.pins[newPin] = entry;
+          freshList.updatedAt = new Date().toISOString();
+          changeStatus.textContent = "Moving the PIN list entry...";
+          return writeRepo(LIST_PATH, JSON.stringify(freshList, null, 2));
+        }).then(function () {
+          changeStatus.textContent = "Reading both files back...";
+          return Promise.all([readRepo(visitPath(newPin)), readList()]);
+        }).then(function (answers) {
+          var backVisit = JSON.parse(answers[0]);
+          var backList = answers[1];
+          var stands = backVisit && backVisit.key && String(backVisit.key.pin) === newPin &&
+            backList.pins[newPin] && !backList.pins[oldPin] &&
+            backList.pins[newPin].arrival === entry.arrival &&
+            rightName(backList.pins[newPin].govname) === rightName(entry.govname);
+          if (!stands) throw new Error("The read-back did not prove the change. Check the list before telling the guest a PIN.");
+          selectedPin = newPin;
+          return loadAll(false).then(function () {
+            renderDetail(newPin);
+            setStatus("PIN changed and read back: this visit now uses PIN " + newPin + ". The old PIN " + oldPin + " will no longer fetch it.", "good");
+            changeStatus.textContent = "Done. This visit now uses PIN " + newPin + ".";
+          });
+        });
+      });
+    }).catch(function (err) {
+      changeStatus.textContent = "The PIN was not changed. " + err.message;
+      setStatus("The PIN change did not stand. " + err.message, "bad");
+    }).then(function () { changeBtn.disabled = false; });
+  }
+
+  searchEl.addEventListener("input", renderList);
+  reloadBtn.addEventListener("click", function () { loadAll(true); });
+  changeBtn.addEventListener("click", changePin);
+  newPinEl.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); changePin(); } });
+  loadAll(false);
+})();
+</script>
+</body>
+</html>
