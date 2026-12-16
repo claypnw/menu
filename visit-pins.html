@@ -17,7 +17,7 @@
   }
   * { box-sizing: border-box; }
   body {
-    margin: 0; min-height: 100vh; padding: 24px 16px 36px;
+    margin: 0; min-height: 100vh; padding: 58px 16px 36px;
     background: radial-gradient(120% 90% at 50% 0%, #3a2a1c 0%, var(--bg) 60%, #180f09 100%);
     color: var(--ink); font-family: Arial, "Trebuchet MS", sans-serif; font-size: 18px;
   }
@@ -26,14 +26,20 @@
     background: var(--paper); border: 2px solid var(--line); border-radius: 14px;
     box-shadow: 0 18px 50px rgba(0,0,0,.5); padding: 28px;
   }
-  .back {
-    display: inline-block; margin-bottom: 18px; color: var(--wood-deep); font-weight: 700;
-  }
+  /* The one Back button (the standing drawing): a fixed chip at the
+     top left, dark ground, gold words, staying in place while the
+     reader scrolls — the same chip the Morning Dashboard wears. */
+  .menu-back { position: fixed; top: 10px; left: 10px; z-index: 60;
+    display: inline-block; padding: 8px 14px; color: #e8b64c;
+    background: rgba(24,15,9,.88); border: 2px solid #8f8068;
+    border-radius: 10px; font-family: Georgia, "Times New Roman", serif;
+    font-weight: 700; font-size: 11pt; text-decoration: none; }
+  @media print { .menu-back { display: none; } }
   .kicker { margin: 0 0 4px; color: var(--ember); font-family: Georgia, serif; letter-spacing: 3px; font-size: .95rem; }
   h1 { margin: 0; color: var(--wood-deep); font-family: Georgia, serif; font-size: 2.35rem; line-height: 1.1; }
   h2 { margin: 0 0 14px; color: var(--wood-deep); font-family: Georgia, serif; font-size: 1.65rem; }
   h3 { margin: 22px 0 10px; color: var(--wood-deep); font-family: Georgia, serif; font-size: 1.3rem; }
-  h4 { margin: 16px 0 8px; color: var(--wood-deep); font-size: 1.08rem; }
+  h4 { margin: 16px 0 8px; color: var(--wood-deep); font-family: Georgia, serif; font-size: 1.08rem; }
   .rule { width: 72px; margin: 13px 0; border: none; border-top: 3px solid var(--gold); }
   .intro { max-width: 760px; color: var(--muted); line-height: 1.45; }
   .status {
@@ -49,8 +55,11 @@
   }
   .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; margin: 16px 0; }
   .form-grid .wide { grid-column: 1 / -1; }
-  button.danger { background: var(--bad); border-color: #5f130c; }
-  button.danger.armed { background: #c22e1d; border-color: var(--bad); }
+  /* Delete is a working button: it wears the same dark-wood dress
+     as every other working button (the copy editor's read,
+     2026-12-16). Its words and the two-press check carry the warning. */
+  button.danger { background: var(--wood); border-color: var(--wood-deep); }
+  button.danger.armed { background: var(--wood); border-color: var(--wood-deep); }
   input:focus, button:focus, a:focus { outline: 4px solid var(--focus); outline-offset: 2px; }
   .searchbox { max-width: 680px; margin: 22px 0 8px; }
   .count { color: var(--muted); }
@@ -67,7 +76,6 @@
     background: var(--wood); color: white; font: inherit; font-weight: 700; cursor: pointer;
     text-decoration: none; display: inline-block; text-align: center;
   }
-  button.secondary { background: #e9dfc9; color: var(--wood-deep); border-color: var(--line); }
   button:disabled { opacity: .55; cursor: wait; }
   .detail { margin-top: 30px; padding-top: 24px; border-top: 3px solid var(--gold); }
   .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 26px; margin: 0; }
@@ -95,7 +103,7 @@
   .empty { padding: 18px; border: 2px dashed var(--line); border-radius: 10px; color: var(--muted); }
   footer { max-width: none; margin: 16px auto 0; color: #a08d73; text-align: center; font-size: .85rem; }
   @media (max-width: 720px) {
-    body { padding: 12px 8px 28px; font-size: 17px; }
+    body { padding: 54px 8px 28px; font-size: 17px; }
     .sheet { padding: 20px 16px; }
     h1 { font-size: 2rem; }
     .pin-card { grid-template-columns: 1fr; gap: 8px; }
@@ -112,8 +120,7 @@
 <style>
   /* THE HELP TAB (the standing drawing): the one Band-Aid mark of
      help — tan plaster, brown edge, dotted, turned -20 degrees,
-     with the word help written on the bandage itself. The whole
-     bandage is the button: a tap anywhere on it opens help. */
+     pale pad, over the words in the dark chip. */
   .mh-help-tab{
     position:fixed;right:0;top:36%;width:44px;z-index:45;
     text-align:center;text-decoration:none;
@@ -126,27 +133,36 @@
     background-size:8px 8px;background-position:center;
     transform:rotate(-20deg);box-shadow:0 1px 3px rgba(0,0,0,.55);
   }
-  .mh-help-onband{
-    display:block;position:absolute;left:50%;top:50%;
-    transform:translate(-50%,-52%);
-    font-size:10px;font-weight:bold;letter-spacing:.3px;line-height:1;
-    color:#4a2a0e;white-space:nowrap;
+  .mh-help-pad{
+    display:block;position:absolute;left:50%;top:50%;width:13px;height:10px;
+    margin:-5px 0 0 -7px;background:#f0d7ae;border-radius:2px;
+  }
+  .mh-help-words{
+    display:block;margin-top:7px;padding:3px 1px;font-size:12.5px;line-height:1.25;
+    color:#ffe9b0;background:#2e2013;border:1px solid #6b5320;border-radius:7px;
+  }
+  .mh-help-footlink{display:none}
+  @media (max-width:784px){
+    .mh-help-tab{display:none}
+    .mh-help-footlink{
+      display:block;text-align:center;font-size:16px;color:#ffe9b0;margin:12px 0 2px;
+    }
   }
 </style>
 </head>
 <body>
-  <a class="mh-help-tab" href="help-keeper.html" aria-label="help"><span class="mh-help-band"><span class="mh-help-onband">help</span></span></a>
+  <a class="menu-back" href="admin-menu.html">&larr; Back</a>
+  <a class="mh-help-tab" href="help-keeper.html" aria-label="help"><span class="mh-help-band"><span class="mh-help-pad"></span></span><span class="mh-help-words">help</span></a>
 
 <main>
   <div class="sheet">
-    <a class="back" href="admin-menu.html">&larr; Back to Admin Menu</a>
     <p class="kicker">Mogollon's Hearth</p>
     <h1>Visit PINs</h1>
     <hr class="rule" />
     <p class="intro">Find a guest's visit by its four-digit PIN. Open a visit to see the information stored for it, change any of its fields, or change its PIN when the guest has forgotten the old one. You can also make a new character record here, and take a record out whole.</p>
 
     <div id="status" class="status" role="status" aria-live="polite">Loading the PIN list...</div>
-    <button id="reloadBtn" class="secondary" type="button">Read the list again</button>
+    <button id="reloadBtn" type="button">Read the list again</button>
 
     <div class="searchbox">
       <label for="search">Search by PIN, name, or arrival date</label>
@@ -246,7 +262,7 @@
     </section>
   </div>
 </main>
-<footer>Where the Rim touches the Sky</footer>
+<footer>Mogollon's Hearth — where the Rim touches the Sky</footer>
 
 <script>
 (function () {
@@ -345,15 +361,37 @@
     if (isNaN(d.getTime())) return String(iso || "");
     return WEEKDAYS[d.getUTCDay()] + ", " + MONTHS[d.getUTCMonth()] + " " + d.getUTCDate() + ", " + d.getUTCFullYear();
   }
+  var SKY_DAYS = ["Sundas", "Morndas", "Tirdas", "Middas", "Turdas", "Fredas", "Loredas"];
+  var SKY_MONTHS = ["Morning Star", "Sun's Dawn", "First Seed", "Rain's Hand", "Second Seed", "Midyear", "Sun's Height", "Last Seed", "Hearthfire", "Frostfall", "Sun's Dusk", "Evening Star"];
+  function ordinal(n) {
+    var s = ["th", "st", "nd", "rd"], v = n % 100;
+    return n + (s[(v - 20) % 10] || s[v] || s[0]);
+  }
+  /* The Morning Scroll's date form: the Skyrim day and date first,
+     the plain date in parentheses after it. */
+  function scrollDate(iso) {
+    var m = String(iso || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!m) return dateWords(iso);
+    var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    if (isNaN(d.getTime())) return dateWords(iso);
+    return SKY_DAYS[d.getUTCDay()] + ", the " + ordinal(d.getUTCDate()) + " of " + SKY_MONTHS[d.getUTCMonth()] +
+      " (" + dateWords(iso) + ")";
+  }
   function timeWords(iso) {
     if (!iso) return "Not stored";
     var d = new Date(iso);
     if (isNaN(d.getTime())) return String(iso);
     try {
-      return new Intl.DateTimeFormat("en-US", {
+      var parts = {};
+      new Intl.DateTimeFormat("en-US", {
         timeZone: "America/Phoenix", weekday: "long", year: "numeric", month: "long", day: "numeric",
         hour: "numeric", minute: "2-digit", timeZoneName: "short"
-      }).format(d) + " (" + String(iso) + ")";
+      }).formatToParts(d).forEach(function (p) { parts[p.type] = p.value; });
+      var when = SKY_DAYS[WEEKDAYS.indexOf(parts.weekday)] + ", the " + ordinal(+parts.day) + " of " +
+        SKY_MONTHS[MONTHS.indexOf(parts.month)] +
+        " (" + parts.weekday + ", " + parts.month + " " + parts.day + ", " + parts.year + ")" +
+        ", " + parts.hour + ":" + parts.minute + " " + (parts.dayPeriod || "") + " " + (parts.timeZoneName || "");
+      return when.replace(/\s+/g, " ").replace(/ ,/g, ",") + " (" + String(iso) + ")";
     } catch (e) {
       return d.toLocaleString() + " (" + String(iso) + ")";
     }
@@ -425,7 +463,7 @@
       card.appendChild(pinBox);
 
       var facts = document.createElement("div");
-      facts.appendChild(textEl("p", "", "Arrival: " + dateWords(row.entry.arrival) + " (" + row.entry.arrival + ")"));
+      facts.appendChild(textEl("p", "", "Arrival: " + scrollDate(row.entry.arrival)));
       facts.appendChild(textEl("p", "", "Book name: " + (row.entry.govname || "Not stored")));
       var names = [];
       if (row.visit && row.visit.characters) row.visit.characters.forEach(function (c) { var s = characterLine(c); if (s) names.push(s); });
@@ -523,7 +561,7 @@
       var box = document.createElement("div");
       box.className = "day";
       var date = dates[d];
-      box.appendChild(textEl("h4", "", "Day " + (d + 1) + (date ? " — " + dateWords(date) + " (" + date + ")" : " — No date stored")));
+      box.appendChild(textEl("h4", "", "Day " + (d + 1) + (date ? " — " + scrollDate(date) : " — No date stored")));
       var q = quest[String(d)];
       if (q && typeof q === "object") {
         box.appendChild(textEl("p", "", "Quest day: " + (q.quest ? "Yes" : "No")));
@@ -571,7 +609,7 @@
         if (piece && typeof piece === "object") {
           var date = piece.date || piece.day || piece.dateISO || piece.createdAt || piece.madeOn || "";
           var place = piece.placeName || piece.name || piece.title || piece.placeCode || "";
-          label = (date ? dateWords(date) || String(date) : "No date stored") + (place ? " — " + String(place) : "");
+          label = (date ? scrollDate(date) : "No date stored") + (place ? " — " + String(place) : "");
         }
         ol.appendChild(textEl("li", "", label));
       });
@@ -602,12 +640,12 @@
     document.getElementById("detailHeading").textContent = "Visit information — PIN " + pin;
     var facts = document.createElement("dl"); facts.className = "facts";
     addFact(facts, "PIN", pin);
-    addFact(facts, "Arrival date", dateWords(row.entry.arrival) + " (" + row.entry.arrival + ")");
+    addFact(facts, "Arrival date", scrollDate(row.entry.arrival));
     addFact(facts, "Book / GOVMNT name", row.entry.govname || "Not stored");
     addFact(facts, "Saved time in the PIN list", timeWords(row.entry.savedAt));
     if (row.visit) {
       addFact(facts, "Visit file saved time", timeWords(row.visit.savedAt));
-      addFact(facts, "Visit start", row.visit.start ? dateWords(row.visit.start) + " (" + row.visit.start + ")" : "Not stored");
+      addFact(facts, "Visit start", row.visit.start ? scrollDate(row.visit.start) : "Not stored");
       addFact(facts, "Current day number in the file", row.visit.day === undefined ? "Not stored" : "Day " + (+row.visit.day + 1));
       addFact(facts, "Visit file", visitPath(pin));
     }
@@ -910,5 +948,6 @@
   loadAll(false);
 })();
 </script>
+  <a class="mh-help-footlink" href="help-keeper.html">help</a>
 </body>
 </html>
