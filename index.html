@@ -18,7 +18,7 @@
     padding: 28px 20px 24px;
   }
   .sheet {
-    width: 100%; max-width: 920px; display: grid; grid-template-columns: 1fr 1fr;
+    width: 100%; max-width: none; display: grid; grid-template-columns: 1fr 1fr;
     background: var(--paper); border: 2px solid var(--line); border-radius: 14px;
     overflow: hidden; box-shadow: 0 18px 50px rgba(0,0,0,.5);
   }
@@ -45,7 +45,7 @@
   a.btn:active { transform: translateY(2px); box-shadow: 0 2px 8px rgba(0,0,0,.18); }
   a.btn .t { display: block; font-size: 1.2rem; font-weight: 700; font-family: Georgia, serif; color: var(--wood-deep); }
   a.btn .d { display: block; margin-top: 2px; color: var(--muted); font-size: .9rem; }
-  footer { margin-top: 18px; color: #8a7c68; font-size: .8rem; text-align: center; max-width: 920px; }
+  footer { margin-top: 18px; color: #8a7c68; font-size: .8rem; text-align: center; max-width: none; width: 100%; }
   @media (max-width: 700px) {
     .sheet { grid-template-columns: 1fr; }
     .art img { height: 210px; }
@@ -56,8 +56,7 @@
 <style>
   /* THE HELP TAB (the standing drawing): the one Band-Aid mark of
      help — tan plaster, brown edge, dotted, turned -20 degrees,
-     with the word help written on the bandage itself. The whole
-     bandage is the button: a tap anywhere on it opens help. */
+     pale pad, over the words in the dark chip. */
   .mh-help-tab{
     position:fixed;right:0;top:36%;width:44px;z-index:45;
     text-align:center;text-decoration:none;
@@ -70,16 +69,25 @@
     background-size:8px 8px;background-position:center;
     transform:rotate(-20deg);box-shadow:0 1px 3px rgba(0,0,0,.55);
   }
-  .mh-help-onband{
-    display:block;position:absolute;left:50%;top:50%;
-    transform:translate(-50%,-52%);
-    font-size:10px;font-weight:bold;letter-spacing:.3px;line-height:1;
-    color:#4a2a0e;white-space:nowrap;
+  .mh-help-pad{
+    display:block;position:absolute;left:50%;top:50%;width:13px;height:10px;
+    margin:-5px 0 0 -7px;background:#f0d7ae;border-radius:2px;
+  }
+  .mh-help-words{
+    display:block;margin-top:7px;padding:3px 1px;font-size:12.5px;line-height:1.25;
+    color:#ffe9b0;background:#2e2013;border:1px solid #6b5320;border-radius:7px;
+  }
+  .mh-help-footlink{display:none}
+  @media (max-width:784px){
+    .mh-help-tab{display:none}
+    .mh-help-footlink{
+      display:block;text-align:center;font-size:16px;color:#ffe9b0;margin:12px 0 2px;
+    }
   }
 </style>
 </head>
 <body>
-<a class="mh-help-tab" href="help-menus.html" aria-label="help"><span class="mh-help-band"><span class="mh-help-onband">help</span></span></a>
+<a class="mh-help-tab" href="help-menus.html" aria-label="help"><span class="mh-help-band"><span class="mh-help-pad"></span></span><span class="mh-help-words">help</span></a>
   <div class="sheet">
     <div class="art"><img src="hearth-hero.jpg" alt="The stone hearth of Mogollon's Hearth, fire lit" /></div>
     <div class="doors">
@@ -107,5 +115,6 @@
     </div>
   </div>
   <footer>Where the Rim touches the Sky &middot; opens in your browser, no apps needed</footer>
+  <a class="mh-help-footlink" href="help-menus.html">help</a>
 </body>
 </html>
