@@ -23,9 +23,44 @@ td.wait{ white-space:nowrap; font-weight:bold; }
 .clean{ background:#fdf8ec; border:1px solid #c9a86a; border-radius:6px;
   padding:14px 16px; font-size:16px; }
 .foot{ margin-top:16px; font-size:13px; }
+.menu-back { position: fixed; top: 10px; left: 10px; z-index: 60;
+  display: inline-block; padding: 8px 14px; color: #e8b64c;
+  background: rgba(24,15,9,.88); border: 2px solid #8f8068;
+  border-radius: 10px; font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700; font-size: 11pt; text-decoration: none; }
+@media print { .menu-back { display: none; } }
+.mh-help-tab{
+  position:fixed;right:0;top:36%;width:44px;z-index:45;
+  text-align:center;text-decoration:none;
+  font-family:Georgia,'Times New Roman',serif;
+}
+.mh-help-band{
+  display:block;position:relative;width:38px;height:18px;margin:0 auto;
+  border:2px solid #8a5a28;border-radius:9px;background-color:#d9a05f;
+  background-image:radial-gradient(circle at center,#b57e3e 1.3px,rgba(0,0,0,0) 1.5px);
+  background-size:8px 8px;background-position:center;
+  transform:rotate(-20deg);box-shadow:0 1px 3px rgba(0,0,0,.55);
+}
+.mh-help-pad{
+  display:block;position:absolute;left:50%;top:50%;width:13px;height:10px;
+  margin:-5px 0 0 -7px;background:#f0d7ae;border-radius:2px;
+}
+.mh-help-words{
+  display:block;margin-top:7px;padding:3px 1px;font-size:12.5px;line-height:1.25;
+  color:#ffe9b0;background:#2e2013;border:1px solid #6b5320;border-radius:7px;
+}
+.mh-help-footlink{display:none}
+@media (max-width:784px){
+  .mh-help-tab{display:none}
+  .mh-help-footlink{
+    display:block;text-align:center;font-size:16px;color:#ffe9b0;margin:12px 0 2px;
+  }
+}
 </style>
 </head>
 <body>
+<a class="mh-help-tab" href="https://claypnw.github.io/menu/help-keeper.html" aria-label="help"><span class="mh-help-band"><span class="mh-help-pad"></span></span><span class="mh-help-words">help</span></a>
+<a class="menu-back" href="https://claypnw.github.io/menu/hearth-menu.html">&larr; Back</a>
 <div class="wrap">
 <div class="band"><h1>Open tickets</h1>
 <div class="sub">The questions and hand-offs between the AIs that are
@@ -34,6 +69,59 @@ on.</div></div>
 <p class="count">Open tickets: 0</p><div class="clean">No open tickets — every question between the AIs stands closed.</div>
 <p class="foot">Made by Muggy — Muse AI · Page 1 of 1 · Built December 2, 2026, 10:45 AM Arizona time. This page is
 rebuilt whenever the open set changes.</p>
+<p class="foot">Mogollon's Hearth — where the Rim touches the Sky</p>
 </div>
+<script>
+/* The return road (Clay, 2026-12-08): every page remembers the
+   menu its reader came from and sends them back to that menu.
+   The menu that opened the visit named itself in the address
+   (?from=...); the page stores that name for the whole visit,
+   so the name survives pages whose links do not carry it. The
+   name is also carried onward on links to our own pages. No
+   stored name and no name in the address: the Menu button keeps
+   the Hearth (guest) address printed in the page, so a guest
+   can never be sent to the Admin menu. */
+(function () {
+  var MENUS = {
+    "admin": "https://claypnw.github.io/menu/admin-menu.html",
+    "locals": "https://claypnw.github.io/menu/locals-menu.html",
+    "locals-admin": "https://claypnw.github.io/menu/locals-menu.html?from=admin",
+    "hearth": "https://claypnw.github.io/menu/hearth-menu.html",
+    "hearth-admin": "https://claypnw.github.io/menu/hearth-menu.html?from=admin",
+    "front": "https://claypnw.github.io/menu/"
+  };
+  var HOSTS = ["claypnw.github.io", "morning-scroll-53x.pages.dev",
+    "test-stand-6ku.pages.dev", "gilded-pages.pages.dev",
+    "my-daily-review.pages.dev", "report-on-muse-ai-communities.pages.dev",
+    "class-c-motorhome-search.pages.dev"];
+  var from = new URLSearchParams(window.location.search).get("from");
+  if (from && MENUS[from]) {
+    try { sessionStorage.setItem("menuFrom", from); } catch (e) {}
+  } else {
+    try { from = sessionStorage.getItem("menuFrom"); } catch (e) {}
+  }
+  if (!from || !MENUS[from]) return;
+  var back = document.querySelectorAll("a.menu-back, a.menu-back-foot");
+  for (var i = 0; i < back.length; i++) back[i].href = MENUS[from];
+  var links = document.querySelectorAll("a[href]");
+  for (var j = 0; j < links.length; j++) {
+    var a = links[j];
+    if (a.classList && (a.classList.contains("menu-back") ||
+        a.classList.contains("menu-back-foot"))) continue;
+    var h = a.getAttribute("href");
+    if (!h || h.charAt(0) === "#") continue;
+    if (/\.pdf($|\?)/i.test(h)) continue;
+    if (/[?&]from=/.test(h)) continue;
+    var host = "";
+    var m = h.match(/^https?:\/\/([^\/]+)/i);
+    if (m) host = m[1];
+    if (host && HOSTS.indexOf(host) < 0) continue;
+    if (!/(\.html|\/)([?#]|$)/.test(h)) continue;
+    a.setAttribute("href", h + (h.indexOf("?") < 0 ? "?" : "&") +
+      "from=" + encodeURIComponent(from));
+  }
+})();
+</script>
+  <a class="mh-help-footlink" href="https://claypnw.github.io/menu/help-keeper.html">help</a>
 </body>
 </html>
