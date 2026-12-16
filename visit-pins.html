@@ -26,9 +26,12 @@
     background: var(--paper); border: 2px solid var(--line); border-radius: 14px;
     box-shadow: 0 18px 50px rgba(0,0,0,.5); padding: 28px;
   }
-  .back {
-    display: inline-block; margin-bottom: 18px; color: var(--wood-deep); font-weight: 700;
-  }
+  .menu-back { position: fixed; top: 10px; left: 10px; z-index: 60;
+    display: inline-block; padding: 8px 14px; color: #e8b64c;
+    background: rgba(24,15,9,.88); border: 2px solid #8f8068;
+    border-radius: 10px; font-family: Georgia, "Times New Roman", serif;
+    font-weight: 700; font-size: 11pt; text-decoration: none; }
+  @media print { .menu-back { display: none; } }
   .kicker { margin: 0 0 4px; color: var(--ember); font-family: Georgia, serif; letter-spacing: 3px; font-size: .95rem; }
   h1 { margin: 0; color: var(--wood-deep); font-family: Georgia, serif; font-size: 2.35rem; line-height: 1.1; }
   h2 { margin: 0 0 14px; color: var(--wood-deep); font-family: Georgia, serif; font-size: 1.65rem; }
@@ -111,9 +114,9 @@
 </style>
 </head>
 <body>
+<a class="menu-back" href="admin-menu.html">&larr; Back</a>
 <main>
   <div class="sheet">
-    <a class="back" href="admin-menu.html">&larr; Back to Admin Menu</a>
     <p class="kicker">Mogollon's Hearth</p>
     <h1>Visit PINs</h1>
     <hr class="rule" />
