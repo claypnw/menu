@@ -293,6 +293,23 @@ DOCS_URL = "https://github.com/claypnw/system-documentation"
 # database), which the nightly jobs read at the start of each run.
 FOLLOW_LISTS_URL = "add-channels-and-handles.html"
 
+# The pages that stand on no menu (Clay's order, 2026-12-19): the
+# sweep of 2026-12-19 found eight pages standing live that no menu
+# and no dashboard pointed to, and Clay's word was to put them all
+# on the dashboard. The follow lists page above is the first of the
+# eight and already stands as its own card in the Morning reports
+# section; the other seven stand as plain link cards in their own
+# section below (see the "Pages on no menu" section in main). The
+# Black Friday report and the supplements page stand on this same
+# site, beside the dashboard; the flow chart stands in this site's
+# docs folder. BF_URL and ARCHIVE_PROCESS_URL and OPEN_TICKETS_URL
+# for three of the seven already stand below.
+SUPPLEMENTS_URL = "supplements.html"
+FLOW_CHART_URL = "docs/morning-reporting-flow-chart.html"
+STATUS_PAGE_URL = "https://claypnw.github.io/test-stand/status.html"
+CALL_SHEET_URL = ("https://gilded-pages.pages.dev/"
+                  "healthcare-call-sheet.html")
+
 # The AI Transfer Drive tree (Clay's order, 2026-11-20): the dashboard
 # reads the live tree each morning and shows its open hand-offs, with
 # the dead or unsure ones flagged in their own lines. No tree yet, or a
@@ -1810,7 +1827,10 @@ def main():
     # stays standing, but with no other AI to reach there is nothing
     # to report on it, and every ticket on the tickets card was an
     # inter-AI item. The rr_audit_card and open_tickets_card
-    # functions stand unused below their last caller.
+    # functions stand unused below their last caller. (Clay's order
+    # of 2026-12-19 puts a plain link card for the Open Tickets page
+    # back on the dashboard, in the "Pages on no menu" section
+    # below — the page, not the record-reading card.)
 
     # The standing Daily Security & Outage Brief card (Clay approved
     # the brief 2026-11-24): the morning-security-brief-daily job
@@ -1849,7 +1869,9 @@ def main():
 
     # The Black Friday card came off the dashboard at Clay's order
     # (2026-12-02): Black Friday is done, the sweep is switched off,
-    # and the list and its records are archived.
+    # and the list and its records are archived. (Clay's order of
+    # 2026-12-19 puts a plain link card for the report page back on
+    # the dashboard, in the "Pages on no menu" section below.)
 
     # The standing Menus section (Clay's order, 2026-12-06): one
     # card per menu, in the order Admin, Locals, Hearth. Each card
@@ -1884,6 +1906,65 @@ def main():
         )
     menus_html = ('<h2 class="group">Menus</h2><div class="cards">'
                   + "".join(menu_cards) + "</div>")
+
+    # The standing "Pages on no menu" section (Clay's order,
+    # 2026-12-19): plain link cards for the pages the 2026-12-19
+    # sweep found standing live with no menu pointing to them, in
+    # the sweep's own order. The eighth page of the sweep, the
+    # follow lists page, already stands as its own card in the
+    # Morning reports section above and is not repeated here. Each
+    # card carries the name Clay knows, one plain line, and one
+    # link; the pages are standing pages, not morning reports —
+    # their links carry no update time. This order of Clay's
+    # stands over the 2026-12-02 orders that took the Black Friday
+    # card and the Open tickets card off the dashboard: both pages
+    # stand here now as plain link cards (the Open tickets card
+    # here is the plain link card, not the record-reading card
+    # whose function stands unused below).
+    no_menu_cards = []
+    for nm_name, nm_det, nm_url, nm_open in (
+        ("Black Friday report",
+         "The Black Friday deal report page — the sweep's report, "
+         "last built December 1, 2026.",
+         BF_URL, "Open the report"),
+        ("Dr. Rhonda Patrick's five supplements",
+         "The page that checks Dr. Rhonda Patrick's five "
+         "supplements against your shelf.",
+         SUPPLEMENTS_URL, "Open the page"),
+        ("How talks close and move to the Archive",
+         "The page that says how a talk closes and moves to "
+         "the Archive.",
+         ARCHIVE_PROCESS_URL, "Open the page"),
+        ("Open tickets",
+         "The page of open questions and hand-offs, with who "
+         "each one waits on.",
+         OPEN_TICKETS_URL, "Open the page"),
+        ("Morning reporting — process flow chart",
+         "The flow chart of the morning reporting work.",
+         FLOW_CHART_URL, "Open the flow chart"),
+        ("What Muggy Is Working On",
+         "The status page — the boxes that show what Muggy is "
+         "working on, what waits, and what stands open.",
+         STATUS_PAGE_URL, "Open the status page"),
+        ("Gilded Pages Healthcare — Call Sheet",
+         "The working call sheet from the Gilded Pages health "
+         "care build.",
+         CALL_SHEET_URL, "Open the call sheet"),
+    ):
+        time_report.append(
+            (f"{nm_name} (standing page — not a morning report)",
+             None))
+        no_menu_cards.append(
+            '<div class="card"><div class="row">'
+            f"<h3>{nm_name}</h3>"
+            '<span class="st">Standing</span></div>'
+            f'<div class="det">{nm_det}</div>'
+            f'<div class="links"><a href="{nm_url}">'
+            f"{nm_open}</a></div></div>"
+        )
+    no_menu_html = ('<h2 class="group">Pages on no menu</h2>'
+                    '<div class="cards">'
+                    + "".join(no_menu_cards) + "</div>")
 
     # Scheduled product search cards — one per search that has run.
     try:
@@ -2155,6 +2236,7 @@ def main():
     if maker_note:
         body.append(maker_note)
     body.append(menus_html)
+    body.append(no_menu_html)
     body.append(night_html)
     if run_stats_html:
         body.append(run_stats_html)
@@ -2208,6 +2290,13 @@ def main():
     print("decisions: " + (f"{len(decisions)} waiting" if decisions else "none"))
     print("menus: the Menus section stands with 3 links — Admin Menu, "
           "Locals Menu, Hearth Menu")
+    print(f"pages on no menu: the section stands with {len(no_menu_cards)} "
+          "link cards — Black Friday report, Dr. Rhonda Patrick's five "
+          "supplements, How talks close and move to the Archive, Open "
+          "tickets, Morning reporting — process flow chart, What Muggy "
+          "Is Working On, Gilded Pages Healthcare — Call Sheet; the "
+          "eighth page of the set, Add YouTube channels and X handles, "
+          "stands as its own card in Morning reports")
     print(f"data file: morning-data.json, "
           f"{len(data_text.encode('utf-8'))} bytes, "
           f"{len(body)} sections in display order")
