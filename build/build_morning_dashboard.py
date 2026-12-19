@@ -2,9 +2,13 @@
 # ITIL standard pass, 2026-11-30: ERR shared routine, INPUT wired, VERWRITE guard, ABEND step table, RETRY ladder wired, PACING wired, CLEAN note, SIZE, VERIFY read-back wired
 """Build and publish the Morning Dashboard page — a fixed program.
 The morning-menu job collects the night's statuses into the menu record;
-this program does the mechanical part: it renders the dashboard page
-(Aela's dashboard form, the warm tan Skyrim look — Clay's direction,
-2026-11-16) and publishes it with the day's report files, at the same
+this program does the mechanical part: it renders the dashboard's
+content into the morning data file (Aela's dashboard form, the warm
+tan Skyrim look — Clay's direction, 2026-11-16). The standing
+dashboard page reads that file when it opens and fills itself from
+it — the prop-page shape (Clay's order, 2026-12-09) — so the
+night's update changes only the data file, never the page. It
+publishes the data file with the day's report files, at the same
 address the Morning Menu page has always stood at, so the admin's
 morning link opens the dashboard from 2026-11-16 on.
 
@@ -39,8 +43,23 @@ Input:  ~/workspace/goals/morning-agenda-briefing/hidden_files/morning-menu-<dat
   served by Cloudflare) stands, this one line changes to that address.
 
 Output (one publish run of the GitHub key program, repository "menu"):
-  morning.html            — the standing page, rebuilt every morning
-  morning-<date>.html     — the dated archive copy (same bytes)
+  morning.html            — the standing page: a shell that reads
+                            the morning's data file when it opens.
+                            It is republished only when the shell
+                            itself changes (Clay's order, 2026-12-09
+                            — the page works the way the prop page
+                            works); the batch publisher skips it
+                            unchanged on a normal morning.
+  morning-<date>.html     — the dated archive copy (the same shell;
+                            it reads the dated data file below)
+  morning-data.json       — the morning's data file: the header
+                            date and time and the page's sections
+                            as finished HTML, in the page's display
+                            order. This is the file the night's
+                            update changes.
+  morning-data-<date>.json — the dated copy of the data file (same
+                            bytes), so the dated archive page
+                            shows its own morning forever.
   morning-files/<date>-<slug><ext> — one per copied item report file
   reports/<date>/<slug><ext> — one per copied night-report file
 
@@ -147,11 +166,41 @@ def _itil_version_guard(path, expected_sha=None):
 
 
 def _itil_subprocess_ladder(cmd, **kwargs):
-    """Retry ladder (SOP-OPS-AIT-006) and pacing for an outside call run
-    as a subprocess: try 1 as normal; on failure wait 45 seconds and run
-    try 2; on failure wait 45 minutes and run try 3; on the third failure
-    the last result is handed back so the caller's standing failure path
-    runs. Pacing: a real pause (time.sleep(2)) stands before each try.
+    """Every program — production, test, and new — carries a general error
+    routine from the start. The routine is general, not built for one named
+    error: any error that occurs goes into the routine and is worked there.
+    A specific error may have its own specific handling, and the general
+    routine stands behind it for everything else. Working an error comes
+    first: when a try fails, the routine looks at the error and tries to
+    resolve it or mitigate it; waiting and trying again is one tool, used
+    only when the error calls for it, as with a rate limit or a short outage
+    — there is no blind wait-and-retry. A record the program expects that is
+    not there is a handled error, never an abnormal end: it is written down
+    in full, the program adjusts — a stale read comes out of its own list so
+    it is not asked again, and a write or change to a record that is not
+    there becomes making the record when making it is the work asked for —
+    and the work goes on. Every failure is written down in full, including a
+    wrong result that returns no error. An error that comes back with no
+    information is worked with what stands: mitigated in the run if it can
+    be, and if it cannot, documented in full and sent to research. Only an
+    error the routine cannot work past stops the run, and then only after
+    the tries that error calls for, with all of the error's information
+    written to the program's own error file. A novel or unresolved error is
+    then researched without the Admin, at its source — the maker's own
+    websites, manuals, and read-me files — to learn why it occurred and how
+    it should be mitigated in future. The research also counts how many
+    times the same error — same program, same record or file, same kind —
+    stands in the error files over the past days: a repeating error raises
+    the further question of why that read or write is being done at all, and
+    what change stops the error from arising, rather than handling it
+    forever. The research ends in a summary to the Admin in plain words: the
+    error that occurred, what the research found to resolve it, and the
+    proposed mitigation — put to him for his yes, his no, or his direction
+    to make a different change. Nothing the research proposes is applied
+    before his word. If the research finds no way past an error, that
+    finding is written with the error, so it is not researched over and
+    over. The ITIL standards stand behind this routine and are read as part
+    of working a problem. Pacing: a real pause (time.sleep(2)) stands before each try.
     A 429 answer, or a rate-limit or bot-check answer in the output,
     stops the run at once through the shared error routine — the ladder
     does not retry those."""
@@ -169,12 +218,12 @@ def _itil_subprocess_ladder(cmd, **kwargs):
         if attempt == 0:
             _time.sleep(45)
         elif attempt == 1:
-            _time.sleep(45 * 60)
+            _time.sleep(5 * 60)
     return result
 
 
 # ITIL step table (abend step-weighing, Clay 2026-11-29): this program's
-# steps, in the order its main run calls them: fail, split_status, format_updated, freshest_mtime, record_paths, drive_list_files, ai_transfer_lines, rr_audit_card, open_tickets_card, cloudflare_line, main, night_finish_for. Each step states
+# steps, in the order its main run calls them: fail, split_status, format_updated, freshest_mtime, record_paths, drive_list_files, ai_transfer_lines, rr_audit_card, open_tickets_card, cloudflare_line, github_line, main, night_finish_for. Each step states
 # what it needs from the steps before it at its call site; a step's needs
 # are the records and files the steps before it stand. Runner rule: when
 # a step fails, a later step that does not need the failed step's output
@@ -202,6 +251,16 @@ SWEEP_PAGE = (HOME / "workspace/goals/black-friday-list/files"
               / "black-friday.html")
 CF_STATUS = (HOME / "workspace/cloudflare-build-cut-2026-11-24"
              / "build-status.json")
+# GH_STATUS is the daily GitHub count record for the test stand,
+# written by the count program's GitHub companion on the same
+# 05:25 road (Clay, 2026-12-09); the same tile carries its line.
+GH_STATUS = (HOME / "workspace/cloudflare-build-cut-2026-11-24"
+             / "github-status.json")
+# WN_STATUS is the Work now state record, written by the
+# morning-menu run's step 3B from the Work now page's own read
+# (the page's getworknow action — the same standing snapshot
+# the page itself shows). The Work now tile carries its states.
+WN_STATUS = RECORD_DIR / "work-now-state.json"
 BUILD_STATE = RECORD_DIR / "dashboard-build-state.json"
 LOCAL_OUT = HOME / "workspace/morning-post/batch/menu-out"
 AD_FILE = HOME / "workspace/morning-post/filament-ad.md"
@@ -324,7 +383,7 @@ CSS = """
 }
 *{ box-sizing:border-box; }
 body{ margin:0; color:var(--ink);
-  font-family: Georgia, 'Times New Roman', Times, serif;
+  font-family: Arial, sans-serif;
   background:
     radial-gradient(1200px 500px at 50% -80px, rgba(231,198,90,.20), rgba(0,0,0,0) 60%),
     repeating-linear-gradient(90deg, rgba(0,0,0,.16) 0 2px, rgba(0,0,0,0) 2px 90px),
@@ -344,25 +403,26 @@ body{ margin:0; color:var(--ink);
   border-radius:6px;
   box-shadow: 0 18px 50px rgba(0,0,0,.65), inset 0 0 60px rgba(122,90,44,.18);
 }
+/* The brand starts right of the fixed Menu button (2026-12-13, the
+   no-button-covers-text sweep): the button's box ends near x=100, so
+   the bar's left padding holds the brand clear of it at every width. */
 .topbar{ display:flex; justify-content:space-between; align-items:center;
   background:linear-gradient(180deg, #4A4F55, var(--iron) 55%, #26292D);
   border:1px solid #17191C; border-bottom:3px solid var(--gold);
-  border-radius:6px; padding:9px 14px;
+  border-radius:6px; padding:9px 14px 9px 112px;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 3px 8px rgba(0,0,0,.35);
 }
 .topbar .brand{ font-size:16.5px; font-weight:bold; letter-spacing:1.2px;
   color:var(--gold-bright); text-shadow:0 1px 2px rgba(0,0,0,.8); }
 .headrow{ display:flex; justify-content:space-between; align-items:flex-end; gap:12px; margin-top:16px; }
-h1{ margin:0; font-size:40px; font-weight:normal; letter-spacing:1.5px; color:#3A2410;
+h1{ font-family: Georgia, 'Times New Roman', Times, serif; margin:0; font-size:40px; font-weight:normal; letter-spacing:1.5px; color:#3A2410;
   text-shadow: 0 1px 0 #FFF6DC, 0 -1px 1px rgba(60,35,10,.55), 0 3px 6px rgba(90,60,20,.25); }
 .date{ font-size:15.5px; margin-top:4px; color:#5A4020; font-style:italic; }
 .refresh{ text-align:right; }
-.refresh button{ font-family:inherit; font-size:14.5px; font-weight:bold; letter-spacing:.4px;
-  background:linear-gradient(180deg, var(--wood-light), var(--wood) 60%, #3A2615);
-  color:#F7E9C4; border:1.5px solid var(--gold-deep); border-radius:8px; padding:9px 16px; cursor:pointer;
-  box-shadow: inset 0 1px 0 rgba(255,240,200,.35), 0 3px 7px rgba(40,25,8,.45);
-  text-shadow:0 1px 2px rgba(0,0,0,.6); }
-.refresh button:hover{ background:linear-gradient(180deg, #7D5836, #573D24 60%, #452D18); }
+.refresh button{ font-family:inherit; font-size:14.5px; font-weight:700; letter-spacing:.4px;
+  background:#542d1b; color:#fff; border:2px solid #2f1a12; border-radius:9px;
+  padding:11px 18px; min-height:50px; cursor:pointer; }
+.refresh button:hover{ background:#6a3d24; }
 .refresh .note{ font-size:12.5px; margin-top:5px; color:#5A4020; }
 .tiles{ display:grid; grid-template-columns: repeat(4, 1fr); gap:12px; margin:16px 0 4px; }
 .tile{ position:relative; overflow:hidden;
@@ -379,7 +439,7 @@ h1{ margin:0; font-size:40px; font-weight:normal; letter-spacing:1.5px; color:#3
   box-shadow: inset 0 1px 3px rgba(70,45,10,.45); }
 .bar .fill{ background:linear-gradient(180deg, #74905F, var(--green) 60%, #3A5230); }
 .bar .rest{ background:linear-gradient(180deg, #D3B87F, #B99B5E); }
-h2.group{ font-size:21px; font-weight:normal; letter-spacing:2.5px; text-transform:uppercase;
+h2.group{ font-family: Georgia, 'Times New Roman', Times, serif; font-size:21px; font-weight:normal; letter-spacing:2.5px; text-transform:uppercase;
   color:#F3D98B; margin:26px 0 12px; padding:9px 14px 8px 42px; position:relative;
   background:linear-gradient(180deg, #5A3D22 0%, var(--wood) 45%, #33220F 100%);
   border:1.5px solid #241708; border-bottom:3px solid var(--gold);
@@ -398,7 +458,7 @@ h2.group::before{ content:""; position:absolute; left:15px; top:50%; width:11px;
   box-shadow: inset 0 0 0 1px rgba(201,162,39,.40), inset 0 1px 0 #FFFDF4, 0 4px 10px rgba(46,28,8,.32); }
 .card .row{ display:flex; justify-content:space-between; align-items:flex-start; gap:8px;
   border-bottom:1px solid rgba(138,109,31,.45); padding-bottom:6px; }
-.card h3{ margin:0; font-size:17.5px; color:var(--red); letter-spacing:.3px;
+.card h3{ font-family: Georgia, 'Times New Roman', Times, serif; margin:0; font-size:17.5px; color:var(--red); letter-spacing:.3px;
   text-shadow:0 1px 0 #FFF6DC; }
 .card .st{ font-size:11.5px; white-space:nowrap; color:#2F4423; font-weight:bold;
   letter-spacing:.6px; text-transform:uppercase;
@@ -432,6 +492,157 @@ footer{ margin-top:34px; border-top:3px double var(--gold-deep); padding-top:12p
 @media (max-width: 900px) { .tiles, .cards4 { grid-template-columns: repeat(2, 1fr); } .cards { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px) { .tiles, .cards, .cards4 { grid-template-columns: 1fr; } .filament ul { column-count:1; } h1 { font-size:31px; } .headrow { flex-direction:column; align-items:flex-start; } .refresh { text-align:left; } .wrap { margin:0; padding:16px 14px 24px; border-radius:0; } h2.group { font-size:18px; letter-spacing:1.6px; } }
 """
+
+
+_SHELL_TEMPLATE = r"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morning Dashboard</title>
+<style>__CSS__</style>
+<style>
+/* The Menu button (Clay, 2026-12-08): top left, the same dress as
+   the other pages' buttons; the return script before </body>
+   points it at the menu the reader came from. */
+.menu-back { position: fixed; top: 10px; left: 10px; z-index: 60;
+  display: inline-block; padding: 8px 14px; color: #e8b64c;
+  background: rgba(24,15,9,.88); border: 2px solid #8f8068;
+  border-radius: 10px; font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700; font-size: 11pt; text-decoration: none; }
+@media print { .menu-back { display: none; } }
+/* THE HELP TAB (the standing drawing): the one Band-Aid mark of
+     help — tan plaster, brown edge, dotted, turned -20 degrees,
+     with the word help written on the bandage itself. The whole
+     bandage is the button: a tap anywhere on it opens help. */
+  .mh-help-tab{
+    position:fixed;right:0;top:36%;width:44px;z-index:45;
+    text-align:center;text-decoration:none;
+    font-family:Georgia,'Times New Roman',serif;
+  }
+  .mh-help-band{
+    display:block;position:relative;width:38px;height:18px;margin:0 auto;
+    border:2px solid #8a5a28;border-radius:9px;background-color:#d9a05f;
+    background-image:radial-gradient(circle at center,#b57e3e 1.3px,rgba(0,0,0,0) 1.5px);
+    background-size:8px 8px;background-position:center;
+    transform:rotate(-20deg);box-shadow:0 1px 3px rgba(0,0,0,.55);
+  }
+  .mh-help-onband{
+    display:block;position:absolute;left:50%;top:50%;
+    transform:translate(-50%,-52%);
+    font-size:10px;font-weight:bold;letter-spacing:.3px;line-height:1;
+    color:#4a2a0e;white-space:nowrap;
+  }
+</style>
+</head>
+<body>
+<a class="menu-back" href="https://claypnw.github.io/menu/hearth-menu.html">&larr; Back</a>
+<a class="mh-help-tab" href="help-keeper.html" aria-label="help"><span class="mh-help-band"><span class="mh-help-onband">help</span></span></a>
+<div class="wrap">
+<div class="topbar"><div class="brand">✦ Mogollon's Hearth</div></div>
+<div class="headrow">
+  <div><h1>Morning Dashboard</h1><div class="date" id="dash-date"></div></div>
+  <div class="refresh"><button onclick="location.reload()">↻ Refresh reports</button>
+  <div class="note">Latest reports · checked this morning</div></div>
+</div>
+<div id="dash-body"></div>
+<footer>This page is updated every morning. Anyone holding this page's address can open it and the reports behind it.</footer>
+</div>
+<script>
+/* The return road (Clay, 2026-12-08): every page remembers the
+   menu its reader came from and sends them back to that menu.
+   The menu that opened the visit named itself in the address
+   (?from=...); the page stores that name for the whole visit,
+   so the name survives pages whose links do not carry it. The
+   name is also carried onward on links to our own pages. No
+   stored name and no name in the address: the Menu button keeps
+   the Hearth (guest) address printed in the page, so a guest
+   can never be sent to the Admin menu. The applying step stands
+   as a named function because this page's cards land after its
+   data read — the reader below applies the road again when they
+   land, so their links carry the name the same way (2026-12-09). */
+var MENUS = {
+  "admin": "https://claypnw.github.io/menu/admin-menu.html",
+  "locals": "https://claypnw.github.io/menu/locals-menu.html",
+  "locals-admin": "https://claypnw.github.io/menu/locals-menu.html?from=admin",
+  "hearth": "https://claypnw.github.io/menu/hearth-menu.html",
+  "hearth-admin": "https://claypnw.github.io/menu/hearth-menu.html?from=admin",
+  "front": "https://claypnw.github.io/menu/"
+};
+var MENU_HOSTS = ["claypnw.github.io", "morning-scroll-53x.pages.dev",
+  "gilded-pages.pages.dev",
+  "my-daily-review.pages.dev", "report-on-muse-ai-communities.pages.dev",
+  "class-c-motorhome-search.pages.dev"];
+function menuFromName() {
+  var from = new URLSearchParams(window.location.search).get("from");
+  if (from && MENUS[from]) {
+    try { sessionStorage.setItem("menuFrom", from); } catch (e) {}
+  } else {
+    try { from = sessionStorage.getItem("menuFrom"); } catch (e) {}
+  }
+  return (from && MENUS[from]) ? from : null;
+}
+window.menuReturnApply = function () {
+  var from = menuFromName();
+  if (!from) return;
+  var back = document.querySelectorAll("a.menu-back, a.menu-back-foot");
+  for (var i = 0; i < back.length; i++) back[i].href = MENUS[from];
+  var links = document.querySelectorAll("a[href]");
+  for (var j = 0; j < links.length; j++) {
+    var a = links[j];
+    if (a.classList && (a.classList.contains("menu-back") ||
+        a.classList.contains("menu-back-foot"))) continue;
+    var h = a.getAttribute("href");
+    if (!h || h.charAt(0) === "#") continue;
+    if (/\.pdf($|\?)/i.test(h)) continue;
+    if (/[?&]from=/.test(h)) continue;
+    var host = "";
+    var m = h.match(/^https?:\/\/([^\/]+)/i);
+    if (m) host = m[1];
+    if (host && MENU_HOSTS.indexOf(host) < 0) continue;
+    if (!/(\.html|\/)([?#]|$)/.test(h)) continue;
+    a.setAttribute("href", h + (h.indexOf("?") < 0 ? "?" : "&") +
+      "from=" + encodeURIComponent(from));
+  }
+};
+window.menuReturnApply();
+</script>
+<script>
+/* The reader (Clay's order, 2026-12-09): this page is a standing
+   page. When it opens it reads the morning's data file and fills
+   itself from it — the header date and time first, then the
+   sections in the file's own order. The standing page reads
+   morning-data.json; a dated archive copy (morning-<date>.html)
+   reads its own dated data file, so an old morning keeps its own
+   content. A read that fails shows one plain line where the
+   morning's content would stand. */
+(function () {
+  var dated = (window.location.pathname.match(/morning-(\d{4}-\d{2}-\d{2})\.html/) || [])[1];
+  var dataFile = dated ? ("morning-data-" + dated + ".json") : "morning-data.json";
+  fetch(dataFile).then(function (r) {
+    if (!r.ok) throw new Error("the data read failed");
+    return r.json();
+  }).then(function (data) {
+    document.title = "Morning Dashboard — " + data.date;
+    document.getElementById("dash-date").textContent =
+      data.date + " — last update " + data.updated;
+    document.getElementById("dash-body").innerHTML = (data.body || []).join("\n");
+    if (window.menuReturnApply) window.menuReturnApply();
+  }).catch(function () {
+    document.getElementById("dash-body").innerHTML =
+      '<p class="note-line" style="font-size:17px; font-style:normal;">The ledger can\'t be reached just now — a flash flood blocks the road ahead. Try again in a little while.</p>';
+  });
+})();
+</script>
+</body>
+</html>
+"""
+
+# The standing dashboard page (Clay's order, 2026-12-09): the shell
+# above, with the dashboard's dress filled in. The night's work
+# never touches this page — it reads the morning data file when it
+# opens (see the reader script at its foot).
+SHELL = _SHELL_TEMPLATE.replace("__CSS__", CSS)
 
 
 def fail(reason):
@@ -645,6 +856,16 @@ OPEN_TICKETS_URL = ("https://claypnw.github.io/menu/reports/"
 HOURLY_STATUS_URL = ("https://claypnw.github.io/menu/"
                      "hourly-status.html")
 
+# The three menus (Clay's order, 2026-12-06): the dashboard carries
+# a standing Menus section with one link to each menu — the Admin
+# Menu (Clay's own), the Locals Menu (people in Payson and the
+# area), and the Hearth Menu (Mogollon's Hearth guests). The three
+# menus stand in groups inside groups: the guests see the fewest
+# pages, the locals see more, and the Admin Menu sees everything.
+ADMIN_MENU_URL = "https://claypnw.github.io/menu/admin-menu.html"
+LOCALS_MENU_URL = "https://claypnw.github.io/menu/locals-menu.html"
+HEARTH_MENU_URL = "https://claypnw.github.io/menu/hearth-menu.html"
+
 
 def rr_audit_card():
     """The Raven's Reach nightly archive audit card's body, read from
@@ -765,7 +986,9 @@ def cloudflare_line(day):
     "Cloudflare builds this month: N of 500", read from the daily
     count record (CF_STATUS). Cloudflare shows no build counter of
     its own, so the count program counts the builds from
-    Cloudflare's build records each morning at 05:25. The line
+    Cloudflare's build records each morning at 05:25. Under the
+    month line stands the day's-use line (Clay, 2026-12-09): the
+    past day's use and the day's line, printed every day. The line
     stands only when the record's month is the dashboard day's
     month; a missing or stale record leaves the tile as it was."""
     try:
@@ -774,8 +997,104 @@ def cloudflare_line(day):
         return ""
     if status.get("month") != day[:7]:
         return ""
-    return (f"Cloudflare builds this month: "
+    line = (f"Cloudflare builds this month: "
             f"{status.get('builds_run')} of {status.get('limit', 500)}")
+    # The day's-use line stands every day (Clay, 2026-12-09):
+    # the past day's use and the day's line print under the
+    # month line on every build, not only on a day that goes
+    # over — Clay wants to see the count daily. A record that
+    # carries no day count leaves the month line standing alone.
+    if status.get("day_use") is not None and status.get("day_line"):
+        line += (
+            '<div style="margin-top:4px;">'
+            f"Cloudflare builds yesterday: {status.get('day_use')} "
+            f"— the day's line is about "
+            f"{round(status.get('day_line', 0))}.</div>")
+    # The day's-use warning (Clay, 2026-12-08): when the past
+    # day's use went over the day's line (the month's 500 divided
+    # by its days), the warning stands under the count in big,
+    # bold, red letters, so it cannot be missed.
+    if status.get("day_over"):
+        line += (
+            '<div style="color:#b00000; font-weight:800; '
+            'font-size:17px; line-height:1.3; margin-top:6px;">'
+            f"Cloudflare builds yesterday: {status.get('day_use')} "
+            f"— over the day's line of about "
+            f"{round(status.get('day_line', 0))}. "
+            "At that rate the month's builds run out before the "
+            "month ends.</div>")
+    return line
+
+
+def github_line(day):
+    """The GitHub test-stand line for the GitHub billing tile:
+    "GitHub test stand: N publishes yesterday, repository M MB",
+    read from the daily GitHub count record (GH_STATUS), written
+    by the count program's GitHub companion on the same 05:25
+    morning road (Clay, 2026-12-09: keep a close track of the
+    GitHub side now that the test stand stands on GitHub Pages,
+    so a limit coming is seen in time). The line stands every
+    day the record stands. A warning the record carries stands
+    under the line in big, bold, red letters, the same way the
+    Cloudflare over-the-line warning stands. The line stands
+    only when the record's month is the dashboard day's month;
+    a missing or stale record leaves the tile as it was."""
+    try:
+        status = json.loads(GH_STATUS.read_text())
+    except Exception:
+        return ""
+    if status.get("month") != day[:7]:
+        return ""
+    if status.get("publishes_yesterday") is None \
+            or status.get("repo_size_mb") is None:
+        return ""
+    lead = "GitHub test stand: "
+    if not status.get("pages_on"):
+        lead = "GitHub test stand: Pages stands OFF — "
+    line = (f"{lead}{status.get('publishes_yesterday')} publishes "
+            f"yesterday, repository {status.get('repo_size_mb')} MB.")
+    for warning in status.get("warnings") or []:
+        line += (
+            '<div style="color:#b00000; font-weight:800; '
+            'font-size:17px; line-height:1.3; margin-top:6px;">'
+            f"{html.escape(str(warning))}</div>")
+    return line
+
+
+def work_now_tile():
+    """The Work now tile's inside: what is running, what is
+    waiting, and how much finished today, read from the Work
+    now state record (WN_STATUS) — the standing snapshot the
+    Work now page itself shows, written by the morning-menu
+    run's step 3B from the page's own read. The Work now page
+    stands inside the Muse app and no web address opens it,
+    so the tile carries the page's standing states itself
+    instead of a link (Clay's order, 2026-12-09: the Work now
+    page goes on the dashboard). The checked time stands on
+    the tile, so the states are never read as fresher than
+    they are. A missing record leaves the tile off."""
+    try:
+        status = json.loads(WN_STATUS.read_text())
+    except Exception:
+        return ""
+    running = status.get("running") or []
+    waiting = status.get("waiting") or []
+    finished = status.get("finished") or []
+    if running:
+        big = f"{len(running)} running now"
+    else:
+        big = "Nothing running now"
+    small = f"{len(waiting)} waiting · {len(finished)} finished today"
+    checked = status.get("checked_at_ms")
+    if checked:
+        when = datetime.fromtimestamp(checked / 1000, AZ)
+        small += f" · Checked {when.strftime('%-I:%M %p')}"
+    return (
+        '<div class="lab">Work now</div>'
+        f'<div class="big" style="font-size:19px; padding-top:5px;">'
+        f"{html.escape(big)}</div>"
+        f'<div class="small">{html.escape(small)}</div>'
+    )
 
 
 def main():
@@ -798,7 +1117,20 @@ def main():
         fail("menu record holds no items")
     decisions = record.get("decisions") or []
 
-    nice_day = datetime.strptime(day, "%Y-%m-%d").strftime("%A, %B %-d, %Y")
+    # The header date stands in the Scroll's form (the Admin's word,
+    # 2026-12-16): the Skyrim day and date first, the plain date in
+    # parentheses after it.
+    _day = datetime.strptime(day, "%Y-%m-%d")
+    _SKY_MONTHS = ("Morning Star", "Sun's Dawn", "First Seed", "Rain's Hand",
+                   "Second Seed", "Mid Year", "Sun's Height", "Last Seed",
+                   "Hearthfire", "Frostfall", "Sun's Dusk", "Evening Star")
+    _SKY_DAYS = ("Morndas", "Tirdas", "Middas", "Turdas", "Fredas",
+                 "Loredas", "Sundas")
+    _suf = ("th" if 10 <= _day.day % 100 <= 20
+            else {1: "st", 2: "nd", 3: "rd"}.get(_day.day % 10, "th"))
+    nice_day = "%s, the %d%s of %s (%s)" % (
+        _SKY_DAYS[_day.weekday()], _day.day, _suf,
+        _SKY_MONTHS[_day.month - 1], _day.strftime("%A, %B %-d, %Y"))
 
     # The header line carries the time this page was built beside the
     # date (Clay's order, 2026-11-19): date and time together are the
@@ -882,6 +1214,16 @@ def main():
 
     def resolve(item, href, kind, idx):
         if href.startswith("http://") or href.startswith("https://"):
+            # The dashboard is the admin's page: a link to a Scroll
+            # edition page carries the admin name (?from=admin), so
+            # the paper and the archive can send the reader back to
+            # the Admin Menu (Clay's order, 2026-12-08 — the road
+            # from the dashboard dropped the name and the archive's
+            # Menu button fell back to the guest menu).
+            if re.fullmatch(
+                    r"https://morning-scroll-53x\.pages\.dev/"
+                    r"edition-\d{4}-\d{2}-\d{2}\.html", href):
+                return href + "?from=admin"
             return href
         src = Path(href)
         if not src.exists():
@@ -1054,6 +1396,40 @@ def main():
     # (2026-12-02): Black Friday is done, the sweep is switched off,
     # and the list and its records are archived.
 
+    # The standing Menus section (Clay's order, 2026-12-06): one
+    # card per menu, in the order Admin, Locals, Hearth. Each card
+    # names its menu and who the menu is for, and its link opens
+    # that menu. The menus are standing pages, not morning
+    # reports — their links carry no update time.
+    menu_cards = []
+    for menu_name, menu_who, menu_url, menu_open in (
+        ("Admin Menu",
+         "Your own menu — every page and report, including the "
+         "ones only you see.",
+         ADMIN_MENU_URL, "Open the Admin Menu"),
+        ("Locals Menu",
+         "The menu for people in Payson and the area — the pages "
+         "the locals see.",
+         LOCALS_MENU_URL, "Open the Locals Menu"),
+        ("Hearth Menu",
+         "The menu for Mogollon's Hearth guests — the pages the "
+         "guests see.",
+         HEARTH_MENU_URL, "Open the Hearth Menu"),
+    ):
+        time_report.append(
+            (f"{menu_name} (standing menu — not a morning report)",
+             None))
+        menu_cards.append(
+            '<div class="card"><div class="row">'
+            f"<h3>{menu_name}</h3>"
+            '<span class="st">Standing</span></div>'
+            f'<div class="det">{menu_who}</div>'
+            f'<div class="links"><a href="{menu_url}">'
+            f"{menu_open}</a></div></div>"
+        )
+    menus_html = ('<h2 class="group">Menus</h2><div class="cards">'
+                  + "".join(menu_cards) + "</div>")
+
     # Scheduled product search cards — one per search that has run.
     try:
         if SCHEDULED_SEARCHES.exists():
@@ -1144,6 +1520,9 @@ def main():
         cf_text = cloudflare_line(day)
         if cf_text:
             tile_inner += f'<div class="small">{cf_text}</div>'
+        gh_text = github_line(day)
+        if gh_text:
+            tile_inner += f'<div class="small">{gh_text}</div>'
         billing_href = item_first_link.get("GitHub billing", "")
         if billing_href:
             tile_inner = (
@@ -1181,6 +1560,9 @@ def main():
             '<div class="big" style="font-size:19px; padding-top:5px;">None this morning.</div>'
             '<div class="small">No choice or approval is waiting on you.</div></div>'
         )
+    wn_inner = work_now_tile()
+    if wn_inner:
+        tiles.append(f'<div class="tile">{wn_inner}</div>')
 
     # Decisions section — stands only when a decision waits (the tile
     # carries the count either way, as on Aela's dashboard).
@@ -1280,50 +1662,65 @@ def main():
         night_html = ('<h2 class="group">From last night</h2>'
                       '<p class="note-line">None — no reports were created last night.</p>')
 
-    page = f"""<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Morning Dashboard — {nice_day}</title>
-<style>{CSS}</style>
-</head>
-<body>
-<div class="wrap">
-<div class="topbar"><div class="brand">✦ Mogollon's Hearth</div></div>
-<div class="headrow">
-  <div><h1>Morning Dashboard</h1><div class="date">{nice_day} — last update {built_time}</div></div>
-  <div class="refresh"><button onclick="location.reload()">↻ Refresh reports</button>
-  <div class="note">Latest reports · checked this morning</div></div>
-</div>
-<div class="tiles">
-{chr(10).join(tiles)}
-</div>
-<h2 class="group">Morning reports</h2>
-<div class="cards">
-{chr(10).join(cards)}
-</div>
-{maker_note}
-{night_html}
-{decisions_html}
-{filament_html}
-<footer>This page is rebuilt every morning. Anyone holding this page's address can open it and the reports behind it.</footer>
-</div>
-</body>
-</html>
-"""
+    # Last night's run stats (Clay's order, 2026-12-15): the night
+    # jobs' run updates no longer come as chat messages — their
+    # numbers stand here, one plain line per source, in the same
+    # look as the decisions list. A line whose href stands prints
+    # as a link to that address; a line with no href prints plain.
+    run_stats = record.get("run_stats") or []
+    run_stats_html = ""
+    if run_stats:
+        rs_lis = []
+        for rs_i, rs in enumerate(run_stats, start=1):
+            text = rs.get("text", "")
+            if not text:
+                fail(f"run stat {rs_i} lacks its text")
+            href = rs.get("href")
+            if href:
+                rs_lis.append(f'<li><a href="{html.escape(href)}">'
+                              f'{html.escape(text)}</a></li>')
+            else:
+                rs_lis.append(f"<li>{html.escape(text)}</li>")
+        run_stats_html = (
+            '<h2 class="group">Last night\'s run stats</h2>'
+            '<div class="decisions"><ul>'
+            + "".join(rs_lis) + "</ul></div>"
+        )
 
-    # One build a day (Clay's rule, 2026-11-24): the header time is
-    # part of the page, so a rebuild in a new minute used to differ
-    # from the standing page even when nothing on it had changed,
-    # and the publish that followed spent a site build on an empty
-    # change. The page is therefore hashed with the time held out:
-    # when the hash matches this day's last build, that build's time
-    # stands again, the page comes out byte-for-byte identical, and
-    # the batch publisher's unchanged skip makes the publish a
-    # no-change pass. A real content change takes the new time.
-    probe = page.replace(f"— last update {built_time}",
-                         "— last update <TIME>")
+    # The morning's data file (Clay's order, 2026-12-09): the
+    # page itself is a standing shell (SHELL above) that reads
+    # this data when it opens — the prop-page shape. The sections
+    # stand in the data in the page's display order; the page
+    # only lays them down. The night's update changes this file,
+    # never the page.
+    body = []
+    body.append('<div class="tiles">\n' + "\n".join(tiles) + "\n</div>")
+    body.append('<h2 class="group">Morning reports</h2>\n'
+                '<div class="cards">\n' + "\n".join(cards) + "\n</div>")
+    if maker_note:
+        body.append(maker_note)
+    body.append(menus_html)
+    body.append(night_html)
+    if run_stats_html:
+        body.append(run_stats_html)
+    if decisions_html:
+        body.append(decisions_html)
+    if filament_html:
+        body.append(filament_html)
+    payload = {"date": nice_day, "updated": built_time, "body": body}
+
+    # One build a day (Clay's rule, 2026-11-24): the header time
+    # is part of the data, so a rebuild in a new minute used to
+    # differ from the standing data even when nothing in it had
+    # changed, and the publish that followed spent a site build
+    # on an empty change. The data is therefore hashed with the
+    # time held out: when the hash matches this day's last build,
+    # that build's time stands again, the data comes out
+    # byte-for-byte identical, and the batch publisher's
+    # unchanged skip makes the publish a no-change pass. A real
+    # content change takes the new time.
+    probe = json.dumps({**payload, "updated": "<TIME>"},
+                       ensure_ascii=False)
     digest = hashlib.sha256(probe.encode("utf-8")).hexdigest()
     prior_state = {}
     if BUILD_STATE.exists():
@@ -1335,13 +1732,12 @@ def main():
             and prior_state.get("digest") == digest \
             and prior_state.get("time"):
         if prior_state["time"] != built_time:
-            page = page.replace(
-                f"— last update {built_time}",
-                f"— last update {prior_state['time']}")
+            payload["updated"] = prior_state["time"]
             built_time = prior_state["time"]
         print("build time: the content is unchanged since the last "
-              "build, so the standing time stands and the page is "
+              "build, so the standing time stands and the data is "
               "identical — the publish will be a no-change pass")
+    data_text = json.dumps(payload, ensure_ascii=False)
     build_state = {"day": day, "digest": digest, "time": built_time}
 
     print(f"header date line: {nice_day} — last update {built_time}")
@@ -1355,6 +1751,11 @@ def main():
     print("filament ad: " + (f"section included, {len(ad_lines)} lines from {AD_FILE}"
                              if ad_lines else "no ad file — section left off"))
     print("decisions: " + (f"{len(decisions)} waiting" if decisions else "none"))
+    print("menus: the Menus section stands with 3 links — Admin Menu, "
+          "Locals Menu, Hearth Menu")
+    print(f"data file: morning-data.json, "
+          f"{len(data_text.encode('utf-8'))} bytes, "
+          f"{len(body)} sections in display order")
 
     # Standing menu files that ride this build's one daily publish
     # (Clay's one-build-per-site-per-day rule, 2026-11-24). The
@@ -1380,13 +1781,15 @@ def main():
     if local_only:
         out = LOCAL_OUT / day
         (out / "morning-files").mkdir(parents=True, exist_ok=True)
-        (out / "morning.html").write_text(page)
-        (out / f"morning-{day}.html").write_text(page)
+        (out / "morning.html").write_text(SHELL)
+        (out / f"morning-{day}.html").write_text(SHELL)
+        (out / "morning-data.json").write_text(data_text)
+        (out / f"morning-data-{day}.json").write_text(data_text)
         for src, target in copies:
             dest = out / target
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(src, dest)
-        print(f"local build in {out}: morning.html, morning-{day}.html, {len(copies)} report files")
+        print(f"local build in {out}: morning.html, morning-{day}.html, morning-data.json, morning-data-{day}.json, {len(copies)} report files")
         BUILD_STATE.write_text(json.dumps(build_state, indent=2))
         print("VERDICT: PASS")
         return
@@ -1397,12 +1800,19 @@ def main():
     with tempfile.TemporaryDirectory() as td:
         stage = Path(td)
         (stage / "morning-files").mkdir()
-        (stage / "morning.html").write_text(page)
-        (stage / f"morning-{day}.html").write_text(page)
-        served_file_check(stage / f"morning-{day}.html")
-        _itil_verify_readback(stage / f"morning-{day}.html", expected=page)
+        (stage / "morning.html").write_text(SHELL)
+        (stage / f"morning-{day}.html").write_text(SHELL)
+        (stage / "morning-data.json").write_text(data_text)
+        (stage / f"morning-data-{day}.json").write_text(data_text)
+        for name in ("morning.html", f"morning-{day}.html",
+                     "morning-data.json", f"morning-data-{day}.json"):
+            served_file_check(stage / name)
+        _itil_verify_readback(stage / "morning.html", expected=SHELL)
+        _itil_verify_readback(stage / "morning-data.json",
+                              expected=data_text)
         file_args = []
-        for name in ("morning.html", f"morning-{day}.html"):
+        for name in ("morning.html", f"morning-{day}.html",
+                     "morning-data.json", f"morning-data-{day}.json"):
             file_args += ["--file", str(stage / name), name]
         for src, target in copies:
             staged = stage / target
@@ -1420,7 +1830,7 @@ def main():
         print("the dashboard already stands unchanged in claypnw/menu "
               "— nothing published, no build spent")
     else:
-        print(f"published morning.html + morning-{day}.html + {len(copies)} report files to claypnw/menu")
+        print(f"published morning.html + morning-{day}.html + morning-data.json + morning-data-{day}.json + {len(copies)} report files to claypnw/menu")
     print("VERDICT: PASS")
 
 
