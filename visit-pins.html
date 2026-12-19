@@ -188,6 +188,25 @@
         <label for="cGoing">Where the character is going
           <input id="cGoing" type="text" autocomplete="off" />
         </label>
+        <label for="cSex">Sex
+          <select id="cSex">
+            <option value="female" selected>Female</option>
+            <option value="male">Male</option>
+          </select>
+        </label>
+        <label for="cAge">Age group
+          <select id="cAge">
+            <option value="under-18">Under 18</option>
+            <option value="18-29">18–29</option>
+            <option value="30-39" selected>30–39</option>
+            <option value="40-49">40–49</option>
+            <option value="50-59">50–59</option>
+            <option value="60-69">60–69</option>
+            <option value="70-79">70–79</option>
+            <option value="80-89">80–89</option>
+            <option value="90+">90 and over</option>
+          </select>
+        </label>
         <label for="cArrival">Arrival date
           <input id="cArrival" type="date" />
         </label>
@@ -224,6 +243,25 @@
           </label>
           <label for="eGoing">Where the character is going
             <input id="eGoing" type="text" autocomplete="off" />
+          </label>
+          <label for="eSex">Sex
+            <select id="eSex">
+              <option value="female">Female</option>
+              <option value="male">Male</option>
+            </select>
+          </label>
+          <label for="eAge">Age group
+            <select id="eAge">
+              <option value="under-18">Under 18</option>
+              <option value="18-29">18–29</option>
+              <option value="30-39">30–39</option>
+              <option value="40-49">40–49</option>
+              <option value="50-59">50–59</option>
+              <option value="60-69">60–69</option>
+              <option value="70-79">70–79</option>
+              <option value="80-89">80–89</option>
+              <option value="90+">90 and over</option>
+            </select>
           </label>
           <label for="eArrival">Arrival date
             <input id="eArrival" type="date" />
@@ -278,6 +316,8 @@
   var cEmailEl = document.getElementById("cEmail");
   var cFromEl = document.getElementById("cFrom");
   var cGoingEl = document.getElementById("cGoing");
+  var cSexEl = document.getElementById("cSex");
+  var cAgeEl = document.getElementById("cAge");
   var cArrivalEl = document.getElementById("cArrival");
   var cPinEl = document.getElementById("cPin");
   var createBtn = document.getElementById("createBtn");
@@ -288,6 +328,8 @@
   var eEmailEl = document.getElementById("eEmail");
   var eFromEl = document.getElementById("eFrom");
   var eGoingEl = document.getElementById("eGoing");
+  var eSexEl = document.getElementById("eSex");
+  var eAgeEl = document.getElementById("eAge");
   var eArrivalEl = document.getElementById("eArrival");
   var editBtn = document.getElementById("editBtn");
   var editStatus = document.getElementById("editStatus");
@@ -342,6 +384,15 @@
     return readRepo(LIST_PATH).then(parseList);
   }
   function visitPath(pin) { return "visits/by-pin/" + pin + ".json"; }
+  /* The sex and the age group (the Admin's order, 2026-12-19):
+     two of the character's variables, standing in the create
+     and edit forms like the rest. The sex is male or female —
+     Female stands when a record names none — and the age group
+     is one of the nine bands, 30–39 when a record names none.
+     No birth date and no exact age stands anywhere. */
+  var AGE_GROUPS = ["under-18", "18-29", "30-39", "40-49", "50-59", "60-69", "70-79", "80-89", "90+"];
+  function sexOf(v) { return v === "male" ? "male" : "female"; }
+  function ageOf(v) { return AGE_GROUPS.indexOf(v) >= 0 ? v : "30-39"; }
   function rightName(s) { return String(s || "").replace(/\s+/g, " ").replace(/^\s+|\s+$/g, ""); }
 
   var WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
@@ -399,7 +450,7 @@
     if (row.visit && row.visit.characters) {
       row.visit.characters.forEach(function (c) {
         if (!c) return;
-        parts.push(c.name, c.byname, c.govname, c.email, c.from, c.going);
+        parts.push(c.name, c.byname, c.govname, c.email, c.from, c.going, c.sex, c.ageGroup);
       });
     }
     return parts.join(" ").toLowerCase();
@@ -662,6 +713,8 @@
       eEmailEl.value = bc.email || "";
       eFromEl.value = bc.from || "";
       eGoingEl.value = bc.going || "";
+      eSexEl.value = sexOf(bc.sex);
+      eAgeEl.value = ageOf(bc.ageGroup);
       eArrivalEl.value = row.entry.arrival || "";
     }
     detailEl.hidden = false;
@@ -750,6 +803,7 @@
       characters: [{
         name: f.name, byname: f.byname, from: f.from, going: f.going,
         portrait: "", book: true, govname: govname, email: f.email,
+        sex: sexOf(f.sex), ageGroup: ageOf(f.ageGroup),
         storyShape: "single", visibility: "private"
       }],
       picks: [],
@@ -765,7 +819,8 @@
     var f = {
       name: rightName(cNameEl.value), byname: rightName(cBynameEl.value),
       from: rightName(cFromEl.value), going: rightName(cGoingEl.value),
-      email: rightName(cEmailEl.value)
+      email: rightName(cEmailEl.value),
+      sex: sexOf(cSexEl.value), ageGroup: ageOf(cAgeEl.value)
     };
     var govname = rightName(cGovEl.value);
     var arrival = String(cArrivalEl.value || "");
@@ -799,10 +854,12 @@
         var stands = back && back.kind === "hearths-door-visit" && back.key &&
           String(back.key.pin) === pin && back.key.arrival === arrival &&
           rightName(back.key.govname) === govname && bc && bc.name === f.name &&
+          bc.sex === f.sex && bc.ageGroup === f.ageGroup &&
           entry && entry.arrival === arrival && rightName(entry.govname) === govname;
         if (!stands) throw new Error("The read-back did not prove the new record. Check the list before using this PIN.");
         cNameEl.value = ""; cBynameEl.value = ""; cGovEl.value = ""; cEmailEl.value = "";
         cFromEl.value = ""; cGoingEl.value = ""; cArrivalEl.value = ""; cPinEl.value = "";
+        cSexEl.value = "female"; cAgeEl.value = "30-39";
         return loadAll(false).then(function () {
           selectPin(pin);
           setStatus("Record made and read back: " + f.name + " now stands under PIN " + pin + ".", "good");
@@ -828,7 +885,8 @@
     var f = {
       name: rightName(eNameEl.value), byname: rightName(eBynameEl.value),
       from: rightName(eFromEl.value), going: rightName(eGoingEl.value),
-      email: rightName(eEmailEl.value)
+      email: rightName(eEmailEl.value),
+      sex: sexOf(eSexEl.value), ageGroup: ageOf(eAgeEl.value)
     };
     var govname = rightName(eGovEl.value);
     var arrival = String(eArrivalEl.value || "");
@@ -848,6 +906,7 @@
       var oldArrival = visit.key && visit.key.arrival ? visit.key.arrival : entry.arrival;
       c.name = f.name; c.byname = f.byname; c.from = f.from; c.going = f.going;
       c.govname = govname; c.email = f.email;
+      c.sex = f.sex; c.ageGroup = f.ageGroup;
       if (!visit.key) visit.key = { pin: pin, arrival: arrival, govname: govname };
       visit.key.govname = govname;
       visit.key.arrival = arrival;
@@ -869,6 +928,7 @@
         var e2 = backs[1].pins[pin];
         var stands = bc && bc.name === f.name && bc.byname === f.byname &&
           bc.from === f.from && bc.going === f.going && bc.email === f.email &&
+          bc.sex === f.sex && bc.ageGroup === f.ageGroup &&
           rightName(bc.govname) === govname && back.key && back.key.arrival === arrival &&
           e2 && e2.arrival === arrival && rightName(e2.govname) === govname;
         if (!stands) throw new Error("The read-back did not prove the changes. Check the record before relying on it.");
