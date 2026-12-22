@@ -134,7 +134,7 @@ footer{ margin-top:34px; border-top:3px double var(--gold-deep); padding-top:12p
 </style>
 <style>
 /* The Menu button (Clay, 2026-12-08): top left, the same dress as
-   the other pages' buttons; the return script before </body>
+   the other pages' buttons; the return script before <script>document.documentElement.dataset.hearthReportFamily="morning";</script><script src="./shared/report-annotations.js" defer></script><script type="module" src="./shared/narration.mjs"></script></body>
    points it at the menu the reader came from. */
 .menu-back { position: fixed; top: 10px; left: 10px; z-index: 60;
   display: inline-block; padding: 8px 14px; color: #e8b64c;
@@ -206,10 +206,10 @@ h2.group.mvcard{ margin:0; }
 @media print { .mv-head, .mv-grip, .mv-corner-tl, .mv-corner-tr, .mv-corner-bl,
   .mv-edge-r, .mv-edge-b, .mv-edge-l, .mv-edge-t, #dash-reset-layout { display:none; } }
 </style>
-</head>
+<link rel="stylesheet" href="./shared/narration.css"></head>
 <body>
-<a class="menu-back" href="https://claypnw.github.io/menu/hearth-menu.html">&larr; Back</a>
-<a class="mh-help-tab" href="help-keeper.html" aria-label="help"><span class="mh-help-band"><span class="mh-help-onband">help</span></span></a>
+<a class="menu-back" href="https://claypnw.github.io/menu/hearth-menu.html" data-hearth-exclude="">&larr; Back</a>
+<a class="mh-help-tab" href="help-keeper.html" aria-label="help" data-hearth-exclude=""><span class="mh-help-band"><span class="mh-help-onband">help</span></span></a>
 <div class="wrap">
 <div class="topbar"><div class="brand">✦ Mogollon's Hearth</div></div>
 <div class="headrow">
@@ -218,7 +218,7 @@ h2.group.mvcard{ margin:0; }
   <div class="note">Latest reports · checked this morning</div><button type="button" id="dash-reset-layout">Put the cards back as they were</button><div class="note" id="dash-move-note">Drag a card by its top strip to move it. Drag a card's edge or corner to make it bigger or smaller. The layout saves by itself when you let go, and stands on the next open.</div></div>
 </div>
 <div id="dash-body"></div>
-<footer>This page is updated every morning. Anyone holding this page's address can open it and the reports behind it.</footer>
+<footer data-hearth-exclude="">This page is updated every morning. Anyone holding this page's address can open it and the reports behind it.</footer>
 </div>
 <script>
 /* The return road (Clay, 2026-12-08): every page remembers the

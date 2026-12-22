@@ -100,15 +100,15 @@
     color:#4a2a0e;white-space:nowrap;
   }
 </style>
-</head>
+<link rel="stylesheet" href="./shared/narration.css"></head>
 <body>
-  <a class="menu-back" href="https://claypnw.github.io/menu/admin-menu.html">&larr; Back</a>
-  <a class="mh-help-tab" href="#parts" aria-label="help"><span class="mh-help-band"><span class="mh-help-onband">help</span></span></a>
+  <a class="menu-back" href="https://claypnw.github.io/menu/admin-menu.html" data-hearth-exclude="">&larr; Back</a>
+  <a class="mh-help-tab" href="#parts" aria-label="help" data-hearth-exclude=""><span class="mh-help-band"><span class="mh-help-onband">help</span></span></a>
 
   <h1>Help</h1>
   <p class="sub">Stuck, or need a hand? The answers stand here.</p>
 
-  <div class="indexbox" id="parts">
+  <div class="indexbox" id="parts" data-hearth-exclude="">
     <p><b>The parts of this help:</b></p>
     <p><a href="#road">The keeper's pages at a glance</a></p>
     <p><a href="#menu">The keeper's menu</a></p>
@@ -129,7 +129,7 @@
     <p><a href="#q-status-old">The status page shows an old time.</a></p>
   </div>
 
-  <h2 id="road">The Keeper's Pages at a Glance</h2>
+  <div data-hearth-narrate="keeper-road" data-hearth-title="The Keeper's Pages at a Glance"><h2 id="road">The Keeper's Pages at a Glance</h2>
   <p>These pages are the keeper's own face of the Hearth. They are the menu only he opens, the dashboard of the night's work, and the status page. No guest or local sees them.</p>
   <div class="flowbox"><div class="fname">The Keeper's Menu</div><div class="fwhat">His doors: the reports, the other menus, and the chat.</div></div>
   <div class="flowarrow">&#8595;</div>
@@ -137,7 +137,7 @@
   <div class="flowarrow">&#8595;</div>
   <div class="flowbox"><div class="fname">The Status Page</div><div class="fwhat">A new report three times a day: 6 AM, noon, and 6 PM, Arizona time.</div></div>
 
-  <h2 id="menu">The Keeper's Menu</h2>
+  </div><div data-hearth-narrate="keeper-menu" data-hearth-title="The Keeper's Menu"><h2 id="menu">The Keeper's Menu</h2>
   <p>The menu works as the other menus do: a name, and a short line under it telling what stands behind the door. Its doors:</p>
   <ul>
     <li><b>Morning Dashboard</b> — last night's reports, one tap each.</li>
@@ -149,7 +149,7 @@
     <li><b>Read the rules now</b> — opens the Muse chat. Say the words there, and the read runs.</li>
   </ul>
 
-  <h2 id="visitpins">Visit PINs</h2>
+  </div><div data-hearth-private=""><h2 id="visitpins">Visit PINs</h2>
   <p>The Visit PINs page is the keeper's own page for the guests' characters — the whole character maintenance program. Find a guest's visit by its four-digit PIN. Open a visit to see the information stored for it, change any of its fields, or change its PIN when the guest has forgotten the old one. A new character record can be made on the page, and a record can be taken out whole.</p>
   <p>The make-a-record form asks for the character name, the by-name, the Government name, the email, where the character came from and where the character is going, the sex, the age group, the arrival date, and the four-digit PIN. The character name, the Government name, the arrival date, and the PIN must stand; the rest can be filled in now or edited later. The record is saved the same way the Character Page saves it, so the guest can fetch the visit with the PIN on any device.</p>
   <div class="stuck">
@@ -157,7 +157,7 @@
     <p id="q-visitpins-load"><b>The PIN list does not load.</b> Give the page a moment and open it again. If the list still does not stand, name it in the chat, with the words the page showed.</p>
   </div>
 
-  <h2 id="leanings">The Leanings</h2>
+  </div><div data-hearth-private=""><h2 id="leanings">The Leanings</h2>
   <p>The Leanings page keeps the list of loves that <b>Before the Hearth</b> offers at its question <b>What do they love?</b> — the leanings a guest picks from when they make their backstory. The list stands in one record, and Before the Hearth reads that record when it opens and offers the loves that stand there. When the record cannot be read, Before the Hearth offers the twelve loves built into it, and says nothing to the guest.</p>
   <p>On the page, each love stands in its own row. Change a love's words in its row, take a love out with its <b>Take out</b> button, or add a new love with <b>Add a love</b>. One <b>Save the leanings</b> writes the whole list. The page then reads the record back, and says the save is done only when the read-back matches what was sent. A love is a short term, at most 30 letters, kept in small letters — the form the character file carries, so every love on the list passes the Character Page's import as it stands. The list holds at most forty loves, and no love may stand twice.</p>
   <p>The guest's own written-in loves are not on this list and are not kept here. A guest writes those on Before the Hearth itself — more than one, parted by commas — and they ride in that guest's character file alone.</p>
@@ -167,7 +167,7 @@
     <p id="q-leanings-save"><b>The leanings save does not say it stands.</b> The save is not done until the record reads back as sent. Read the record again with the page's own button and check the list that stands; if it is not what you sent, save once more. If it still does not stand, name it in the chat, with the words the page showed.</p>
   </div>
 
-  <h2 id="dashboard">The Morning Dashboard</h2>
+  </div><div data-hearth-narrate="keeper-dashboard" data-hearth-title="The Morning Dashboard"><h2 id="dashboard">The Morning Dashboard</h2>
   <p>The dashboard is made new every morning. At its head stands the date it was checked, and a <b>Refresh reports</b> button. The page reads its numbers when it opens. Refresh makes it read them again, now.</p>
   <p>Under the head stand the <b>tiles</b>, one fact to a tile:</p>  <ul>
     <li><b>Overnight run</b> — how many of the night's jobs finished, how many failed, and how many left no record.</li>
@@ -193,7 +193,19 @@
     <p id="q-dashboard-failed"><b>A report says it failed.</b> Open the report. Its own line tells what failed, in plain words. A failed job is not hidden here: the tile at the head counts it, and the report names it.</p>
   </div>
 
-  <h2 id="status">The Status Page</h2>
+  <section id="hearth-narration-dashboard-help" class="hearth-narration-help">
+  <h2>Listen to the Morning Dashboard</h2>
+  <p>Selected report cards and the filament sales list can be read aloud. The narrator does not open those reports automatically or read their linked pages.</p>
+  <ol>
+    <li>Choose a <strong>Narrator</strong>.</li>
+    <li>Select <strong>Listen to this section</strong> on a readable card to hear its name, status, and displayed report details.</li>
+    <li>Select <strong>Listen to the whole page</strong> to hear all approved readable cards in their displayed source order.</li>
+    <li>Use the player's controls to pause, play, move between items, or stop.</li>
+  </ol>
+  <p>Private administration, account and billing details, guest records, and operational information are excluded from narration. Listening does not change your dashboard layout or start a report. The voice is made on your device.</p>
+  <p>For assistance, report the version number shown at the bottom-right of the page, along with the page name and what happened.</p>
+</section>
+  </div><div data-hearth-private=""><h2 id="status">The Status Page</h2>
   <p>The status page shows the newest status report as a picture, with the day and time it was made standing over it. A new report stands here <b>three times a day: 6 AM, noon, and 6 PM, Arizona time</b>.</p>
   <p>The picture is the report itself. Make it bigger with the browser's own zoom if its words read small. The Back button at the top left leads back to the keeper's menu.</p>
   <div class="stuck">
@@ -201,7 +213,7 @@
     <p id="q-status-old"><b>The status page shows an old time.</b> The time over the picture is the last report that landed. If it stands older than the last of the three daily times, that run did not land. Name it in the chat, with the time the page shows.</p>
   </div>
 
-  <h2 id="adminending">The Admin Ending Page</h2>
+  </div><div data-hearth-private=""><h2 id="adminending">The Admin Ending Page</h2>
   <p>The Admin ending page — <b>End This Visit</b> — is the keeper's own ending page. It ends a visit the guest could not end: the guest left without ending it, or the device had a problem. It writes the same visit-done record the guest's own ending writes, marked as ended by the keeper's hand. The book is made from that record, in its own process — nothing of the book is made on this page.</p>
   <p>The page works on the visit as it stands in this device's keeping, so open it on the device where the visit stands.</p>
   <div class="stuck">
@@ -209,7 +221,7 @@
     <p id="q-adminending-none"><b>The Admin ending page names no one to end.</b> The visit's characters stand in the keeping of the device the visit was made on. Open the page on that device. If the visit stands there and the page still names no one, name it in the chat.</p>
   </div>
 
-  <h2 id="words">Words We Use</h2>
+  </div><div data-hearth-narrate="keeper-words" data-hearth-title="Words We Use"><h2 id="words">Words We Use</h2>
   <ul>
     <li><b>Tile</b> — one box at the dashboard's head, holding one fact.</li>
     <li><b>Exception</b> — in a report's state, a thing in the finished work that needs a look. The report's line tells what it is.</li>
@@ -217,9 +229,16 @@
     <li><b>The day's line</b> — for Cloudflare builds: the month's count of 500, divided by the days in the month. Yesterday's builds are read against it each morning.</li>
   </ul>
 
-  <h2 id="host">Still Stuck?</h2>
+  <section id="hearth-narration-keeper-help" class="hearth-narration-help">
+  <h2>About the Hearth's Narrator</h2>
+  <p>On pages that offer narration, choose a narrator and select <strong>Listen to this section</strong> or <strong>Listen to the whole page</strong>. The narrator reads approved text on the current page, rather than menu links, editable fields, private guest information or administrative controls.</p>
+  <p>The first use of a voice may take a moment. The player supports Pause, Play, Start of section or section before, Next section, Back 10 seconds, Forward 10 seconds, and Stop. Selecting another narrator starts the current part again in the chosen voice.</p>
+  <p>Speech runs on your device. No credit card, paid voice service, or remote speech request is required. If a page cannot prepare narration, it displays an explanation; the rest of the page remains usable. If you need further help, contact the Keeper.</p>
+  <p>For assistance, report the version number shown at the bottom-right of the page, along with the page name and what happened.</p>
+</section>
+  </div><div data-hearth-narrate="keeper-host" data-hearth-title="Still Stuck?"><h2 id="host">Still Stuck?</h2>
   <p>These pages are the keeper's own, so the close is a different one. The reports carry their own detail, and the records behind them stand in the morning's files. For anything this help does not hold, the chat is the road: the <b>Read the rules now</b> door on the keeper's menu opens it. Ask there, and name the page and the line that stopped you.</p>
 
   <p class="foot">Mogollon's Hearth — where the Rim touches the sky.</p>
-</body>
+</div><script type="module" src="./shared/narration.mjs"></script></body>
 </html>
