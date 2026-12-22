@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="en" data-mh-nochrome>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Hearth's Door — Thy Trip List</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  html{background:#171008}
+  body{
+    background:#e8c98c url("scroll-parchment.jpg") 0 0/100% auto repeat-y;color:#241a12;font-family:Arial,Helvetica,sans-serif;
+    margin:0 auto;padding:64px 12px 12px;min-height:100vh;min-height:100dvh;
+  }
+  /* THE GROUND ROUND (the Admin's overall directions,
+     2026-12-16): the page stands on the Morning Scroll's
+     parchment sheet over the dark ground #171008, as wide
+     as the device allows; reading words in Arial, headings
+     in Georgia; the panels keep their dress and their light
+     words, and the words standing on the sheet itself take
+     dark ink so they read on the parchment. */
+  h1,h2,h3,h4,h5,h6{font-family:Georgia,'Times New Roman',serif}
+  .btn{font-family:Georgia,'Times New Roman',serif}
+  .note,.arrive,.pickrow,.jwheel{color:#f3e5c3}
+  /* The Back button (the Admin, 2026-12-13; made to float,
+     the Admin, 2026-12-14): the standing floating form, the
+     same as the help page's — fixed at the window's top-left,
+     traveling with the window as the page scrolls, so a guest
+     can always go back from any place on the page. Print drops
+     it. The body's top room (64px) clears it at rest. */
+  .menu-back{position:fixed;top:10px;left:10px;z-index:60;
+    display:inline-block;padding:8px 14px;color:#e8b64c;
+    background:rgba(24,15,9,.88);border:2px solid #8f8068;
+    border-radius:10px;font-family:Georgia,'Times New Roman',serif;
+    font-weight:700;font-size:11pt;text-decoration:none}
+  @media print{.menu-back{display:none}}
+    /* THE THEME ROUND (2026-12-13): the ground gains the Hearth
+     dress's worn glows, the nameplate takes the Scroll's
+     small-caps and letterspacing over a double gold rule, the
+     day and journey heads take the same voice, and the panels,
+     rows, map box, wheel, and buttons take their depth.
+     Paint only — no behavior, wording, or measure changed. */
+.mast{text-align:center;padding:6px 0 10px;border-bottom:3px double #6b5320}
+  .mast h1{margin:0;font-size:34px;color:#241a12;letter-spacing:2px;font-variant:small-caps}
+  .mast .sub{margin:4px 0 0;font-size:16px;color:#5a4632;font-style:italic}
+  a{color:#e8b34b}
+  .note{
+    border:2px solid #6b5320;border-radius:10px;padding:12px 14px;margin:14px 0;
+    font-size:16px;line-height:1.45;background:#2e2013;
+    box-shadow:3px 4px 0 rgba(0,0,0,.35);
+  }
+  .note b{color:#e8b34b}
+  .arrive{
+    border:2px solid #6b5320;border-radius:10px;padding:12px 14px;margin:0 0 14px;
+    font-size:16px;line-height:1.45;background:#2e2013;
+    box-shadow:3px 4px 0 rgba(0,0,0,.35);
+  }
+  .arrive button#startdate,.daydate button.daydatebtn{
+    background:#171008;color:#efe3c2;border:1px solid #6b5320;border-radius:6px;
+    padding:8px;font-size:16px;font-family:Georgia,serif;cursor:pointer;
+  }
+  .jcal{
+    background:#171008;border:1px solid #6b5320;border-radius:8px;padding:8px;
+    margin:8px 0;max-width:302px;color:#efe3c2;
+    box-shadow:3px 4px 0 rgba(0,0,0,.35);
+  }
+  .jcal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+  .jcal-title{font-weight:bold;color:#e8b34b;font-size:16px;font-variant:small-caps;letter-spacing:.5px}
+  .jcal-nav{
+    background:#241a0c;color:#efe3c2;border:1px solid #6b5320;border-radius:6px;
+    padding:4px 11px;font-size:15px;font-family:Georgia,serif;cursor:pointer;
+  }
+  .jcal-week,.jcal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+  .jcal-week span{color:#c9b18a;font-size:12px;padding:2px 0}
+  .jcal-day{
+    background:transparent;color:#efe3c2;border:1px solid transparent;border-radius:6px;
+    padding:5px 0;font-size:14px;font-family:Georgia,serif;cursor:pointer;
+  }
+  .jcal-day.on{background:#e8b34b;color:#171008;font-weight:bold}
+  .jcal-day.past{color:#7d6c4a;background:transparent;font-weight:normal;cursor:default;opacity:.5}
+  .jcal-blank{display:block}
+  .arrive .arrivenote{color:#c9b18a}
+  .flavorline{text-align:center;color:#c9b18a;font-style:italic;font-size:16px;margin:0 0 12px}
+  /* THE SAVE BOX (the cross-device round, 2026-12-15): the visit's
+     save button, standing at the head of the trip list with the
+     arrival box — the visit's own head carries the visit's save. */
+  .savebox{margin:0 0 12px}
+  .savebox .btn{width:fit-content}
+  .savenote{margin:6px 0 0;font-size:15px;color:#c9b18a;line-height:1.4}
+  .savenote.yes{color:#e8b34b}
+  .savenote.bad{color:#e5484d}
+  .mapline{text-align:center;color:#c9b18a;font-style:italic;font-size:16px;margin:6px 0 0}
+  .daytabs{margin:14px 0 4px}
+  .daytab{
+    background:#33240d;color:#f3e5c3;border:1px solid #6b5320;border-radius:8px;
+    padding:10px 14px;margin:0 6px 8px 0;font-size:18px;font-family:Georgia,serif;cursor:pointer;
+  }
+  .daytab.on{background:#e8b34b;color:#171008;font-weight:bold;border:2px solid #fff2cf}
+  .daytab.dayfull{cursor:default;color:#c9b18a;font-style:italic}
+  .daydate{font-size:17px;color:#f3e5c3;margin:4px 0 10px}
+  .daydatenote{color:#ff8a80;font-style:italic}
+  .daysaved{font-size:16px;color:#c9b18a;font-style:italic;margin:2px 0 8px}
+  .daysaved.saved{color:#e8b34b;font-style:normal}
+  /* WORD-FIT BOXES (the Admin's word, 2026-12-16, after the menu
+     page's try stood good on his own screens): every box sizes to
+     its own words -- as wide as its words need, and no wider --
+     with 10px of space around the words, and each box centered on
+     the paper, so no box floats off the sheet at any screen width.
+     The dress stands as it stood; only the sizing changed. The
+     centering stands in its own rule after this one, so the
+     pages' own child-margin rules keep the up-and-down gaps
+     without pushing the boxes back to the left edge. */
+  .btn{
+    display:block;text-align:center;background:#4a3418;color:#ffe9b0;text-decoration:none;
+    border:2px solid #e8b34b;border-radius:10px;
+    padding:12px 10px;font-size:21px;line-height:1.2;min-height:56px;width:fit-content;max-width:100%;
+    box-shadow:inset 0 1px 0 rgba(255,233,176,.16),2px 3px 0 rgba(0,0,0,.35);
+    margin:0 auto 10px;cursor:pointer;font-family:Georgia,serif;
+  }
+  body .btn{margin-left:auto;margin-right:auto}
+  .btn.gold{background:#e8b34b;color:#171008;font-weight:bold}
+  /* THE STEP GREEN (the Admin's word, 2026-12-16): the button
+     that carries a screen's one important step stands in a muted
+     forest green, so the eye finds the thing to do. One shade
+     across the whole guest set: ground #2f5130, edge #7ca982,
+     words #f8f3e2. On this page it stands on "Save my visit at
+     the Hearth." */
+  .btn.step{background:#2f5130;color:#f8f3e2;border-color:#7ca982;font-weight:bold}
+  /* The plain working buttons wear the settled dark-wood dress (the Admin's word, 2026-12-17): ground #542d1b, white bold words, 2px solid #2f1a12 edge, 9px corners, 11px by 18px padding, at least 50px tall. The word-fit sizing in this rule stands as it stood. */
+  .btn.plain{background:#542d1b;color:#fff;border:2px solid #2f1a12;border-radius:9px;padding:11px 18px;font-weight:700;font-size:19px}
+  .btn.danger{background:#8f2f1d;color:#fdf3d8;border-color:#e0a458;font-size:19px}
+  .makeup{font-size:17px;color:#5a4632;font-style:italic;margin:6px 0 10px}
+  .dayname{font-size:26px;color:#241a12;margin:18px 0 2px;font-variant:small-caps;letter-spacing:1px}
+  .journeyname{font-size:30px;color:#241a12;text-align:center;margin:14px 0 2px;font-variant:small-caps;letter-spacing:1px}
+  .journeysub{font-size:16px;color:#5a4632;font-style:italic;text-align:center;margin:0 0 8px}
+  .questbox{font-size:17px;margin:8px 0 4px}
+  .questbox label{cursor:pointer}
+  .questbox input[type=checkbox]{width:20px;height:20px;vertical-align:-3px}
+  .questline{color:#241a12;font-size:16px;margin:8px 0 0}
+  .questhelp{color:#5a4632;font-size:16px;line-height:1.4;margin:6px 0 0}
+  .questline input{
+    width:68%;background:#171008;color:#efe3c2;border:1px solid #6b5320;border-radius:6px;
+    padding:8px;font-size:16px;font-family:Georgia,serif;
+    box-shadow:inset 2px 2px 5px rgba(0,0,0,.55);
+  }
+  .mapbox{
+    height:340px;border:2px solid #6b5320;border-radius:10px;background:#241809;
+    margin:14px 0;overflow:hidden;
+    box-shadow:3px 4px 0 rgba(0,0,0,.35);
+  }
+  .mapbox.mapnone{height:auto;padding:14px}
+  .mapnone{font-size:16px;color:#c9b18a;font-style:italic;margin:0;line-height:1.45}
+  .pickrow{
+    border:2px solid #6b5320;border-radius:10px;padding:12px 14px;margin:0 0 12px;background:#241809;
+    box-shadow:3px 4px 0 rgba(0,0,0,.35);
+  }
+  .pickrow .pos{font-size:20px;color:#e8b34b;font-weight:bold}
+  .pickrow h3{margin:2px 0 4px;font-size:21px;color:#f3e5c3}
+  .pickrow .from{font-size:15px;color:#c9b18a}
+  .pickrow .dist{font-size:15px;color:#c9b18a;font-style:italic}
+  .pickrow .desc{font-size:16px;line-height:1.45;margin:6px 0}
+  .pickrow .huntline{font-size:16px;font-style:italic;color:#f3e2b3}
+  .pickrow .maplink{font-size:16px;margin:6px 0 0}
+  .rowctl{margin:10px 0 0}
+  .rowctl label{font-size:16px;color:#c9b18a}
+  .rowctl button.ordbtn{
+    min-width:56px;text-align:center;background:#171008;color:#efe3c2;border:1px solid #6b5320;
+    border-radius:6px;padding:8px;font-size:17px;font-family:Georgia,serif;cursor:pointer;
+  }
+  .rowctl select{
+    background:#171008;color:#efe3c2;border:1px solid #6b5320;border-radius:6px;
+    padding:8px;font-size:16px;font-family:Georgia,serif;
+    box-shadow:inset 2px 2px 5px rgba(0,0,0,.55);
+  }
+  /* "Move to another day" and its day box stand together on one
+     line (the Admin, 2026-12-13): they go together and are not
+     separated onto two lines, and the box carries no width cap —
+     the box grows to fit its text, the text never shrinks to fit
+     the box, so the longest day line stands whole inside it. */
+  .rowctl label.moveday{display:inline-block;white-space:nowrap;vertical-align:middle}
+  /* The number wheel (the Admin, 2026-12-13): a tap on a stop's
+     place number opens this pop-up in the page's dress — a
+     scrollable list of numbers, 1 to 99, opening at the top with
+     1 to 10 in view; the stop's present place stands marked in
+     gold, with "stands here" in its line. */
+  .jwheel{
+    margin:10px 0 2px;border:2px solid #e8b34b;border-radius:10px;
+    background:#241809;padding:10px 12px;
+    box-shadow:3px 4px 0 rgba(0,0,0,.35);
+  }
+  .jwheel-head{margin:0 0 8px;font-size:16px;color:#f3e2b3}
+  .jwheel-list{max-height:400px;overflow-y:auto;border:1px solid #6b5320;border-radius:8px}
+  .jwheel-num{
+    display:block;width:100%;text-align:left;background:#171008;color:#efe3c2;border:0;
+    border-bottom:1px solid #3a2a12;padding:8px 14px;font-size:18px;
+    font-family:Georgia,serif;cursor:pointer;
+  }
+  .jwheel-num.on{background:#e8b34b;color:#171008;font-weight:bold}
+  .rowctl button{
+    background:#6b5320;color:#fff;border:0;border-radius:6px;padding:9px 12px;
+    font-size:16px;cursor:pointer;font-family:Georgia,serif;margin:4px 4px 0 0;
+  }
+  .rowctl button.take{background:#8f2f1d;color:#fdf3d8;border:2px solid #e0a458}
+  .empty{font-size:18px;line-height:1.5;text-align:center;margin:26px 0}
+  .leftout{font-size:16px;color:#5a4632;font-style:italic;margin:10px 0}
+  .mailnote{font-size:16px;color:#5a4632;font-style:italic;margin:10px 0}
+  .foot{margin:18px 0 0;text-align:center;font-size:14px;color:#5a4632;font-style:italic}
+</style>
+<style>
+/* THE HELP TAB (the standing drawing): the one Band-Aid mark of
+     help — tan plaster, brown edge, dotted, turned -20 degrees,
+     with the word help written on the bandage itself. The whole
+     bandage is the button: a tap anywhere on it opens help. */
+  .mh-help-tab{
+    position:fixed;right:0;top:36%;width:44px;z-index:45;
+    text-align:center;text-decoration:none;
+    font-family:Georgia,'Times New Roman',serif;
+  }
+  .mh-help-band{
+    display:block;position:relative;width:38px;height:18px;margin:0 auto;
+    border:2px solid #8a5a28;border-radius:9px;background-color:#d9a05f;
+    background-image:radial-gradient(circle at center,#b57e3e 1.3px,rgba(0,0,0,0) 1.5px);
+    background-size:8px 8px;background-position:center;
+    transform:rotate(-20deg);box-shadow:0 1px 3px rgba(0,0,0,.55);
+  }
+  .mh-help-onband{
+    display:block;position:absolute;left:50%;top:50%;
+    transform:translate(-50%,-52%);
+    font-size:10px;font-weight:bold;letter-spacing:.3px;line-height:1;
+    color:#4a2a0e;white-space:nowrap;
+  }
+</style>
+</head>
+<body>
+  <a class="menu-back" href="journal-menu.html">&larr; Back</a>
+  <div class="mast">
+    <h1>The Hearth's Door</h1>
+    <p class="sub">Thy trip list — the places picked for this visit.</p>
+  </div>
+
+  <div class="note" id="listnote">
+    This list lives on this device, for this visit — and at the Hearth too,
+    when you save it there with the button below, so it can be fetched on
+    any device you open. It holds only the
+    places picked — the whole list of places never stands inside it.
+    You can move entries around, take an entry out, and set an entry to
+    the day it belongs to — move it to another day. To add entries, or
+    to add a day, turn to the Gilded Pages or Trails and Finds.
+  </div>
+
+  <div class="arrive" id="arrivebox">
+    <span>The day you arrive: <button type="button" id="startdate">Tap to pick the date</button></span>
+    <span class="arrivenote">Every day of the visit takes its date from it — the
+    first day is the day you arrive, and each day after takes the next date in its turn.</span>
+    <div id="arrivecal"></div>
+  </div>
+  <p class="flavorline">Every journey in this book starts with this day.</p>
+
+  <div class="savebox">
+    <button class="btn step" id="saveVisitBtn" type="button">Save my visit at the Hearth</button>
+    <p class="savenote" id="saveVisitNote">Thy visit, as it stands — thy characters, thy days in their order — kept with the Hearth, so it can be fetched onto any device with thy PIN.</p>
+  </div>
+
+  <div id="app">
+    <p class="empty">The book is opening — reading the list of places&hellip;</p>
+  </div>
+
+  <button class="btn danger" id="wipebtn" type="button">Start fresh — wipe this trip list</button>
+
+  <p class="foot">Mogollon's Hearth — where the Rim touches the sky.</p>
+
+<script src="journal-picks.js"></script>
+<script>
+(function () {
+  /* ---------- THE ERROR ROUTINE (Clay's standard, 2026-12-13) ----------
+     This routine stands in this program from the start, and every
+     road runs through it. Its aim: mitigate any abnormal end; an
+     abnormal end is the last resort only.
+     - GENERAL, NOT BUILT FOR ONE NAMED ERROR. Any error that occurs
+       goes into the routine and is worked there. A specific error may
+       also carry its own specific handling, with the general routine
+       standing behind it for everything else (the backstop below:
+       window "error" and "unhandledrejection" listeners that write
+       the fault in full through mhErrLog and let the page go on).
+     - WORKING THE ERROR COMES FIRST. When a try fails, the routine
+       looks at the error and tries to resolve it or mitigate it; it
+       does not blindly wait and try again. Waiting and trying again
+       is one tool, used only when the error calls for it (mhWaitsWorth
+       below: a network fault, a short outage). Before any wait, what
+       else may be wrong is checked: mhFetchRetry reads fresh on every
+       try, so a record made since the last try is picked up first.
+     - A RECORD THE PROGRAM EXPECTS THAT IS NOT THERE IS A HANDLED
+       ERROR, NEVER AN ABNORMAL END. It is written down in full
+       through mhErrLog, the program adjusts, and it goes on: a
+       damaged keeping is read as not standing (empty), and the next
+       save writes the keeping whole, as the page already does.
+     - ONLY AN ERROR THE ROUTINE CANNOT WORK PAST STOPS THE RUN, and
+       then only after the tries that error calls for, written up in
+       full before any end. Even a novel error has ALL its information
+       written to ONE named error place of the program's own before
+       any end: the device's own keeping under the localStorage key
+       "mhJournalErrors" — one shared error record for the Journal's
+       pages, each entry naming its page.
+     - THE ITIL STANDARDS STAND BEHIND THIS ROUTINE: where this
+       program's notes name how it works an error, the ITIL standards
+       are the standing behind the routine. */
+  var MH_PAGE = "journal.html";
+  var MH_ERR_KEY = "mhJournalErrors";
+  function mhErrLog(where, err, action) {
+    try {
+      var raw = null;
+      try { raw = window.localStorage.getItem(MH_ERR_KEY); } catch (e) { raw = null; }
+      var list = [];
+      if (raw) {
+        try { var p = JSON.parse(raw); if (p && p.length !== undefined) list = p; } catch (e) { list = []; }
+      }
+      list.push({
+        when: new Date().toISOString(), page: MH_PAGE, where: String(where || ""),
+        error: String(err && err.message ? err.message : err),
+        detail: String(err && err.stack ? err.stack : ""),
+        action: String(action || "")
+      });
+      if (list.length > 50) list = list.slice(list.length - 50);
+      try { window.localStorage.setItem(MH_ERR_KEY, JSON.stringify(list)); } catch (e) {}
+    } catch (e) {}
+  }
+  function mhOnFault(event) {
+    try {
+      mhErrLog("an error the page did not work",
+        (event && (event.error || event.reason || event.message)) || event,
+        "the fault was written down in full in the mhJournalErrors keeping and the page went on");
+    } catch (e) {}
+  }
+  try {
+    window.addEventListener("error", mhOnFault, false);
+    window.addEventListener("unhandledrejection", mhOnFault, false);
+  } catch (e) {}
+  /* Does this error call for waiting and trying again? Only the
+     wait-worthy kind — a network fault, a short outage — earns a
+     wait. Every other error is worked, or stands, without one. */
+  function mhWaitsWorth(err) {
+    var words = String(err && err.message ? err.message : err).toLowerCase();
+    return /failed to fetch|network|load failed|timed out|timeout/.test(words);
+  }
+  /* Fetch through the routine: on a rejected try, if the error is
+     wait-worthy and tries remain, wait (700ms, then 1600ms) and try
+     again — each try reads fresh — up to 3 tries in all. Otherwise
+     the rejection stands for the caller's own handling. */
+  function mhFetchRetry(url, opts) {
+    var waits = [700, 1600];
+    function attempt(tryNo) {
+      return fetch(url, opts).catch(function (err) {
+        if (tryNo < waits.length && mhWaitsWorth(err)) {
+          return new Promise(function (resolve) { setTimeout(resolve, waits[tryNo]); })
+            .then(function () { return attempt(tryNo + 1); });
+        }
+        throw err;
+      });
+    }
+    return attempt(0);
+  }
+
+  var JP = window.MHJournalPicks;
+  if (!JP) {
+    /* The picking road itself failed to load — say so plainly and stop,
+       rather than leaving a page that looks whole and does nothing. */
+    document.getElementById("app").innerHTML =
+      '<p class="empty">The picking road could not be read, so this trip list cannot open. Try opening it again.</p>';
+    return;
+  }
+  /* The repo road — the small program standing between (the
+     Admin's order "fix it", 2026-12-14). The "Email this link to
+     me" ask is written by this page as one file into the GitHub
+     repo for Mogollon's Hearth, under mail/, and the Courier reads
+     it there and composes the letter. Only if the write cannot be
+     reached is the ask kept on this device, to ride the trip's
+     upload at the Hearth, so no ask is ever lost and no button
+     stands dead.
+     The page itself carries no key: GitHub refuses to publish any
+     page carrying one (its secret guard turned the key-carrying
+     pages back). The key stands in the keeping of one small
+     program on Cloudflare — mogollons-journal-send — and this page
+     sends the file to that program, which puts it into the repo
+     with the key. The Google program (the keeper) stays dropped —
+     this page calls nothing of Google's. */
+  var JOURNAL_SEND_ROAD = "https://mogollons-journal-send.claypnw.workers.dev/";
+  var MAIL_OUTBOX_KEY = "mhJournalMailOutbox";
+  var CHAR_KEY = "mhJournalCharacters";
+
+  /* One write of one file into the repo, through the small program
+     standing between, worked through the error routine: a
+     wait-worthy failure (a network fault, a busy or short-outage
+     answer — 429 or 5xx) earns a wait and another try, up to 3
+     tries in all; any other answer stands at once, since waiting
+     cannot mend it. The promise resolves on the write standing,
+     and rejects with the full answer otherwise, for the caller's
+     handling and mhErrLog. */
+  function ghPutFile(pathInRepo, text) {
+    var waits = [700, 1600];
+    var opts = {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ path: pathInRepo, text: text })
+    };
+    function tryOnce(tryNo) {
+      return fetch(JOURNAL_SEND_ROAD, opts).then(function (r) {
+        if (r.ok) return r;
+        return r.text().then(function (bodyText) {
+          var err = new Error("the send road answered " + r.status + (bodyText ? ": " + bodyText.slice(0, 300) : ""));
+          err.ghStatus = r.status;
+          throw err;
+        });
+      }).catch(function (err) {
+        var worth = mhWaitsWorth(err) || err.ghStatus === 429 ||
+                    (err.ghStatus >= 500 && err.ghStatus < 600);
+        if (tryNo < waits.length && worth) {
+          return new Promise(function (resolve) { setTimeout(resolve, waits[tryNo]); })
+            .then(function () { return tryOnce(tryNo + 1); });
+        }
+        throw err;
+      });
+    }
+    return tryOnce(0);
+  }
+
+  function bookEmail() {
+    try {
+      var chars = JSON.parse(window.localStorage.getItem(CHAR_KEY) || "[]");
+      for (var i = 0; i < chars.length; i++) if (chars[i].book && chars[i].email) return chars[i].email;
+    } catch (e) { mhErrLog("reading the character keeping for the book's email", e, "the damaged keeping was read as not standing (empty) and the page went on"); }
+    return "";
+  }
+  function keepMailRequest(req) {
+    var box = [];
+    try {
+      box = JSON.parse(window.localStorage.getItem(MAIL_OUTBOX_KEY) || "[]");
+      if (!box || box.length === undefined) box = [];
+    } catch (e) { mhErrLog("reading the mail outbox keeping", e, "the damaged keeping was read as not standing (empty) and the page went on; the save below writes the keeping whole"); box = []; }
+    try {
+      box.push(req);
+      window.localStorage.setItem(MAIL_OUTBOX_KEY, JSON.stringify(box));
+    } catch (e) { mhErrLog("keeping the mail ask on this tablet", e, "the ask could not be kept in the outbox and the page went on"); }
+  }
+  function mailLinkAsk(note) {
+    var to = bookEmail();
+    if (!to) {
+      note.textContent = "No email yet stands on the character page, so there is nowhere to send the link. The book's email stands on the character page, on the one person the book is sent to.";
+      return;
+    }
+    var req = { kind: "maps-link", to: to, dayWords: dayTitle(curDay),
+                url: mapsLink(days[curDay]), madeAt: new Date().toISOString() };
+    note.textContent = "Sending\u2026";
+    var when = req.madeAt.replace(/[:.]/g, "-");
+    ghPutFile("mail/mail-" + when + ".json", JSON.stringify(req, null, 2)).then(function () {
+      note.textContent = "On its way. The link will come to " + to + " from Muggy, on behalf of Clay.";
+    }).catch(function (err) {
+      mhErrLog("sending the mail ask to the repo", err, "the write was worked through the routine and could not be worked past; the ask was kept on this tablet to ride the trip's upload, and the page said so plainly — nothing was claimed sent");
+      keepMailRequest(req);
+      note.textContent = "The sending road could not be reached, so the ask stands kept on this device. It will ride out when the trip is loaded to thy story at the Hearth.";
+    });
+  }
+
+  /* ---------- THE VISIT ROAD (the cross-device round, 2026-12-15;
+     the key changed by the PIN round, 2026-12-16) ----------
+     The Admin's order: a guest makes their visit on any device,
+     saves it at the Hearth by pressing a button that says so, and
+     fetches it on any other device. The key was the arrival date
+     plus the GOVMNT name; at the Admin's word of 2026-12-16 the
+     key is now a four-digit PIN, set on the character page and
+     used alone. The visit's keeping goes up as ONE file through
+     the small program standing between, under
+     visits/by-pin/<pin>.json in the GitHub repo for Mogollon's
+     Hearth, and the menu's fetch button reads it back the same
+     road. Beside the visits stands the list, visits/pins.json:
+     each PIN in use, naming the visit it belongs to; every save
+     checks the list first and writes this visit's claim into it,
+     so no two visits ever share a PIN. The local keeping stays
+     the working copy; the repo copy is what crosses devices. The
+     GOVMNT name stands in this file on the keeping side only —
+     it never stands in the story or the book, as settled. Nothing
+     is sent until the guest presses the button: no save is silent
+     or automatic. */
+  function rightName(s) {
+    return String(s || "").replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "");
+  }
+  function slugName(s) {
+    return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "guest";
+  }
+  /* One read of one file from the repo, through the small program
+     standing between — ghPutFile's twin: the same tries, the same
+     routine. Resolves with the file's text. A 404 stands apart —
+     no file under that path — and is answered for by the caller. */
+  function ghReadFile(pathInRepo) {
+    var waits = [700, 1600];
+    var opts = {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ path: pathInRepo, read: true })
+    };
+    function tryOnce(tryNo) {
+      return fetch(JOURNAL_SEND_ROAD, opts).then(function (r) {
+        if (r.ok) return r.json().then(function (ans) { return String(ans.text || ""); });
+        return r.text().then(function (bodyText) {
+          var err = new Error("the read road answered " + r.status + (bodyText ? ": " + bodyText.slice(0, 300) : ""));
+          err.ghStatus = r.status;
+          throw err;
+        });
+      }).catch(function (err) {
+        var worth = mhWaitsWorth(err) || err.ghStatus === 429 ||
+                    (err.ghStatus >= 500 && err.ghStatus < 600);
+        if (tryNo < waits.length && worth) {
+          return new Promise(function (resolve) { setTimeout(resolve, waits[tryNo]); })
+            .then(function () { return tryOnce(tryNo + 1); });
+        }
+        throw err;
+      });
+    }
+    return tryOnce(0);
+  }
+  /* THE PIN, and the list of the PINs in use — the character
+     page's own form. The PIN stands in this device's keeping
+     under mhJournalPin, set on the character page. The list
+     stands in the repo at visits/pins.json and is the one book
+     of which PIN fetches which visit. A list that does not
+     stand yet reads as an empty list. */
+  var PIN_KEY = "mhJournalPin";
+  var PIN_LIST_PATH = "visits/pins.json";
+  function loadPin() {
+    var raw = null;
+    try { raw = window.localStorage.getItem(PIN_KEY); } catch (e) { raw = null; }
+    return /^\d{4}$/.test(raw || "") ? raw : "";
+  }
+  function readPinList() {
+    return ghReadFile(PIN_LIST_PATH).then(function (text) {
+      var list = null;
+      try { list = JSON.parse(text); } catch (e) { list = null; }
+      if (!list || list.kind !== "hearths-door-pins" || !list.pins || typeof list.pins !== "object") {
+        throw new Error("the file that answered for the PIN list was not the list");
+      }
+      return list;
+    }).catch(function (err) {
+      if (err && err.ghStatus === 404) return { kind: "hearths-door-pins", updatedAt: "", pins: {} };
+      throw err;
+    });
+  }
+  function pinEntryIsMine(entry, arrival, gov) {
+    return !!entry && entry.arrival === arrival && rightName(entry.govname) === rightName(gov);
+  }
+  function visitKey() {
+    var arrival = loadStart();
+    if (!arrival) return { missing: "arrival" };
+    var gov = "";
+    try {
+      var chars = JSON.parse(window.localStorage.getItem(CHAR_KEY) || "[]");
+      for (var i = 0; i < chars.length; i++) if (chars[i].book) gov = rightName(chars[i].govname);
+    } catch (e) { mhErrLog("reading the character keeping for the visit key", e, "the damaged keeping was read as not standing and the save went on without a key"); }
+    if (!gov) return { missing: "name" };
+    var pin = loadPin();
+    if (!pin) return { missing: "pin" };
+    return { pin: pin, arrival: arrival, govname: gov, path: "visits/by-pin/" + pin + ".json" };
+  }
+  /* THE CODE AND THE LINKS, as the character page left them in
+     this device's keeping (the link round, 2026-12-17): a save
+     made from this page writes the record WITH the character's
+     code, the same as a character-page save — the code and the
+     links stand in the record whole from either page. Where
+     this device's keeping names neither, the list entry's own
+     standing words are kept, so a save from this page never
+     takes a code or a link out of the record. */
+  function keptCode() {
+    try {
+      var c = window.localStorage.getItem("mhJournalCode") || "";
+      return (/^[A-Z]{4}$/.test(c) || /^[A-Z]{3}-$/.test(c)) ? c : ""; /* the two-form code: a key is four letters, or three letters and the dash (the Admin's design, 2026-12-17) */
+    } catch (e) { return ""; }
+  }
+  function keptLinks() {
+    var v = keptJSON("mhJournalLinks", null);
+    return (v && v.length !== undefined) ? v : null;
+  }
+  function keptJSON(key, fallback) {
+    try {
+      var raw = window.localStorage.getItem(key);
+      if (!raw) return fallback;
+      var v = JSON.parse(raw);
+      return (v === null || v === undefined) ? fallback : v;
+    } catch (e) { mhErrLog("reading the " + key + " keeping for the save", e, "the damaged keeping was read as not standing and the save went on without it"); return fallback; }
+  }
+  /* the visit as it stands, whole, in the keepings' own shapes */
+  function buildVisit(key) {
+    persist();
+    return {
+      kind: "hearths-door-visit",
+      key: { pin: key.pin, arrival: key.arrival, govname: key.govname },
+      code: key.code || "",
+      links: key.links || [],
+      savedAt: new Date().toISOString(),
+      characters: keptJSON(CHAR_KEY, []),
+      picks: keptJSON("mhJournalPicks", []),
+      start: key.arrival,
+      dayDates: keptJSON(DATES_KEY, []),
+      quest: keptJSON(QUEST_KEY, {}),
+      savedDays: keptJSON(SAVED_KEY, {}),
+      bookOrder: keptJSON("mhJournalBookOrder", null),
+      day: curDay
+    };
+  }
+  var saveVisitBusy = false;
+  function saveVisit() {
+    if (saveVisitBusy) return;
+    var note = document.getElementById("saveVisitNote");
+    var key = visitKey();
+    if (key.missing === "arrival") {
+      note.textContent = "Thy visit cannot be saved yet — the day you arrive does not stand. Set it in the arrival box at the top of this page first.";
+      note.className = "savenote bad";
+      return;
+    }
+    if (key.missing === "name") {
+      note.textContent = "Thy visit cannot be saved yet — the GOVMNT name does not stand. It stands on the character page, on the book person\u2019s part, under \u201cThe book is sent to this one.\u201d";
+      note.className = "savenote bad";
+      return;
+    }
+    if (key.missing === "pin") {
+      note.textContent = "Thy visit cannot be saved yet — thy PIN does not stand. It is set on the character page, under \u201cThy PIN.\u201d";
+      note.className = "savenote bad";
+      return;
+    }
+    saveVisitBusy = true;
+    note.textContent = "Saving\u2026";
+    note.className = "savenote";
+    /* the list is checked first, and this visit's claim on the
+       PIN is written into it before the visit itself goes up, so
+       no second visit can take the PIN in between. A PIN the
+       list names for another visit stops the save in plain
+       words; a list that cannot be read stops it too — a PIN is
+       never claimed on an unchecked list. */
+    readPinList().then(function (list) {
+      var entry = list.pins[key.pin];
+      if (entry && !pinEntryIsMine(entry, key.arrival, key.govname)) {
+        saveVisitBusy = false;
+        note.textContent = "Thy visit cannot be saved — that PIN now stands taken by another visit. Set a new PIN on the character page, under \u201cThy PIN.\u201d";
+        note.className = "savenote bad";
+        return null;
+      }
+      key.code = (entry && entry.code) ? String(entry.code) : keptCode();
+      var kl = keptLinks();
+      key.links = kl !== null ? kl : ((entry && entry.links) || []);
+      list.pins[key.pin] = { arrival: key.arrival, govname: key.govname, savedAt: new Date().toISOString(), code: key.code, links: key.links };
+      list.updatedAt = new Date().toISOString();
+      return ghPutFile(PIN_LIST_PATH, JSON.stringify(list, null, 2)).then(function () {
+        return ghPutFile(key.path, JSON.stringify(buildVisit(key), null, 2));
+      }).then(function () {
+        saveVisitBusy = false;
+        note.textContent = "\u2713 Thy visit stands saved at the Hearth — fetch it on any device with thy PIN.";
+        note.className = "savenote yes";
+        /* the landing after a save that stands (the Admin's word,
+           2026-12-17, from his own try on the tablet): the page
+           refreshes itself and stands at the top, so the reader
+           lands at the page's head, not at its foot where the
+           button stands. The refresh stands in its own try: a
+           refresh that cannot be worked never dresses a landed
+           save as failed. */
+        try {
+          if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+          location.reload();
+        } catch (e) { mhErrLog("refreshing the page after the save", e, "the save stands whole at the Hearth; the page could not refresh itself, so it stands as it stands with the saved line showing"); }
+      });
+    }).catch(function (err) {
+      saveVisitBusy = false;
+      mhErrLog("saving the visit at the Hearth", err, "the save was worked through the routine and could not be worked past; the visit stands kept whole on this device, nothing was claimed saved, and the page said so plainly");
+      note.textContent = "Thy visit could not be saved just now. It stands kept whole on this device — nothing is lost. Try again when the connection is stronger.";
+      note.className = "savenote bad";
+    });
+  }
+  document.getElementById("saveVisitBtn").addEventListener("click", saveVisit);
+
+  var HEARTH = null, BYID = {};
+  var days = [];          /* days[i] = array of pick objects for that day */
+  var curDay = 0;
+  var leftOut = [];       /* picks that could not stand, with the reason */
+  var setAside = [];      /* the set-aside picks themselves, whole and
+                             exactly as they stood in the keeping, so
+                             every writing of the keeping carries them
+                             (the lost-pick fix, 2026-12-14) */
+  var ORDINALS = ["First","Second","Third","Fourth","Fifth","Sixth","Seventh","Eighth","Ninth","Tenth",
+    "Eleventh","Twelfth","Thirteenth","Fourteenth","Fifteenth","Sixteenth","Seventeenth","Eighteenth","Nineteenth","Twentieth"];
+  /* The day labels (the Admin's newest word, 2026-12-13 ~16:17 MST):
+     Day, then the number as a digit — "Day 1", "Day 2", "Day 3",
+     "Day 4", "Day 5" — never spelled out. */
+  function dayName(i) { return "Day " + (i + 1); }
+
+  /* ---------- the visit's dates (Clay's ruling, 2026-12-12) ----------
+     Each day of the visit carries its date. The first day is the day
+     the guest arrives — a day the guest picks, standing in the
+     arrival box at the top of the page — and each day after takes
+     the next date. The arrival day is kept on this device with the
+     trip list (key mhJournalStart, as YYYY-MM-DD).
+     NO DATE STANDS UNTIL THE GUEST PICKS ONE (the Admin, 2026-12-13
+     ~16:18 MST): the keepings start empty, no page fills a date from
+     today on its own, and a day with no date picked shows its label
+     alone, with no date after it. A date a guest picked stands as it
+     stands: a day's date is its own picked entry in the days' dates
+     keeping (key mhJournalDayDates, one entry per day, in day
+     order — a YYYY-MM-DD where a date stands, an empty place where
+     none does), or it takes the next dates in order from the nearest
+     picked day before it — the first day from the arrival day.
+     THE CALENDAR (the Admin, 2026-12-13 ~16:18 MST): what opens on
+     tapping the day's date button is a calendar in the true sense,
+     in the page's own code and dress — one month at a time, the
+     month and year named at its top, arrows to go back and forth
+     between the months, the days in their week rows; tapping a date
+     picks it and closes the calendar. Picking the first day's date
+     is setting the arrival day, through this same road. Picking a
+     later day's date re-dates that day and every day after it, in
+     order; a pick that would put a day before the day before it is
+     refused in plain words and changes nothing.
+     NO DATE BEFORE TODAY (the Admin, 2026-12-14): a date older
+     than today is not offered at all — in the calendar it stands
+     grayed out and its button is disabled, so it cannot be
+     picked; today and every day after pick as they always have.
+     "Today" is the date on the machine the guest is using, read
+     when the calendar is drawn. The one road a date is set by
+     (setDayDate) refuses a past date the same way, so no road —
+     the first day's pick or a later day's re-dating — can land a
+     day on a date that has already gone by. */
+  var START_KEY = "mhJournalStart";
+  var WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  var MONTHS = ["January", "February", "March", "April", "May", "June", "July",
+    "August", "September", "October", "November", "December"];
+  function isoOf(d) {
+    function p2(n) { return (n < 10 ? "0" : "") + n; }
+    return d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate());
+  }
+  function loadStart() {
+    var raw = null;
+    try { raw = window.localStorage.getItem(START_KEY); } catch (e) { raw = null; }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(raw || "") || !parseISO(raw)) return null;
+    return raw;
+  }
+  var startISO = loadStart();
+  var DATES_KEY = "mhJournalDayDates";
+  function parseISO(s) {
+    var p = String(s || "").split("-");
+    if (p.length !== 3) return null;
+    var d = new Date(+p[0], +p[1] - 1, +p[2]);
+    return isNaN(d.getTime()) ? null : d;
+  }
+  function addDaysISO(iso, n) {
+    var d = parseISO(iso);
+    if (!d) return iso;
+    d.setDate(d.getDate() + n);
+    return isoOf(d);
+  }
+  function loadDayDates() {
+    var raw = null;
+    try { raw = window.localStorage.getItem(DATES_KEY); } catch (e) { raw = null; }
+    var v = [];
+    try { v = raw ? JSON.parse(raw) : []; } catch (e) { mhErrLog("reading the days' dates keeping", e, "the damaged keeping was read as not standing (empty) and the page went on"); v = []; }
+    if (!v || v.length === undefined) v = [];
+    /* an entry is a picked date or an empty place; a keeping holding
+       anything else is read as not standing at all */
+    if (v.some(function (s) { return s !== null && s !== undefined && (!/^\d{4}-\d{2}-\d{2}$/.test(s || "") || !parseISO(s)); })) v = [];
+    return v.map(function (s) { return s || null; });
+  }
+  var dayDates = loadDayDates();
+  function saveDayDates() {
+    try { window.localStorage.setItem(DATES_KEY, JSON.stringify(dayDates)); } catch (e) {}
+  }
+  /* A day's date: its own picked entry, or the next dates in order
+     from the nearest picked day before it — the first day from the
+     arrival day. Where no pick stands at or before the day, the day
+     has no date: null stands, and the day shows its label alone. */
+  function dayDateISO(i) {
+    if (dayDates[i]) return dayDates[i];
+    for (var j = i - 1; j >= 0; j--) {
+      if (dayDates[j]) return addDaysISO(dayDates[j], i - j);
+    }
+    if (startISO) return addDaysISO(startISO, i);
+    return null;
+  }
+  /* Stand the picked dates into the keeping as far as the days
+     reach, where a picked base stands to date them from. Where no
+     base stands, nothing is written — the keeping starts empty and
+     stays empty until a pick. */
+  function ensureDayDates(n) {
+    var changed = false;
+    for (var i = 0; i < n; i++) {
+      if (!dayDates[i]) {
+        var derived = dayDateISO(i);
+        if (derived) { dayDates[i] = derived; changed = true; }
+      }
+    }
+    if (changed) saveDayDates();
+  }
+  var dayNote = "";
+  /* Set one day's date, from a calendar pick. The first day's pick
+     is the arrival day itself. A later day's pick re-dates that day
+     and every day after it, in order; a pick that would put the day
+     before the day before it is refused — the note stands in plain
+     words on the page, and nothing changes. A date before today is
+     refused the same way (the Admin, 2026-12-14): the calendar
+     never offers one, and this guard stands so no road can land a
+     day on a date that has already gone by. */
+  function setDayDate(i, iso) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(iso || "") || !parseISO(iso)) return false;
+    if (iso < isoOf(new Date())) {
+      dayNote = "That date has already gone by, so nothing was changed \u2014 a day\u2019s date must be today or a day still to come.";
+      return false;
+    }
+    /* the order is checked before anything is written, so a refused
+       pick changes nothing at all — not even the keeping's shape */
+    var prev = i > 0 ? dayDateISO(i - 1) : null;
+    if (prev && iso <= prev) {
+      dayNote = "That date would set this day before the day before it, and the days must stand in date order \u2014 so nothing was changed.";
+      return false;
+    }
+    var top = Math.max(days.length - 1, dayDates.length - 1, i);
+    for (var j = i; j <= top; j++) dayDates[j] = addDaysISO(iso, j - i);
+    for (var k = 0; k < dayDates.length; k++) if (dayDates[k] === undefined) dayDates[k] = null;
+    saveDayDates();
+    if (i === 0) {
+      startISO = iso;
+      try { window.localStorage.setItem(START_KEY, startISO); } catch (e) {}
+    }
+    dayNote = "";
+    return true;
+  }
+  function dayDateWords(i) {
+    var iso = dayDateISO(i);
+    if (!iso) return "";
+    var d = parseISO(iso);
+    return WEEKDAYS[d.getDay()] + ", " + MONTHS[d.getMonth()] + " " + d.getDate();
+  }
+  function dayTitle(i) {
+    var w = dayDateWords(i);
+    return dayName(i) + (w ? " \u2014 " + w : "");
+  }
+  /* ---------- the calendar (the Admin, 2026-12-13) ----------
+     One month at a time, the month and year named at its top, an
+     arrow at each side to go back and forth between the months, the
+     days in their week rows. Two stand on this page: the arrival
+     box's (scope "arr", serving the first day) and the day's own
+     (scope "day", serving the day that stands open). A calendar
+     opens on the month of the date it serves where one stands, else
+     on this month — a month to look at, never a date filled in. */
+  var calState = {
+    day: { open: false, y: 0, m: 0 },
+    arr: { open: false, y: 0, m: 0 }
+  };
+  /* The number wheel's state (the Admin, 2026-12-13): the id of
+     the stop whose wheel stands open, or nothing. A plain tap on
+     a stop's place number opens it; a tap on a number in it sets
+     the stop's place and closes it; a tap on the number again, or
+     a press anywhere outside it, closes it with nothing changed. */
+  var wheelFor = null;
+  function wheelHTML(present) {
+    var h = '<div class="jwheel" data-jwheel="1">';
+    h += '<p class="jwheel-head">Tap the number for this stop\u2019s new place. ' +
+      "It stands at " + present + " now \u2014 that number stands marked in gold.</p>";
+    h += '<div class="jwheel-list">';
+    for (var n = 1; n <= 99; n++) {
+      var on = (n === present);
+      h += '<button type="button" class="jwheel-num' + (on ? " on" : "") +
+        '" data-wheelnum="' + n + '">' + n + (on ? " \u2014 stands here" : "") + "</button>";
+    }
+    h += "</div></div>";
+    return h;
+  }
+  /* Set a stop to the place the wheel's tap named: the place is
+     the stop's place in the day's list as it stands on file. The
+     stop is lifted out of the day's own list and set down at the
+     named place — past the day's end, it takes the last place —
+     the day is numbered in its new order, and the keeping is
+     written at once, so the new order stands on file and a later
+     opening shows it (the Admin's file-order process, 2026-12-13:
+     a reorder in the Journal is written back and stands). */
+  function setPlace(id, n) {
+    var items = days[curDay];
+    if (!items) return;
+    var pos = -1;
+    for (var i = 0; i < items.length; i++) if (items[i].id === id) pos = i;
+    if (pos < 0) return;
+    var rec = items.splice(pos, 1)[0];
+    var at = Math.min(Math.max(n, 1) - 1, items.length);
+    items.splice(at, 0, rec);
+    numberDayToFile(items);
+    persist();
+  }
+  function calOpenOn(scope, iso) {
+    var st = calState[scope];
+    st.open = true;
+    var d = iso ? parseISO(iso) : new Date();
+    st.y = d.getFullYear(); st.m = d.getMonth();
+  }
+  function calShift(scope, delta) {
+    var st = calState[scope];
+    st.m += delta;
+    while (st.m < 0) { st.m += 12; st.y--; }
+    while (st.m > 11) { st.m -= 12; st.y++; }
+  }
+  function calendarHTML(scope, selectedISO) {
+    var st = calState[scope];
+    var first = new Date(st.y, st.m, 1);
+    var lead = first.getDay();
+    var dim = new Date(st.y, st.m + 1, 0).getDate();
+    var h = '<div class="jcal" data-jcal="' + scope + '">';
+    h += '<div class="jcal-head"><button type="button" class="jcal-nav" data-calnav="-1" data-calscope="' + scope + '" aria-label="The month before">\u2190</button>';
+    h += '<span class="jcal-title">' + MONTHS[st.m] + " " + st.y + "</span>";
+    h += '<button type="button" class="jcal-nav" data-calnav="1" data-calscope="' + scope + '" aria-label="The month after">\u2192</button></div>';
+    h += '<div class="jcal-week"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></div>';
+    h += '<div class="jcal-grid">';
+    for (var b = 0; b < lead; b++) h += '<span class="jcal-blank"></span>';
+    /* a date before today stands grayed out and disabled — not
+       offered at all (the Admin, 2026-12-14); today is read from
+       this machine at the moment the calendar is drawn */
+    var todayISO = isoOf(new Date());
+    for (var dn = 1; dn <= dim; dn++) {
+      var iso = isoOf(new Date(st.y, st.m, dn));
+      var past = iso < todayISO;
+      h += '<button type="button" class="jcal-day' + (iso === selectedISO ? " on" : "") + (past ? " past" : "") + '" data-caldate="' + iso + '" data-calscope="' + scope + '"' + (past ? " disabled" : "") + ">" + dn + "</button>";
+    }
+    h += "</div></div>";
+    return h;
+  }
+  /* The saved mark (the Admin, 2026-12-13): the book pages' exit
+     ask writes it when the guest answers Yes — the day's date and
+     its destinations, under mhJournalSavedDays, the same keeping
+     the picking road writes. A day stands saved when its mark
+     names the day's date as it stands now and the same destinations
+     stand on it (in any road order — ordering a day is not
+     unsaving it). A damaged keeping reads as no mark standing. */
+  var SAVED_KEY = "mhJournalSavedDays";
+  function dayStandsSaved(i, items) {
+    var mark = null;
+    try {
+      var m = JSON.parse(window.localStorage.getItem(SAVED_KEY) || "{}");
+      mark = m && m[String(i)];
+    } catch (e) { mark = null; }
+    if (!mark || mark.date !== dayDateISO(i)) return false;
+    var kept = mark.picks || [];
+    if (kept.length !== items.length) return false;
+    var seen = {};
+    kept.forEach(function (id) { seen[id] = true; });
+    return items.every(function (it) { return seen[it.id]; });
+  }
+  function esc(x) { return String(x == null ? "" : x).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function escA(x) { return esc(x).replace(/"/g, "&quot;"); }
+  function round1(x) { return Math.round(x * 10) / 10; }
+  function havMi(a, b) {
+    var R = 3958.8, la1 = a.lat * Math.PI / 180, lo1 = a.lng * Math.PI / 180,
+        la2 = b.lat * Math.PI / 180, lo2 = b.lng * Math.PI / 180;
+    var h = Math.sin((la2 - la1) / 2) * Math.sin((la2 - la1) / 2) +
+      Math.cos(la1) * Math.cos(la2) * Math.sin((lo2 - lo1) / 2) * Math.sin((lo2 - lo1) / 2);
+    return 2 * R * Math.asin(Math.sqrt(h));
+  }
+  function bearingWord(a, b) {
+    var la1 = a.lat * Math.PI / 180, la2 = b.lat * Math.PI / 180, dl = (b.lng - a.lng) * Math.PI / 180;
+    var y = Math.sin(dl) * Math.cos(la2), x = Math.cos(la1) * Math.sin(la2) - Math.sin(la1) * Math.cos(la2) * Math.cos(dl);
+    var br = (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+    var words = ["north","north-east","east","south-east","south","south-west","west","north-west"];
+    return words[Math.round(br / 45) % 8];
+  }
+  function hasPoint(s) { return !!s && s.lat !== null && s.lat !== undefined; }
+
+  /* The order of a day, the trip planner's own rule: numbered picks first
+     by their number, then the "?" picks with a point, farthest from the
+     Hearth first and homeward bound, then the "?" picks with no point. */
+  function resolvedOrder(items) {
+    var numbered = [], askedPoint = [], askedBare = [];
+    items.forEach(function (it, idx) {
+      var s = BYID[it.id]; if (!s) return;
+      var rec = { it: it, s: s, idx: idx, dist: hasPoint(s) ? havMi(HEARTH, s) : null };
+      if (it.ord && it.ord !== "?") numbered.push(rec);
+      else if (rec.dist === null) askedBare.push(rec);
+      else askedPoint.push(rec);
+    });
+    numbered.sort(function (a, b) { return (parseInt(a.it.ord, 10) - parseInt(b.it.ord, 10)) || (a.idx - b.idx); });
+    askedPoint.sort(function (a, b) { return b.dist - a.dist; });
+    return numbered.concat(askedPoint).concat(askedBare);
+  }
+  function roadOrder(items) { return resolvedOrder(items).filter(function (r) { return hasPoint(r.s); }); }
+  /* The day's list as it stands ON FILE (the Admin's file-order
+     process, 2026-12-13, ~18:34 MST): the Journal displays a
+     day's locations in the order they stand in the keeping, in
+     the order stored, and shows that — no re-sorting at display.
+     What stands on file at first is the web page's order, because
+     the book pages write a day's picks out in that order; a
+     reorder the guest makes here is written back to the keeping
+     at once, and a later opening reads the file and shows that
+     same order. The rule above (resolvedOrder) still sets the
+     road the map draws and the scroll walks — a different
+     process, the Admin ruled, not this one. */
+  function fileOrder(items) {
+    var out = [];
+    items.forEach(function (it, idx) {
+      var s = BYID[it.id]; if (!s) return;
+      out.push({ it: it, s: s, idx: idx, dist: hasPoint(s) ? havMi(HEARTH, s) : null });
+    });
+    return out;
+  }
+  function mapsLink(items) {
+    var ord = roadOrder(items);
+    var url = "https://www.google.com/maps/dir/?api=1&travelmode=driving";
+    url += "&origin=" + HEARTH.lat + "," + HEARTH.lng;
+    url += "&destination=" + HEARTH.lat + "," + HEARTH.lng;
+    if (ord.length) url += "&waypoints=" + ord.map(function (r) { return r.s.lat + "," + r.s.lng; }).join("|");
+    return url;
+  }
+  function legLink(a, b) {
+    return "https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=" + a.lat + "," + a.lng + "&destination=" + b.lat + "," + b.lng;
+  }
+  function singleMapLink(s) {
+    return "https://www.google.com/maps/search/?api=1&query=" + s.lat + "," + s.lng;
+  }
+
+  /* ---------- the quest mark, kept with the trip list on this device ----------
+     A day's quest mark (the guest marks the day as a quest, and writes its
+     aim) stands in the device's own storage under its own key, by day
+     number — the way the trip planner holds it for its days. */
+  var QUEST_KEY = "mhJournalQuest";
+  var questStore = null;
+  function loadQuest() {
+    if (questStore) return questStore;
+    var raw = null;
+    try { raw = window.localStorage.getItem(QUEST_KEY); } catch (e) { raw = null; }
+    try { questStore = raw ? JSON.parse(raw) : {}; } catch (e) { mhErrLog("reading the quest keeping", e, "the damaged keeping was read as not standing (empty) and the page went on; the next save writes the keeping whole"); questStore = {}; }
+    if (!questStore || typeof questStore !== "object") questStore = {};
+    return questStore;
+  }
+  function saveQuest() {
+    try { window.localStorage.setItem(QUEST_KEY, JSON.stringify(questStore || {})); } catch (e) {}
+  }
+  function questOf(i) {
+    var q = loadQuest()[String(i)];
+    return { quest: !!(q && q.quest), goal: (q && q.goal) || "" };
+  }
+  function setQuest(i, quest, goal) {
+    var store = loadQuest();
+    store[String(i)] = { quest: !!quest, goal: goal || "" };
+    saveQuest();
+  }
+
+  /* ---------- the journey's name, by the settled rule ---------- */
+  function journeyName(items, q) {
+    if (q && q.quest) return "The Dragon Bridge";
+    var shops = 0;
+    items.forEach(function (it) { var s = BYID[it.id]; if (s && s.source === "gilded") shops++; });
+    if (items.length && shops * 2 > items.length) return "The Caravan Ledger";
+    return "The Pilgrim's Road";
+  }
+  function journeySub(items, q) {
+    if (q && q.quest) return "A quest day — the road bends toward one aim" + (q.goal ? ": " + q.goal : "") + ".";
+    var shops = 0, trails = 0;
+    items.forEach(function (it) { var s = BYID[it.id]; if (!s) return; if (s.source === "gilded") shops++; else trails++; });
+    if (items.length && shops * 2 > items.length) return "More than half this day's stops are shops and markets of the Gilded Pages.";
+    if (items.length) return "This day's road runs mostly among trails and parks of the Holds.";
+    return "No stops yet — pick places on the Gilded Pages or on Trails and Finds, and the day will earn its name.";
+  }
+
+  function rebuildDays() {
+    var picks = JP.loadPicks();
+    days = [];
+    leftOut = [];
+    setAside = [];
+    var seenEntry = {};
+    picks.forEach(function (p) {
+      var s = BYID[p.id];
+      if (!s) { leftOut.push({ id: p.id, why: "no such place stands in the list of places" }); setAside.push(p); return; }
+      if (JP.isBarred(s)) { leftOut.push({ id: p.id, name: s.name, why: "it cannot stand upon a day's road" }); setAside.push(p); return; }
+      var d = (p.day === undefined ? 0 : p.day);
+      /* an entry is a place on a day (the Admin, 2026-12-13): the
+         same place may stand once on each day, never twice on one */
+      var key = d + "|" + p.id;
+      if (seenEntry[key]) { setAside.push(p); return; }
+      seenEntry[key] = true;
+      while (days.length <= d) days.push([]);
+      days[d].push({ id: p.id, day: d, ord: (p.ord === undefined ? "?" : p.ord) });
+    });
+    if (!days.length) days = [[]];
+    if (curDay >= days.length) curDay = days.length - 1;
+  }
+  function persist() {
+    var out = [];
+    days.forEach(function (items, d) {
+      items.forEach(function (it) { out.push({ id: it.id, day: d, ord: it.ord }); });
+    });
+    /* the set-aside picks ride whole, exactly as they stood (the
+       lost-pick fix, 2026-12-14): a writing of the keeping must
+       never lose one as a side effect — a pick leaves the keeping
+       only by a named road (a take, a move that lands it, the
+       wipe), never because an innocent action rewrote the list */
+    setAside.forEach(function (p) { out.push(p); });
+    JP.setPicks(out);
+  }
+
+  function makeupLine(items) {
+    var shops = 0, trails = 0;
+    items.forEach(function (it) { var s = BYID[it.id]; if (!s) return; if (s.source === "gilded") shops++; else trails++; });
+    if (!items.length) return "No stops yet — pick places on the Gilded Pages or on Trails and Finds, and they will stand here.";
+    var line = "This day holds " + items.length + (items.length === 1 ? " stop" : " stops") + ": " +
+      shops + (shops === 1 ? " shop" : " shops") + " from the Gilded Pages, " +
+      trails + (trails === 1 ? " trail" : " trails") + " from Trails and Finds.";
+    if (shops * 2 > items.length) line += " Mostly shops.";
+    else if (trails * 2 > items.length) line += " Mostly trails.";
+    else line += " Half shops, half trails.";
+    return line;
+  }
+
+  function render() {
+    var app = document.getElementById("app");
+    if (wheelFor && !(days[curDay] || []).some(function (it) { return it.id === wheelFor; })) wheelFor = null;
+    var total = 0;
+    days.forEach(function (items) { total += items.length; });
+    var h = "";
+    h += '<div class="daytabs">';
+    days.forEach(function (items, i) {
+      h += '<button type="button" class="daytab' + (i === curDay ? " on" : "") + '" data-day="' + i + '">' +
+        dayTitle(i) + (items.length ? " (" + items.length + ")" : "") + "</button>";
+    });
+    /* no day is added on this page (the Admin, 2026-12-14): the
+       day bar names the standing days only. A day is added on
+       the Gilded Pages or Trails and Finds; a day added there
+       stands here when the page opens, its date blank until this
+       page's calendar sets it. */
+    h += "</div>";
+    if (!total) {
+      h += '<p class="empty">No stops picked yet.</p>' +
+        '<p class="empty">Turn to <a href="https://gilded-pages.pages.dev/">the Gilded Pages</a> or ' +
+        '<a href="https://claypnw.github.io/test-stand/trails-and-finds.html">Trails and Finds</a> and tap \u201CAdd to my Journal\u201D beside a place\u2019s name.</p>';
+    } else {
+      var items = days[curDay] || [];
+      var q = questOf(curDay);
+      h += '<h2 class="dayname">' + dayTitle(curDay) + "</h2>";
+      if (items.length) {
+        var standsSaved = dayStandsSaved(curDay, items);
+        h += '<p class="daysaved' + (standsSaved ? " saved" : "") + '">' +
+          (standsSaved ? "This day stands saved." : "This day is not saved yet.") + "</p>";
+      }
+      var curWords = dayDateWords(curDay);
+      h += '<p class="daydate">This day\u2019s date: <button type="button" class="daydatebtn" data-daycal="1">' +
+        (curWords ? esc(curWords) : "Tap to pick the date") + "</button>" +
+        (dayNote ? ' <span class="daydatenote">' + esc(dayNote) + "</span>" : "") + "</p>";
+      if (calState.day.open) h += calendarHTML("day", dayDateISO(curDay));
+      h += '<div class="journeyname" id="journeyname">' + esc(journeyName(items, q)) + "</div>";
+      h += '<p class="journeysub" id="journeysub">' + esc(journeySub(items, q)) + "</p>";
+      h += '<p class="makeup">' + esc(makeupLine(items)) + "</p>";
+      h += '<div class="questbox"><label><input type="checkbox" data-quest="1"' + (q.quest ? " checked" : "") +
+        '> This day is a <b>Quest</b></label>';
+      h += '<p class="questhelp">Tick this box to say the day has a goal. Write the goal in thy words, ' +
+        'and the day takes the name <b>The Dragon Bridge</b> \u2014 the goal stands in the day\u2019s scroll and in the book.</p>';
+      if (q.quest) {
+        h += '<p class="questline">The quest\u2019s aim, in thy words \u2014 write it plain, as you would tell it at the fire: ' +
+          '<input type="text" data-questgoal="1" value="' + escA(q.goal) + '" placeholder="To find the roundabout aeroplane and take its picture"></p>';
+      }
+      h += "</div>";
+      h += '<p class="makeup">Tap the number beside a stop to set its place in the road \u2014 a wheel of numbers, ' +
+        "1 to 99, stands for the tapping, with the stop\u2019s present place marked in it. A stop left at <b>?</b> has its road " +
+        "set for thee: farthest from the Hearth first, then homeward bound. The day begins and ends at the Hearth.</p>";
+      var ord = fileOrder(items);
+      if (!items.length) h += '<p class="empty">This day holds no stops yet.</p>';
+      ord.forEach(function (r, pos) {
+        var s = r.s, it = r.it;
+        h += '<div class="pickrow" data-id="' + esc(it.id) + '">';
+        h += '<span class="pos">' + (pos + 1) + ".</span> ";
+        h += "<h3>" + esc(s.name) + "</h3>";
+        h += '<p class="from">' + (s.source === "gilded" ? "From the Gilded Pages" : "From Trails and Finds") +
+          (s.town ? " \u2014 " + esc(s.town) : "") + "</p>";
+        if (r.dist === null) h += '<p class="dist">No point stands for this stop \u2014 it stands in the day\u2019s words, not upon the map.</p>';
+        else h += '<p class="dist">Some ' + round1(r.dist) + " miles from the Hearth, as the raven flies.</p>";
+        if (s.desc) h += '<p class="desc">' + esc(s.desc) + "</p>";
+        if (s.hunt) h += '<p class="huntline">A hunt \u2014 ' + esc(s.hunt_line || "Find it and take its picture.") + "</p>";
+        if (s.pick_one) h += '<p class="desc">' + esc(s.note || "") + "</p>";
+        if (hasPoint(s)) h += '<p class="maplink"><a href="' + singleMapLink(s) + '" target="_blank" rel="noopener">' +
+          s.lat + "," + s.lng + " \u2014 see it on the map</a></p>";
+        h += '<div class="rowctl">';
+        h += '<label>Place in the road: <button type="button" class="ordbtn" data-ordbtn="' + esc(it.id) + '" title="Tap to set this stop\u2019s place from the number wheel">' + esc(it.ord || "?") + '</button></label> ';
+        h += '<button type="button" data-up="' + esc(it.id) + '" title="Move this stop earlier in the day">\u2191 Move up</button>';
+        h += '<button type="button" data-down="' + esc(it.id) + '" title="Move this stop later in the day">\u2193 Move down</button>';
+        h += '<label class="moveday"> Move to another day: <select data-moveday="' + esc(it.id) + '">';
+        days.forEach(function (ditems, di) {
+          h += '<option value="' + di + '"' + (di === curDay ? " selected" : "") + ">" + dayTitle(di) + "</option>";
+        });
+        h += "</select></label> ";
+        h += '<button type="button" class="take" data-take="' + esc(it.id) + '">Take from the day</button>';
+        h += "</div>";
+        if (wheelFor === it.id) h += wheelHTML(pos + 1);
+        h += "</div>";
+      });
+      var road = roadOrder(items);
+      if (road.length) {
+        h += '<div class="mapbox mapnone"><p class="mapnone">The map could not be drawn — the day\u2019s stops stand in the list above, and its road stands in the Google Maps button below.</p></div>';
+      } else if (items.length) {
+        h += '<div class="mapbox mapnone"><p class="mapnone">No stop on this day carries a point, so no road is drawn upon the map. The day\u2019s stops stand in its words above.</p></div>';
+      }
+      if (road.length) {
+        h += '<a class="btn" href="' + mapsLink(items) + '" target="_blank" rel="noopener">Open this day\u2019s road in Google Maps</a>';
+        h += '<p class="mapline">The map of these roads is saved on this tablet at the house, so thy road shows on the map with no internet while thou art out.</p>';
+        h += '<button class="btn" type="button" data-maillink="1">Email this link to me</button>';
+        h += '<p class="mailnote" id="mailnote"></p>';
+      }
+    }
+    if (leftOut.length) {
+      h += '<p class="leftout">Left out of this list: ' + leftOut.map(function (o) {
+        return esc(o.name || o.id) + " \u2014 " + esc(o.why);
+      }).join("; ") + ".</p>";
+    }
+    app.innerHTML = h;
+    paintStart();
+  }
+
+  function numberDayToFile(items) {
+    /* Number the day in the order it stands on file, so the order
+       the guest made stands the same in the list on this page, in
+       the keeping, and in the road drawn from the day. */
+    items.forEach(function (it, p) { it.ord = String(p + 1); });
+  }
+  function movePick(id, dir) {
+    /* A move up or down swaps the stop with the one beside it in
+       the day's list as it stands on file, and the keeping is
+       written at once — the guest's new order stands on file (the
+       Admin's file-order process, 2026-12-13). */
+    var items = days[curDay];
+    var pos = -1;
+    for (var i = 0; i < items.length; i++) if (items[i].id === id) pos = i;
+    var swap = pos + dir;
+    if (pos < 0 || swap < 0 || swap >= items.length) return;
+    var t = items[pos]; items[pos] = items[swap]; items[swap] = t;
+    numberDayToFile(items);
+    persist(); render();
+  }
+
+  document.getElementById("app").addEventListener("click", function (e) {
+    var t = e.target || e.srcElement;
+    if (wheelFor) {
+      /* the wheel stands open: a press outside it — anywhere but
+         the wheel itself or a stop's number — closes it with
+         nothing changed, and the press is spent; a press inside
+         the wheel but not on a number changes nothing either */
+      var inWheel = false, onBtn = false, n0 = t;
+      while (n0 && n0 !== document) {
+        if (n0.getAttribute) {
+          if (n0.getAttribute("data-jwheel")) inWheel = true;
+          if (n0.getAttribute("data-ordbtn")) onBtn = true;
+        }
+        n0 = n0.parentNode;
+      }
+      if (!inWheel && !onBtn) { wheelFor = null; render(); return; }
+      if (inWheel && !(t.getAttribute && t.getAttribute("data-wheelnum"))) return;
+    }
+    while (t && t !== document) {
+      if (t.getAttribute) {
+        if (t.getAttribute("data-daycal")) {
+          /* the day's date button: the calendar opens under it, or
+             closes again on a second tap */
+          if (calState.day.open) calState.day.open = false;
+          else calOpenOn("day", dayDateISO(curDay));
+          render();
+          return;
+        }
+        var cnav = t.getAttribute("data-calnav");
+        if (cnav !== null && cnav !== undefined && t.getAttribute("data-calscope") === "day") {
+          calShift("day", parseInt(cnav, 10) || 0);
+          render();
+          return;
+        }
+        var cdate = t.getAttribute("data-caldate");
+        if (cdate && t.getAttribute("data-calscope") === "day") {
+          /* a date tapped in the day's calendar: a pick that lands
+             closes the calendar; a refused pick leaves it open with
+             the note standing */
+          if (setDayDate(curDay, cdate)) calState.day.open = false;
+          render();
+          return;
+        }
+        var d = t.getAttribute("data-day");
+        if (d !== null && d !== undefined) {
+          dayNote = "";
+          calState.day.open = false;
+          wheelFor = null;
+          curDay = parseInt(d, 10) || 0;
+          render();
+          return;
+        }
+        var ob = t.getAttribute("data-ordbtn");
+        if (ob) {
+          /* a plain tap on a stop's place number: the wheel opens
+             under that stop, or closes again on a second tap */
+          wheelFor = (wheelFor === ob) ? null : ob;
+          render();
+          return;
+        }
+        var wn = t.getAttribute("data-wheelnum");
+        if (wn && wheelFor) {
+          var wid = wheelFor;
+          wheelFor = null;
+          setPlace(wid, parseInt(wn, 10) || 1);
+          render();
+          return;
+        }
+        var up = t.getAttribute("data-up");
+        if (up) { movePick(up, -1); return; }
+        var dn = t.getAttribute("data-down");
+        if (dn) { movePick(dn, 1); return; }
+        var tk = t.getAttribute("data-take");
+        if (tk) {
+          var items = days[curDay];
+          for (var i = items.length - 1; i >= 0; i--) if (items[i].id === tk) items.splice(i, 1);
+          persist(); render();
+          return;
+        }
+        if (t.getAttribute("data-maillink")) {
+          var note = document.getElementById("mailnote");
+          if (note) mailLinkAsk(note);
+          return;
+        }
+      }
+      t = t.parentNode;
+    }
+  });
+  document.getElementById("app").addEventListener("change", function (e) {
+    var t = e.target || e.srcElement;
+    if (!t.getAttribute) return;
+    if (t.getAttribute("data-quest")) {
+      var q = questOf(curDay);
+      setQuest(curDay, !!t.checked, q.goal);
+      render();
+      return;
+    }
+    var md = t.getAttribute("data-moveday");
+    if (md) {
+      /* Set this entry to its day (Clay's ruling, 2026-12-12): another
+         standing day — the choice names the standing days only, for
+         no day is started on this page (the Admin, 2026-12-14). The entry goes
+         whole — its map link and all its card's buttons ride in its
+         record — and takes its place in the new day's own order,
+         where the guest can move it within that day as before. */
+      var nd = parseInt(t.value, 10) || 0;
+      if (nd === curDay) return;
+      var items2 = days[curDay];
+      for (var j = items2.length - 1; j >= 0; j--) {
+        if (items2[j].id === md) {
+          var pick = items2.splice(j, 1)[0];
+          pick.day = nd;
+          while (days.length <= nd) days.push([]);
+          /* a place stands once on a day: if this place already
+             stands on the day it is moving to (it may stand on
+             each day, since the per-day round), the entry there
+             stands and this one simply leaves its own day —
+             the place is on the new day either way, once */
+          if (!days[nd].some(function (it) { return it.id === pick.id; })) days[nd].push(pick);
+        }
+      }
+      curDay = nd;
+      persist(); render();
+    }
+  });
+  document.getElementById("app").addEventListener("input", function (e) {
+    var t = e.target || e.srcElement;
+    if (!t.getAttribute) return;
+    if (t.getAttribute("data-questgoal")) {
+      var q = questOf(curDay);
+      setQuest(curDay, q.quest, t.value);
+      var sub = document.getElementById("journeysub");
+      if (sub) sub.textContent = journeySub(days[curDay] || [], questOf(curDay));
+    }
+  });
+  /* The arrival box: the guest picks the day they arrive, and every
+     day of the visit is dated from it. Changing it re-dates the days
+     where they stand — no pick moves, only the dates are set right.
+     It runs through setDayDate, the one road every day's date is set
+     by: the first day's pick IS the arrival day. The control stands
+     blank — "Tap to pick the date" — until the guest picks one, and
+     the calendar that opens under it is the same calendar the day's
+     own control opens. */
+  var startBtn = document.getElementById("startdate");
+  function paintStart() {
+    if (!startBtn) return;
+    startBtn.textContent = startISO ? dayDateWords(0) : "Tap to pick the date";
+  }
+  function paintArrCal() {
+    var box = document.getElementById("arrivecal");
+    if (!box) return;
+    box.innerHTML = calState.arr.open ? calendarHTML("arr", startISO) : "";
+  }
+  if (startBtn) {
+    paintStart();
+    startBtn.addEventListener("click", function () {
+      if (calState.arr.open) calState.arr.open = false;
+      else calOpenOn("arr", startISO);
+      paintArrCal();
+    });
+    var arrCalBox = document.getElementById("arrivecal");
+    if (arrCalBox) arrCalBox.addEventListener("click", function (e) {
+      var t = e.target || e.srcElement;
+      if (!t.getAttribute) return;
+      var nav = t.getAttribute("data-calnav");
+      if (nav !== null && nav !== undefined && t.getAttribute("data-calscope") === "arr") {
+        calShift("arr", parseInt(nav, 10) || 0);
+        paintArrCal();
+        return;
+      }
+      var cd = t.getAttribute("data-caldate");
+      if (cd && t.getAttribute("data-calscope") === "arr") {
+        if (setDayDate(0, cd)) calState.arr.open = false;
+        paintStart();
+        paintArrCal();
+        render();
+      }
+    });
+  }
+
+  document.getElementById("wipebtn").onclick = function () {
+    if (!window.confirm("Wipe the whole trip list? The picks will be gone, and the list will stand empty once more.")) return;
+    JP.clearPicks();
+    questStore = {};
+    try { window.localStorage.removeItem(QUEST_KEY); } catch (e) {}
+    try { window.localStorage.removeItem(START_KEY); } catch (e) {}
+    try { window.localStorage.removeItem(DATES_KEY); } catch (e) {}
+    dayDates = []; dayNote = "";
+    startISO = loadStart();
+    calState.day.open = false; calState.arr.open = false;
+    paintStart();
+    paintArrCal();
+    days = [[]]; curDay = 0; leftOut = []; setAside = [];
+    render();
+  };
+
+  /* The day's workings, named on the window the way the trip planner's
+     stand, for the harness. */
+  window.MHJournalDay = {
+    journeyName: journeyName,
+    journeySub: journeySub,
+    questOf: questOf,
+    dayTitle: dayTitle,
+    dayDateWords: dayDateWords,
+    dayDateISO: dayDateISO,
+    setDayDate: setDayDate,
+    dayDates: function () { return dayDates.slice(); },
+    startISO: function () { return startISO; }
+  };
+
+  JP.mergeUrlPicks();
+  JP.onReady(function (record) {
+    if (!record) {
+      document.getElementById("app").innerHTML =
+        '<p class="empty">The list of places could not be read. Thy trip list itself stands whole \u2014 try opening it again.</p>';
+      return;
+    }
+    HEARTH = record.hearth;
+    BYID = record.byId;
+    rebuildDays();
+    ensureDayDates(days.length);
+    render();
+  });
+})();
+</script>
+  <!-- THE HELP TAB: the band-aid door to the help page, opening
+       it at this page's own part (the help round, 2026-12-13). -->
+  <a class="mh-help-tab" href="help.html?from=journal#journal" aria-label="help"><span class="mh-help-band"><span class="mh-help-onband">help</span></span></a>
+</body>
+</html>

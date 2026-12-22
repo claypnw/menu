@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>During the Visit — The Hearth's Door</title>
+<style>
+  /* THE THEME ROUND (2026-12-13): the ground gains the Hearth
+     dress's worn glows, the heading takes the Scroll's
+     small-caps and letterspacing over a double gold rule,
+     panels take the hard offset shadow, buttons an inset
+     light and the same shadow, fields an inset depth.
+     Paint only — no layout, no wording changed. */
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  html{background:#171008}
+  body{
+    background:#e8c98c url("scroll-parchment.jpg") 0 0/100% auto repeat-y;color:#241a12;font-family:Arial,Helvetica,sans-serif;
+    margin:0 auto;padding:64px 12px 12px;
+    min-height:100vh;min-height:100dvh;
+  }
+  /* THE GROUND ROUND (the Admin's overall directions,
+     2026-12-16): the page stands on the Morning Scroll's
+     parchment sheet over the dark ground #171008, as wide
+     as the device allows; reading words in Arial, headings
+     in Georgia; the panels keep their dress and their light
+     words, and the words standing on the sheet itself take
+     dark ink so they read on the parchment. */
+  h1,h2,h3,h4,h5,h6{font-family:Georgia,'Times New Roman',serif}
+  .btn{font-family:Georgia,'Times New Roman',serif}
+  .note,.wordsbox,.storylist{color:#f3e5c3}
+  /* The Back button (the Admin, 2026-12-13; made to float,
+     the Admin, 2026-12-14): the standing floating form, the
+     same as the help page's — fixed at the window's top-left,
+     traveling with the window as the page scrolls, so a guest
+     can always go back from any place on the page. Print drops
+     it. The body's top room (64px) clears it at rest. */
+  .menu-back{position:fixed;top:10px;left:10px;z-index:60;
+    display:inline-block;padding:8px 14px;color:#e8b64c;
+    background:rgba(24,15,9,.88);border:2px solid #8f8068;
+    border-radius:10px;font-family:Georgia,'Times New Roman',serif;
+    font-weight:700;font-size:11pt;text-decoration:none}
+  @media print{.menu-back{display:none}}
+  body>*{margin:0 0 12px}
+  body>*:last-child{margin-bottom:0}
+  h1{margin:0;text-align:center;font-size:32px;color:#241a12;letter-spacing:2px;font-variant:small-caps;border-bottom:3px double #6b5320;padding-bottom:8px}
+  .stepword{margin:0;text-align:center;font-size:15px;color:#5a4632;font-style:italic}
+  .flavorline{margin:6px 0 0;text-align:center;font-size:16px;color:#5a4632;font-style:italic}
+  .loadline{margin:6px 0 0;text-align:center;font-size:16px;color:#5a4632;font-style:italic}
+  /* WORD-FIT BOXES (the Admin's word, 2026-12-16, after the menu
+     page's try stood good on his own screens): every box sizes to
+     its own words -- as wide as its words need, and no wider --
+     with 10px of space around the words, and each box centered on
+     the paper, so no box floats off the sheet at any screen width.
+     The dress stands as it stood; only the sizing changed. The
+     centering stands in its own rule after this one, so the
+     pages' own child-margin rules keep the up-and-down gaps
+     without pushing the boxes back to the left edge. */
+  /* The plain working buttons wear the settled dark-wood dress (the Admin's word, 2026-12-17): ground #542d1b, white bold words, 2px solid #2f1a12 edge, 9px corners, 11px by 18px padding, at least 50px tall. The word-fit sizing in this rule stands as it stood. */
+  .btn{
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    background:#542d1b;color:#fff;font-weight:700;text-decoration:none;
+    border:2px solid #2f1a12;border-radius:9px;
+    padding:11px 18px;font-size:20px;line-height:1.2;min-height:58px;width:fit-content;max-width:100%;
+    font-family:Georgia,'Times New Roman',serif;cursor:pointer;
+    box-shadow:inset 0 1px 0 rgba(255,233,176,.16),2px 3px 0 rgba(0,0,0,.35);
+  }
+  body .btn{margin-left:auto;margin-right:auto}
+  .btn.gold{background:#4a3418;border-color:#e8b34b;color:#ffe9b0}
+  /* THE STEP GREEN (the Admin's word, 2026-12-16): the button
+     that carries a screen's one important step stands in a muted
+     forest green, so the eye finds the thing to do. One shade
+     across the whole guest set: ground #2f5130, edge #7ca982,
+     words #f8f3e2. On this page it stands on "Save It to Thy
+     Story" — the step that keeps a piece in the story. */
+  .btn.step{background:#2f5130;border-color:#7ca982;color:#f8f3e2}
+  .btn.quiet{font-size:17px;min-height:48px;color:#c9b18a}
+  .btn.back{font-size:18px;min-height:50px}
+  .btn.on{background:#4a3418;border-color:#e8b34b;color:#ffe9b0;box-shadow:0 0 0 1px #e8b34b inset,2px 3px 0 rgba(0,0,0,.35)}
+  .note{
+    background:#241a12;border:2px solid #6b5320;border-radius:10px;
+    padding:12px 14px;font-size:16px;line-height:1.4;
+    box-shadow:3px 4px 0 rgba(0,0,0,.35);
+  }
+  .panel{display:none}
+  .panel.on{display:block}
+  .panel>*{margin:0 0 12px}
+  .panel>*:last-child{margin-bottom:0}
+  label{display:block;font-size:16px;color:#5a4632;margin:0 0 4px}
+  input[type="text"],textarea{
+    width:100%;background:#171008;color:#f3e5c3;
+    border:2px solid #6b5320;border-radius:8px;
+    font-family:inherit;font-size:19px;padding:11px 12px;
+    box-shadow:inset 2px 2px 5px rgba(0,0,0,.55);
+  }
+  textarea{line-height:1.4;resize:vertical}
+  .codein{font-size:24px;text-align:center;letter-spacing:2px;text-transform:uppercase}
+  .answer{margin:0;font-size:17px;line-height:1.4;color:#241a12}
+  .answer.bad{color:#b54f24}
+  .placename{margin:0;font-size:26px;color:#241a12;font-weight:normal;font-variant:small-caps;letter-spacing:1px}
+  .codeline{margin:0;font-size:15px;color:#5a4632}
+  .wordsbox{
+    background:#241a12;border:2px solid #6b5320;border-radius:10px;
+    padding:12px 14px;font-size:17px;line-height:1.45;
+    max-height:290px;overflow:auto;white-space:pre-wrap;
+    box-shadow:3px 4px 0 rgba(0,0,0,.35);
+  }
+  .frame{
+    border:2px solid #e8b34b;border-radius:8px;background:#171008;
+    display:flex;align-items:center;justify-content:center;overflow:hidden;
+    min-height:120px;
+    box-shadow:3px 4px 0 rgba(0,0,0,.35);
+  }
+  .frame img{display:block;max-width:100%;max-height:520px}
+  .frame.small img{max-height:280px}
+  .frame.approve img{max-height:340px}
+  .frame .none{color:#8a744e;font-style:italic;font-size:16px;padding:18px 12px;text-align:center}
+  .wholine{margin:0;font-size:16px;color:#5a4632;line-height:1.4}
+  /* the with-marks (the link round, 2026-12-17): each linked
+     traveler's code stands with its own checkbox; the name box
+     is the small box that names the traveler behind a code */
+  .withrow{display:flex;align-items:center;gap:12px;margin:0 0 10px}
+  .withrow input[type=checkbox]{width:30px;height:30px;flex:none;accent-color:#542d1b}
+  .withcode{
+    font-size:19px;font-weight:bold;letter-spacing:1px;color:#e8b34b;
+    background:#241a12;border:2px solid #6b5320;border-radius:8px;
+    padding:8px 14px;cursor:pointer;user-select:none;-webkit-user-select:none;
+    touch-action:manipulation;
+  }
+  #nameTip{
+    position:fixed;z-index:60;pointer-events:none;
+    background:#241a12;color:#ffe9b0;border:2px solid #e8b34b;border-radius:8px;
+    padding:8px 12px;font-size:16px;box-shadow:0 2px 6px rgba(0,0,0,.5);
+  }
+  .storyline{margin:0;font-size:16px;color:#5a4632}
+  .storylist{
+    background:#241a12;border:2px solid #6b5320;border-radius:10px;
+    padding:10px 14px;font-size:16px;line-height:1.5;max-height:170px;overflow:auto;
+    box-shadow:3px 4px 0 rgba(0,0,0,.35);
+  }
+  .storylist p{margin:0}
+  .foot{margin:0;text-align:center;font-size:14px;color:#5a4632;font-style:italic}
+</style>
+<style>
+/* THE HELP TAB (the standing drawing): the one Band-Aid mark of
+     help — tan plaster, brown edge, dotted, turned -20 degrees,
+     with the word help written on the bandage itself. The whole
+     bandage is the button: a tap anywhere on it opens help. */
+  .mh-help-tab{
+    position:fixed;right:0;top:36%;width:44px;z-index:45;
+    text-align:center;text-decoration:none;
+    font-family:Georgia,'Times New Roman',serif;
+  }
+  .mh-help-band{
+    display:block;position:relative;width:38px;height:18px;margin:0 auto;
+    border:2px solid #8a5a28;border-radius:9px;background-color:#d9a05f;
+    background-image:radial-gradient(circle at center,#b57e3e 1.3px,rgba(0,0,0,0) 1.5px);
+    background-size:8px 8px;background-position:center;
+    transform:rotate(-20deg);box-shadow:0 1px 3px rgba(0,0,0,.55);
+  }
+  .mh-help-onband{
+    display:block;position:absolute;left:50%;top:50%;
+    transform:translate(-50%,-52%);
+    font-size:10px;font-weight:bold;letter-spacing:.3px;line-height:1;
+    color:#4a2a0e;white-space:nowrap;
+  }
+</style>
+</head>
+<body>
+  <a class="menu-back" href="journal-menu.html">&larr; Back</a>
+  <h1>During the Visit</h1>
+  <p class="flavorline">Out on the road — name where you stand, and the tale begins.</p>
+  <p class="stepword" id="stepWord"></p>
+
+  <!-- STEP 1 — where are you -->
+  <div class="panel" id="stepWhere">
+    <div class="note">Name where you stand by its code. A shop in the Gilded Pages carries a G code — G and five numbers, as G00001. A place in Trails and Finds carries a letter and two numbers, as A02. The code stands upon the place’s own showing.</div>
+    <div>
+      <label for="codeInp">The place's code</label>
+      <input type="text" id="codeInp" class="codein" autocomplete="off" placeholder="G00001 or A02">
+    </div>
+    <button class="btn gold" id="findBtn" type="button">Find the Place</button>
+    <p class="answer" id="codeAnswer"></p>
+    <div id="stagingBox"></div>
+    <button class="btn" id="createBtn" type="button">The place is not one of ours</button>
+    <div id="createBox" style="display:none">
+      <div>
+        <label for="newName">The place's name</label>
+        <input type="text" id="newName" autocomplete="off">
+      </div>
+      <div style="margin-top:10px">
+        <label for="newWhere">Where it stands</label>
+        <input type="text" id="newWhere" autocomplete="off">
+      </div>
+      <button class="btn gold" id="keepPlaceBtn" type="button" style="margin-top:10px">Keep This Place</button>
+    </div>
+    <p class="storyline" id="storyLine"></p>
+    <div class="storylist" id="storyList" style="display:none"></div>
+    <button class="btn quiet" id="resumeBtn" type="button" style="display:none">Take up thy unfinished piece</button>
+    <button class="btn gold" id="loadTripBtn" type="button" style="margin-top:12px">My trip is done — load it to my story</button>
+    <p class="loadline">Home again — send the tale to where the story is kept.</p>
+    <p class="answer" id="loadTripNote"></p>
+  </div>
+
+  <!-- STEP 2 — the place -->
+  <div class="panel" id="stepPlace">
+    <h2 class="placename" id="placeName"></h2>
+    <p class="codeline" id="placeCode"></p>
+    <div class="wordsbox" id="placeWords"></div>
+    <button class="btn gold" id="toPictureBtn" type="button">Take a Picture Here</button>
+    <button class="btn quiet" id="anotherPlaceBtn" type="button">Name Another Place</button>
+  </div>
+
+  <!-- STEP 3 — the picture -->
+  <div class="panel" id="stepPicture">
+    <div class="frame" id="picFrame"><span class="none">No picture yet.</span></div>
+    <input type="file" id="picFile" accept="image/*" style="display:none">
+    <button class="btn gold" id="picBtn" type="button">Take or Pick a Picture</button>
+    <p class="answer" id="picNote"></p>
+    <button class="btn" id="toTaleBtn" type="button" style="display:none">Go On to Thy Tale</button>
+    <button class="btn quiet" id="picBackBtn" type="button">Back to the Place</button>
+  </div>
+
+  <!-- STEP 4 — the tale -->
+  <div class="panel" id="stepTale">
+    <div class="frame small" id="taleFrame"></div>
+    <button class="btn gold" id="voiceBtn" type="button">Tell It in Your Voice</button>
+    <p class="answer" id="voiceNote"></p>
+    <div>
+      <label for="wordsBox">Your tale, in words — read them and right them</label>
+      <textarea id="wordsBox" rows="5"></textarea>
+    </div>
+    <button class="btn gold" id="toWhoseBtn" type="button">Go On</button>
+    <button class="btn quiet" id="taleBackBtn" type="button">Back to the Picture</button>
+  </div>
+
+  <!-- STEP 5 — whose is this -->
+  <div class="panel" id="stepWhose">
+    <div class="note">Whose story is this? Tap the characters whose story this piece belongs to — one name, or every name that fits. The piece stands in the book of each name you tap, and in no other.</div>
+    <div id="whoBox"></div>
+    <p class="answer" id="whoNote"></p>
+    <!-- THE WITH-MARKS (the link round, 2026-12-17): the Admin's
+         first draft of 2026-12-16 — at a stop, the linked
+         travelers' codes stand here, each with a checkbox.
+         Checked means "I am with this traveler at this stop";
+         all unchecked means the story at this stop is the
+         traveler's own alone. Resting a mouse on a code, or a
+         press and hold on the touch screen, brings up the name
+         of the traveler behind the code. -->
+    <div class="note" id="withHead" style="display:none">Who stood with thee at this stop? Mark the fellow travelers who stood here with thee. No marks: thou stood alone at this stop. Rest on a code &mdash; or press and hold it &mdash; to see the traveler&rsquo;s name.</div>
+    <div id="withBox"></div>
+    <p class="answer" id="withNote"></p>
+    <div id="nameTip" hidden></div>
+    <p class="answer" id="whoGate"></p>
+    <button class="btn gold" id="toApproveBtn" type="button">Go On</button>
+    <button class="btn quiet" id="whoseBackBtn" type="button">Back to Thy Tale</button>
+  </div>
+
+  <!-- STEP 6 — approve -->
+  <div class="panel" id="stepApprove">
+    <div class="frame approve" id="apprFrame"></div>
+    <div class="wordsbox" id="apprWords" style="max-height:170px"></div>
+    <p class="wholine" id="apprWho"></p>
+    <div id="apprWhoBox"></div>
+    <p class="wholine" id="apprWith"></p>
+    <p class="answer" id="apprGate"></p>
+    <p class="wholine" id="apprPlace"></p>
+    <p class="wholine" id="apprDate"></p>
+    <button class="btn step" id="saveBtn" type="button">Save It to Thy Story</button>
+    <button class="btn quiet" id="rightBtn" type="button">Not Yet — Let Me Right It</button>
+  </div>
+
+  <!-- STEP 7 — done -->
+  <div class="panel" id="stepDone">
+    <div class="note" id="doneNote">Kept in thy story &#10003;</div>
+    <button class="btn gold" id="addAnotherBtn" type="button">Add Another Piece</button>
+    <button class="btn" id="loadTripBtn2" type="button">My trip is done — load it to my story</button>
+    <p class="answer" id="loadTripNote2"></p>
+    <a class="btn" href="journal-menu.html">Back to the Menu</a>
+  </div>
+
+  <p class="foot">Mogollon's Hearth — where the Rim touches the sky.</p>
+
+<script>
+(function(){
+  "use strict";
+  var VISIT_KEY = "mhJournalVisit";
+  var CHAR_KEY = "mhJournalCharacters";
+  var RECORD_REL = "stop-points.json";
+  var RECORD_ABS = "https://claypnw.github.io/test-stand/stop-points.json";
+  var TRAILS_REL = "trails-data.json";
+  var TRAILS_ABS = "https://claypnw.github.io/test-stand/trails-data.json";
+
+  /* ---------- THE ERROR ROUTINE (Clay's standard, 2026-12-13) ----------
+     This routine stands in this program from the start, in browser
+     form.
+     - GENERAL, NOT BUILT FOR ONE NAMED ERROR. Any error that occurs
+       goes into this routine and is worked there. A specific error may
+       also carry its own specific handling standing in front, with this
+       general routine behind it.
+     - WORKING THE ERROR COMES FIRST: look at the error, resolve it or
+       mitigate it. Waiting and trying again is one tool, used only when
+       the error calls for it (a network fault, a short outage --
+       mhWaitsWorth below); what else may be wrong is checked before any
+       wait, and every try reads fresh.
+     - A RECORD THIS PROGRAM EXPECTS THAT IS NOT THERE -- OR WHOSE WORDS
+       ARE DAMAGED -- IS A HANDLED ERROR, NEVER AN ABNORMAL END: it is
+       written down in full in this program's one named error place, the
+       device's own keeping under the localStorage key "mhJournalErrors"
+       (one shared error record for the Journal's pages, each entry
+       naming its page), the program adjusts, and it goes on.
+     - ONLY AN ERROR THIS ROUTINE CANNOT WORK PAST STOPS THE RUN, and
+       then only after the tries that error calls for, written up in
+       full in that same error place. THE AIM: mitigate any abnormal
+       end; an abnormal end is the last resort only.
+     - THE ITIL STANDARDS STAND BEHIND THIS ROUTINE: where these notes
+       name how this program works an error, the ITIL standards are the
+       standing behind the routine. */
+  var ERR_KEY = "mhJournalErrors";
+  var PAGE_NAME = "journal-visit.html";
+  function mhErrLog(where, err, action){
+    try{
+      var list = [];
+      var raw = null;
+      try{ raw = localStorage.getItem(ERR_KEY); }catch(getErr){ raw = null; }
+      if(raw){
+        try{
+          var parsed = JSON.parse(raw);
+          if(Array.isArray(parsed)) list = parsed;
+        }catch(parseErr){ list = []; }
+      }
+      list.push({
+        when: new Date().toISOString(),
+        page: PAGE_NAME,
+        where: String(where || ""),
+        error: String(err && err.message ? err.message : err),
+        detail: String(err && err.stack ? err.stack : ""),
+        action: String(action || "")
+      });
+      if(list.length > 50) list = list.slice(list.length - 50);
+      localStorage.setItem(ERR_KEY, JSON.stringify(list));
+    }catch(logErr){
+      /* The write itself is guarded: the error record can never break
+         the page. If the device's keeping itself is down, nothing more
+         stands to do on this side, and the page goes on. */
+    }
+  }
+  /* The general routine's backstop: no fault escapes the routine.
+     Anything this page did not work itself is written up in full in
+     the error place, and the page goes on. */
+  window.addEventListener("error", function(ev){
+    mhErrLog("a fault the page did not work (window error)",
+      (ev && ev.error) ? ev.error : new Error(ev && ev.message ? ev.message : "unknown error"),
+      "the fault was written in full and the page goes on");
+  });
+  window.addEventListener("unhandledrejection", function(ev){
+    mhErrLog("a fault the page did not work (unhandled rejection)",
+      (ev && ev.reason) ? ev.reason : new Error("unknown rejection"),
+      "the fault was written in full and the page goes on");
+  });
+  /* Does this error call for waiting and trying again? Only the
+     wait-worthy kind -- a network fault or a short outage -- earns a
+     wait. Every other error is worked, or stands for the caller's own
+     handling, without one. */
+  function mhWaitsWorth(err){
+    var words = String(err && err.message ? err.message : err).toLowerCase();
+    return /failed to fetch|network|load failed|timed out|timeout/.test(words);
+  }
+  /* Read a record over the network through the routine: on a rejected
+     try, if the error is wait-worthy and tries remain, wait (700ms,
+     then 1600ms) and try again -- each try reads fresh -- up to 3
+     tries in all. Otherwise the rejection stands for the caller's own
+     handling. */
+  function mhFetchRetry(url, opts){
+    var waits = [700, 1600];
+    function tryOnce(tryNo){
+      return fetch(url, opts).catch(function(err){
+        if(tryNo < waits.length && mhWaitsWorth(err)){
+          return new Promise(function(resolve){ setTimeout(resolve, waits[tryNo]); })
+            .then(function(){ return tryOnce(tryNo + 1); });
+        }
+        throw err;
+      });
+    }
+    return tryOnce(0);
+  }
+
+  /* ---------- the repo road: the trip goes through the small program ----------
+     The Admin's word (2026-12-13) was the simple way, and his order
+     of 2026-12-14 ("fix it") settled its standing form. When the
+     guest picks "my trip is done — load it to my story," this page
+     sends the trip bundle as one file to one small program on
+     Cloudflare — mogollons-journal-send — and that program writes
+     it into the GitHub repo for Mogollon's Hearth, under uploads/;
+     the Courier takes it in from there. The Google program (the
+     keeper) is dropped — this page calls nothing of Google's.
+     The page itself carries no key: GitHub refuses to publish any
+     page carrying one (its secret guard turned the key-carrying
+     pages back). The narrow GitHub key — a word that can write to
+     that one repo and nothing else — stands in the small program's
+     own keeping on Cloudflare, and in no page at all. */
+  var JOURNAL_SEND_ROAD = "https://mogollons-journal-send.claypnw.workers.dev/";
+
+  /* One write of one file into the repo, through the small program
+     standing between, worked through the error routine: a
+     wait-worthy failure (a network fault, a busy or short-outage
+     answer — 429 or 5xx) earns a wait and another try, up to 3
+     tries in all; any other answer stands at once, since waiting
+     cannot mend it. The promise resolves on the write standing,
+     and rejects with the full answer otherwise, for the caller's
+     handling and mhErrLog. */
+  function ghPutFile(pathInRepo, text){
+    var waits = [700, 1600];
+    var opts = {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ path: pathInRepo, text: text })
+    };
+    function tryOnce(tryNo){
+      return fetch(JOURNAL_SEND_ROAD, opts).then(function(r){
+        if(r.ok) return r;
+        return r.text().then(function(bodyText){
+          var err = new Error("the send road answered " + r.status + (bodyText ? ": " + bodyText.slice(0, 300) : ""));
+          err.ghStatus = r.status;
+          throw err;
+        });
+      }).catch(function(err){
+        var worth = mhWaitsWorth(err) || err.ghStatus === 429 ||
+                    (err.ghStatus >= 500 && err.ghStatus < 600);
+        if(tryNo < waits.length && worth){
+          return new Promise(function(resolve){ setTimeout(resolve, waits[tryNo]); })
+            .then(function(){ return tryOnce(tryNo + 1); });
+        }
+        throw err;
+      });
+    }
+    return tryOnce(0);
+  }
+
+  /* One read of one file from the repo, through the small program
+     standing between — ghPutFile's twin, in the shape the menu's
+     fetch reads by. The link round (2026-12-17) brought it here
+     so the names behind the linked codes can be read: the list
+     names which PIN carries a code, and that visit's file names
+     the character. Resolves with the file's text. */
+  function ghReadFile(pathInRepo){
+    var opts = {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ path: pathInRepo, read: true })
+    };
+    return mhFetchRetry(JOURNAL_SEND_ROAD, opts).then(function(r){
+      if(r.ok) return r.json().then(function(ans){ return String(ans.text || ""); });
+      return r.text().then(function(bodyText){
+        var err = new Error("the read road answered " + r.status + (bodyText ? ": " + bodyText.slice(0, 300) : ""));
+        err.ghStatus = r.status;
+        throw err;
+      });
+    });
+  }
+
+  /* ---------- keeping: the visit store, on this device only ---------- */
+  function blankVisit(){ return { guestPlaces: [], pieces: [], draft: null }; }
+  function readVisit(){
+    try{
+      var raw = localStorage.getItem(VISIT_KEY);
+      if(!raw) return blankVisit();
+      var v = JSON.parse(raw);
+      if(!v || typeof v !== "object") return blankVisit();
+      if(!v.guestPlaces) v.guestPlaces = [];
+      if(!v.pieces) v.pieces = [];
+      if(v.draft === undefined) v.draft = null;
+      return v;
+    }catch(e){ mhErrLog("reading the visit keeping", e, "the damaged keeping was read as not standing (empty) and the page goes on; its next save writes the keeping whole"); return blankVisit(); }
+  }
+  function saveVisit(){
+    try{ localStorage.setItem(VISIT_KEY, JSON.stringify(visit)); }catch(e){ mhErrLog("saving the visit keeping", e, "the save could not be kept; the error was written in full and the page goes on"); }
+  }
+  function readChars(){
+    try{
+      var raw = localStorage.getItem(CHAR_KEY);
+      if(!raw) return [];
+      var v = JSON.parse(raw);
+      return (v && v.length !== undefined) ? v : [];
+    }catch(e){ mhErrLog("reading the character keeping", e, "the damaged keeping was read as not standing (empty) and the page goes on"); return []; }
+  }
+  function charList(){
+    return readChars().filter(function(c){ return c && c.name && String(c.name).replace(/\s+/g, "") !== ""; });
+  }
+
+  /* the day a piece is made, in the keeping's own shape (2026-12-12):
+     every kept piece carries its date, so the days never mix */
+  function todayDate(){
+    var n = new Date();
+    function p(x){ return (x < 10 ? "0" : "") + x; }
+    return n.getFullYear() + "-" + p(n.getMonth() + 1) + "-" + p(n.getDate());
+  }
+  function dateWords(ds){
+    var parts = String(ds || "").split("-");
+    if(parts.length !== 3) return "";
+    var dt = new Date(+parts[0], +parts[1] - 1, +parts[2]);
+    if(isNaN(dt.getTime())) return "";
+    var days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+    var months = ["January", "February", "March", "April", "May", "June", "July",
+                  "August", "September", "October", "November", "December"];
+    return days[dt.getDay()] + ", " + months[dt.getMonth()] + " " + dt.getDate() + ", " + dt.getFullYear();
+  }
+
+  var visit = readVisit();
+  /* the piece in the making: {placeName, placeCode, placeKind, img, words,
+     who[]} — who carries the names checked on the piece, and those names
+     alone say which books the piece stands in (Clay, 2026-12-12) */
+  var draft = visit.draft || null;
+  /* a draft made before the link round carries no marks yet */
+  if(draft && !draft.with) draft.with = [];
+  if(draft && !draft.withNames) draft.withNames = {};
+  function keepDraft(){
+    visit.draft = draft;
+    saveVisit();
+  }
+  function newDraft(place){
+    draft = { placeName: place.name, placeCode: place.code || "",
+              placeKind: place.kind, img: "", words: "", who: [], with: [], withNames: {} };
+    keepDraft();
+  }
+
+  /* ---------- the record: read fresh at the opening ---------- */
+  var stops = null;            // the list of places (stop-points.json)
+  var trailsCodes = null;      // letter code -> {name, stop} from trails-data.json
+  var trailsTried = false;
+
+  function fetchJson(rel, abs){
+    function attempt(url){
+      return mhFetchRetry(url, { cache: "no-store" }).then(function(r){
+        if(!r.ok) throw new Error("read failed");
+        return r.json();
+      });
+    }
+    return attempt(rel).catch(function(){ return attempt(abs); });
+  }
+  function normName(s){
+    return String(s || "").replace(/&amp;/g, "&").replace(/&#0?39;|&rsquo;/g, "'")
+      .replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "").toLowerCase();
+  }
+  function decodeHtml(s){
+    var t = document.createElement("textarea");
+    t.innerHTML = s;
+    return t.value;
+  }
+  function buildTrailsCodes(data){
+    var map = {};
+    if(!data || !data.sections) return map;
+    var byName = {};
+    if(stops){
+      for(var i = 0; i < stops.length; i++){
+        if(stops[i].source === "trails") byName[normName(stops[i].name)] = stops[i];
+      }
+    }
+    data.sections.forEach(function(sec){
+      (sec.cards || []).forEach(function(htmlStr){
+        var nm = /<h3>([\s\S]*?)<\/h3>/.exec(htmlStr);
+        var codes = String(htmlStr).match(/>([A-H]\d{2})<\/div>/g);
+        if(!nm || !codes) return;
+        var name = decodeHtml(nm[1].replace(/<[^>]+>/g, "")).replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "");
+        var code = codes[codes.length - 1].replace(/[><\/div]/g, "");
+        map[code] = { name: name, stop: byName[normName(name)] || null };
+      });
+    });
+    return map;
+  }
+  function loadRecord(){
+    fetchJson(RECORD_REL, RECORD_ABS).then(function(data){
+      stops = (data && data.stops) ? data.stops : [];
+      fetchJson(TRAILS_REL, TRAILS_ABS).then(function(tdata){
+        trailsCodes = buildTrailsCodes(tdata);
+        trailsTried = true;
+      }).catch(function(err){
+        mhErrLog("reading the Trails and Finds record", err, "the error was written in full; the Trails codes were read as not standing and the page goes on");
+        trailsCodes = null;
+        trailsTried = true;
+      });
+    }).catch(function(err){
+      mhErrLog("reading the list of places", err, "the error was written in full; the settled plain answer for a code that cannot be read was shown and the page goes on");
+      stops = null;
+      var a = document.getElementById("codeAnswer");
+      a.textContent = "The list of places can't be read just now. Try again in a little while.";
+      a.className = "answer bad";
+    });
+  }
+
+  /* ---------- the steps ---------- */
+  var STEPS = ["stepWhere", "stepPlace", "stepPicture", "stepTale", "stepWhose", "stepApprove", "stepDone"];
+  var STEP_WORDS = {
+    stepWhere: "Where are you?",
+    stepPlace: "The place",
+    stepPicture: "The picture",
+    stepTale: "Your tale",
+    stepWhose: "Whose is this?",
+    stepApprove: "Read it and say if it stands",
+    stepDone: "Kept"
+  };
+  function show(id){
+    for(var i = 0; i < STEPS.length; i++){
+      document.getElementById(STEPS[i]).className = "panel" + (STEPS[i] === id ? " on" : "");
+    }
+    document.getElementById("stepWord").textContent = STEP_WORDS[id] || "";
+    window.scrollTo(0, 0);
+  }
+  function el(tag, cls, text){
+    var e = document.createElement(tag);
+    if(cls) e.className = cls;
+    if(text !== undefined) e.textContent = text;
+    return e;
+  }
+
+  /* ---------- step 1: where are you ---------- */
+  var codeInp = document.getElementById("codeInp");
+  var codeAnswer = document.getElementById("codeAnswer");
+  var stagingBox = document.getElementById("stagingBox");
+
+  function setAnswer(text, bad){
+    codeAnswer.textContent = text || "";
+    codeAnswer.className = "answer" + (bad ? " bad" : "");
+  }
+  function storyLine(){
+    var n = visit.pieces.length;
+    var line = document.getElementById("storyLine");
+    line.textContent = n === 0 ? "Thy story holds no pieces yet."
+      : "Thy story holds " + (n === 1 ? "one piece." : n + " pieces.");
+    var rb = document.getElementById("resumeBtn");
+    rb.style.display = (draft && draft.img) ? "" : "none";
+    var list = document.getElementById("storyList");
+    list.innerHTML = "";
+    if(n === 0){ list.style.display = "none"; return; }
+    visit.pieces.forEach(function(p){
+      var who = (p.who && p.who.length) ? " — " + p.who.join(", ") : "";
+      list.appendChild(el("p", null, p.placeName + who));
+    });
+    list.style.display = "";
+  }
+  function openPlace(place){
+    newDraft(place);
+    document.getElementById("placeName").textContent = place.name;
+    document.getElementById("placeCode").textContent =
+      place.kind === "guest" ? "A place of your own finding"
+        : (place.code ? "Code " + place.code : "");
+    document.getElementById("placeWords").textContent = place.words || "";
+    show("stepPlace");
+  }
+  function findPlace(){
+    stagingBox.innerHTML = "";
+    var raw = String(codeInp.value || "").replace(/\s+/g, "").toUpperCase();
+    if(!raw){ setAnswer("Write the place's code first.", true); return; }
+    if(!stops){ setAnswer("The list of places can't be read just now. Try again in a little while.", true); return; }
+    var m = /^G(\d+)$/.exec(raw);
+    if(m){
+      var num = String(parseInt(m[1], 10));
+      var gcode = "G" + ("00000" + num).slice(-5);
+      for(var i = 0; i < stops.length; i++){
+        if(stops[i].code === gcode){
+          setAnswer("");
+          openPlace({ name: stops[i].name, code: gcode, kind: "ours", words: stops[i].desc || "" });
+          return;
+        }
+      }
+      setAnswer("No shop of ours carries the code " + gcode + ". Check the code on the shop's showing, or name the place as your own below.", true);
+      return;
+    }
+    m = /^([A-H])(\d{1,2})$/.exec(raw);
+    if(m){
+      var tcode = m[1] + ("0" + parseInt(m[2], 10)).slice(-2);
+      if(!trailsTried || !trailsCodes){
+        setAnswer("The Trails and Finds codes can't be read just now. Try again in a little while.", true);
+        return;
+      }
+      var hit = trailsCodes[tcode];
+      if(!hit){
+        setAnswer("No place of ours carries the code " + tcode + ". Check the code in the lower left corner of the place's showing, or name the place as your own below.", true);
+        return;
+      }
+      if(hit.stop){
+        setAnswer("");
+        openPlace({ name: hit.stop.name, code: tcode, kind: "ours", words: hit.stop.desc || "" });
+        return;
+      }
+      /* the one card whose place now stands as three: the OHV project card */
+      var areas = stops.filter(function(s){ return /staging area/i.test(s.name); });
+      setAnswer(hit.name + " — this ground is kept as three staging areas. Tap the one you stand at:");
+      areas.forEach(function(s){
+        var b = el("button", "btn", s.name);
+        b.type = "button";
+        b.style.marginTop = "10px";
+        b.addEventListener("click", function(){
+          openPlace({ name: s.name, code: "", kind: "ours", words: s.desc || "" });
+        });
+        stagingBox.appendChild(b);
+      });
+      return;
+    }
+    setAnswer("That is no code of ours. A shop's code is G and five numbers; a Trails place's code is a letter and two numbers.", true);
+  }
+  document.getElementById("findBtn").addEventListener("click", findPlace);
+  codeInp.addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); findPlace(); } });
+
+  document.getElementById("createBtn").addEventListener("click", function(){
+    var box = document.getElementById("createBox");
+    box.style.display = box.style.display === "none" ? "" : "none";
+  });
+  document.getElementById("keepPlaceBtn").addEventListener("click", function(){
+    var name = String(document.getElementById("newName").value || "").replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "");
+    var where = String(document.getElementById("newWhere").value || "").replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "");
+    if(!name){ setAnswer("Give the place a name first.", true); return; }
+    var gp = { name: name, where: where };
+    visit.guestPlaces.push(gp);
+    saveVisit();
+    setAnswer("");
+    openPlace({ name: name, code: "", kind: "guest",
+                words: where ? "A place of your own finding. It stands: " + where : "A place of your own finding." });
+  });
+  document.getElementById("resumeBtn").addEventListener("click", function(){
+    if(!draft) return;
+    document.getElementById("placeName").textContent = draft.placeName;
+    document.getElementById("placeCode").textContent = draft.placeCode ? "Code " + draft.placeCode : "";
+    document.getElementById("placeWords").textContent = "";
+    show("stepPlace");
+  });
+
+  /* ---------- step 2: the place ---------- */
+  document.getElementById("toPictureBtn").addEventListener("click", function(){
+    renderPicStep();
+    show("stepPicture");
+  });
+  document.getElementById("anotherPlaceBtn").addEventListener("click", function(){
+    storyLine();
+    show("stepWhere");
+  });
+
+  /* ---------- step 3: the picture ---------- */
+  var picFile = document.getElementById("picFile");
+  function frameWith(frameEl, img){
+    frameEl.innerHTML = "";
+    if(img){
+      var im = document.createElement("img");
+      im.src = img;
+      im.alt = "Thy picture";
+      frameEl.appendChild(im);
+    } else {
+      frameEl.appendChild(el("span", "none", "No picture yet."));
+    }
+  }
+  function renderPicStep(){
+    frameWith(document.getElementById("picFrame"), draft && draft.img);
+    document.getElementById("toTaleBtn").style.display = (draft && draft.img) ? "" : "none";
+    document.getElementById("picBtn").textContent = (draft && draft.img) ? "Take the Picture Again" : "Take or Pick a Picture";
+  }
+  document.getElementById("picBtn").addEventListener("click", function(){ picFile.click(); });
+  picFile.addEventListener("change", function(){
+    var f = picFile.files && picFile.files[0];
+    if(f) takePicture(f, function(){ renderPicStep(); });
+  });
+  document.getElementById("toTaleBtn").addEventListener("click", function(){
+    renderTaleStep();
+    show("stepTale");
+  });
+  document.getElementById("picBackBtn").addEventListener("click", function(){ show("stepPlace"); });
+
+  /* read the picked picture, settle it to a size this device can hold,
+     and keep it in the draft (implementation choice: at most 1024px).
+     The photo checks (the security changes round, 2026-12-18 — check 04
+     of the final security document): the file's own type and size are
+     checked before it is read, and its width and height once it is
+     read. The settled picture — drawn through the canvas and written
+     out as a JPEG — is the only form ever kept, so the place data a
+     camera writes inside a photo file does not travel with the kept
+     picture. A picture that fails a check, or cannot be settled, is
+     refused in plain words on this step and nothing is kept. */
+  function takePicture(file, done){
+    var picNote = document.getElementById("picNote");
+    var MAX_PHOTO_BYTES = 20 * 1024 * 1024;
+    var okTypes = { "image/jpeg": true, "image/png": true, "image/webp": true };
+    function refuse(line, where, err){
+      mhErrLog(where, err, "the error was written in full; the picture was refused in plain words and nothing was kept");
+      if(picNote) picNote.textContent = line;
+      done();
+    }
+    if(!okTypes[String(file.type || "")]){
+      refuse("That file is not a picture this page can take. Pick a photo in JPEG, PNG, or WebP form.", "checking the picked picture's type", new Error("the picked file's type is " + (file.type || "not named")));
+      return;
+    }
+    if(file.size > MAX_PHOTO_BYTES){
+      refuse("That picture file is too large for this page to take. Pick a smaller one.", "checking the picked picture's size", new Error("the picked file is " + file.size + " bytes, over the " + MAX_PHOTO_BYTES + " byte limit"));
+      return;
+    }
+    if(picNote) picNote.textContent = "";
+    var reader = new FileReader();
+    reader.onload = function(){
+      var dataUrl = String(reader.result || "");
+      var image = new Image();
+      image.onload = function(){
+        var w = image.width, h = image.height;
+        if(!w || !h){
+          refuse("That file could not be read as a picture. Pick another.", "checking the picked picture's width and height", new Error("the read picture reports width " + w + " and height " + h));
+          return;
+        }
+        try{
+          var maxDim = 1024;
+          var scale = Math.min(1, maxDim / Math.max(w, h));
+          var cv = document.createElement("canvas");
+          cv.width = Math.max(1, Math.round(w * scale));
+          cv.height = Math.max(1, Math.round(h * scale));
+          var ctx = cv.getContext("2d");
+          ctx.drawImage(image, 0, 0, cv.width, cv.height);
+          draft.img = cv.toDataURL("image/jpeg", 0.85);
+        }catch(e){
+          refuse("That picture could not be settled for keeping. Try the picture again.", "settling the picture to a size this tablet can hold", e);
+          return;
+        }
+        keepDraft();
+        done();
+      };
+      image.onerror = function(){ refuse("That file could not be read as a picture. Pick another.", "reading the picked picture", new Error("the picture could not be read as an image")); };
+      image.src = dataUrl;
+    };
+    reader.onerror = function(){ mhErrLog("reading the picked picture file", reader.error || new Error("the picture file could not be read"), "the error was written in full; no picture was kept from that read and the page goes on"); done(); };
+    reader.readAsDataURL(file);
+  }
+
+  /* ---------- step 4: the tale ---------- */
+  var wordsBox = document.getElementById("wordsBox");
+  var voiceBtn = document.getElementById("voiceBtn");
+  var voiceNote = document.getElementById("voiceNote");
+  var recog = null;
+  function renderTaleStep(){
+    frameWith(document.getElementById("taleFrame"), draft && draft.img);
+    wordsBox.value = draft ? (draft.words || "") : "";
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if(SR){
+      voiceBtn.style.display = "";
+      voiceNote.textContent = "Tap the button and tell thy tale aloud. Thy words will stand in the box, where you can read them and right them.";
+    } else {
+      /* the speech road does not stand on this screen: the words box
+         stands for the guest to read and right, in plain words */
+      voiceBtn.style.display = "none";
+      voiceNote.textContent = "This screen's speech road does not stand here, so no voice can be taken on it. Write thy tale in the words box below.";
+    }
+  }
+  voiceBtn.addEventListener("click", function(){
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if(!SR) return;
+    if(recog){ try{ recog.stop(); }catch(e){ mhErrLog("stopping the voice recognizer", e, "the error was written in full and the page goes on"); } recog = null; voiceBtn.textContent = "Tell It in Your Voice"; return; }
+    var base = wordsBox.value ? wordsBox.value.replace(/\s+$/g, "") + " " : "";
+    try{
+      recog = new SR();
+      recog.lang = "en-US";
+      recog.interimResults = true;
+      recog.continuous = true;
+      recog.onresult = function(ev){
+        var said = "";
+        for(var i = 0; i < ev.results.length; i++){ said += ev.results[i][0].transcript; }
+        wordsBox.value = base + said;
+        draft.words = wordsBox.value;
+        keepDraft();
+      };
+      recog.onend = function(){ recog = null; voiceBtn.textContent = "Tell It in Your Voice"; };
+      recog.onerror = function(ev){ mhErrLog("the voice recognizer", (ev && ev.error) ? new Error(String(ev.error)) : new Error("the recognizer reported an error"), "the error was written in full; the recognizer stopped and the words box stands for the guest"); recog = null; voiceBtn.textContent = "Tell It in Your Voice"; };
+      recog.start();
+      voiceBtn.textContent = "Stop — I Am Done Telling";
+    }catch(e){
+      mhErrLog("starting the voice recognizer", e, "the error was written in full; the settled plain note was shown and the words box stands for the guest");
+      recog = null;
+      voiceNote.textContent = "The voice would not start on this screen. Write thy tale in the words box below.";
+    }
+  });
+  wordsBox.addEventListener("input", function(){
+    if(draft){ draft.words = wordsBox.value; keepDraft(); }
+  });
+  document.getElementById("toWhoseBtn").addEventListener("click", function(){
+    if(draft){ draft.words = wordsBox.value; keepDraft(); }
+    renderWhoseStep();
+    show("stepWhose");
+  });
+  document.getElementById("taleBackBtn").addEventListener("click", function(){
+    if(draft){ draft.words = wordsBox.value; keepDraft(); }
+    renderPicStep();
+    show("stepPicture");
+  });
+
+  /* ---------- THE WITH-MARKS (the link round, 2026-12-17) ----------
+     The Admin's first draft of 2026-12-16: at a stop, the linked
+     travelers' codes stand with checkboxes — checked, "I am with
+     this traveler at this stop"; all unchecked, the story at
+     that stop is the traveler's own alone. The marks ride on the
+     piece (with / withNames), up in the trip bundle, and into
+     the book, which tells who stood with the traveler at each
+     stop and where they stood alone. The codes stand in this
+     device's keeping (mhJournalLinks), set on the character
+     page and brought here by a fetch. The name behind a code is
+     read from the Hearth's own record — the PIN list names the
+     PIN that carries the code; that visit's file names the
+     character — and is kept on this device (mhJournalLinkNames)
+     once read, so the name box stands even with no road. A name
+     that cannot be read leaves the code standing alone, with
+     plain words in the box. */
+  var LINKS_KEY = "mhJournalLinks";
+  /* THE TWO-FORM CODE (the Admin's design, 2026-12-17): codes are
+     kept and matched by their key — three letters and the dash,
+     or four letters; what a person sees is the word alone. */
+  function seenOf(code) { return String(code || "").replace(/-$/, ""); }
+  var LINKNAMES_KEY = "mhJournalLinkNames";
+  function loadLinks(){
+    try{
+      var v = JSON.parse(localStorage.getItem(LINKS_KEY) || "[]");
+      if(!v || v.length === undefined) return [];
+      return v.map(function(c){ return String(c || "").toUpperCase(); })
+              .filter(function(c){ return /^[A-Z]{4}$/.test(c) || /^[A-Z]{3}-$/.test(c); }); /* the two-form code: keys of three letters carry the dash (2026-12-17) */
+    }catch(e){ return []; }
+  }
+  function loadLinkNames(){
+    try{
+      var v = JSON.parse(localStorage.getItem(LINKNAMES_KEY) || "{}");
+      return (v && typeof v === "object") ? v : {};
+    }catch(e){ return {}; }
+  }
+  function saveLinkNames(map){
+    try{ localStorage.setItem(LINKNAMES_KEY, JSON.stringify(map)); }catch(e){ mhErrLog("keeping the link names on this device", e, "the names could not be kept; the codes stand and the names are read again next time"); }
+  }
+  var linkNames = loadLinkNames();
+  var linkNamesTried = false;
+  function resolveLinkNames(){
+    var links = loadLinks();
+    var missing = links.filter(function(c){ return !linkNames[c]; });
+    if(!missing.length || linkNamesTried) return;
+    linkNamesTried = true;
+    ghReadFile("visits/pins.json").then(function(text){
+      var list = JSON.parse(text);
+      var pinByCode = {};
+      for(var pin in (list.pins || {})){
+        var e = list.pins[pin];
+        if(e && e.code) pinByCode[String(e.code).toUpperCase()] = pin;
+      }
+      return Promise.all(missing.map(function(code){
+        var pin = pinByCode[code];
+        if(!pin) return null;
+        return ghReadFile("visits/by-pin/" + pin + ".json").then(function(vtext){
+          var v = JSON.parse(vtext);
+          var chars = (v && v.characters) || [];
+          for(var i = 0; i < chars.length; i++){
+            if(chars[i] && chars[i].name){ linkNames[code] = String(chars[i].name); return null; }
+          }
+          return null;
+        }).catch(function(){ return null; });
+      }));
+    }).then(function(){
+      saveLinkNames(linkNames);
+      renderWith();
+    }).catch(function(err){
+      mhErrLog("reading the names behind the linked codes", err, "the names could not be read; the codes stand in the with-marks and the name box says the name could not be read");
+    });
+  }
+  /* the name box: it stands while a mouse rests on a code, and
+     while a press-and-hold stands on the touch screen */
+  var nameTip = document.getElementById("nameTip");
+  var tipTimer = null;
+  function showNameTip(code, x, y){
+    var name = linkNames[code];
+    nameTip.textContent = name ? (name + " \u2014 " + seenOf(code)) : ("The name behind " + seenOf(code) + " could not be read.");
+    nameTip.hidden = false;
+    var w = nameTip.offsetWidth || 160, h = nameTip.offsetHeight || 40;
+    nameTip.style.left = Math.max(4, Math.min(x - w / 2, (window.innerWidth || 360) - w - 4)) + "px";
+    nameTip.style.top = Math.max(4, y - h - 14) + "px";
+  }
+  function hideNameTip(){ nameTip.hidden = true; if(tipTimer){ clearTimeout(tipTimer); tipTimer = null; } }
+  function withLine(){
+    var w = (draft && draft.with) || [];
+    if(!w.length) return "Thou stood alone at this stop.";
+    var bits = w.map(function(c){
+      var n = (draft.withNames && draft.withNames[c]) || linkNames[c] || "";
+      return n ? (n + " (" + seenOf(c) + ")") : seenOf(c);
+    });
+    return "With thee at this stop: " + bits.join(", ") + ".";
+  }
+  function renderWith(){
+    var links = loadLinks();
+    var head = document.getElementById("withHead");
+    var box = document.getElementById("withBox");
+    var note = document.getElementById("withNote");
+    if(!box) return;
+    if(!links.length){
+      head.style.display = "none";
+      box.innerHTML = "";
+      note.textContent = "";
+      return;
+    }
+    head.style.display = "";
+    box.innerHTML = "";
+    if(draft && !draft.with) draft.with = [];
+    links.forEach(function(code){
+      var row = el("div", "withrow");
+      var cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.checked = !!draft && draft.with.indexOf(code) >= 0;
+      cb.setAttribute("aria-label", "I am with this traveler at this stop: " + seenOf(code));
+      cb.addEventListener("change", function(){
+        if(!draft) return;
+        var i = draft.with.indexOf(code);
+        if(cb.checked && i === -1) draft.with.push(code);
+        if(!cb.checked && i >= 0) draft.with.splice(i, 1);
+        if(cb.checked && linkNames[code]) draft.withNames[code] = linkNames[code];
+        keepDraft();
+        note.textContent = withLine();
+      });
+      var span = el("span", "withcode", seenOf(code));
+      span.title = linkNames[code] || "";
+      span.addEventListener("mouseenter", function(ev){ showNameTip(code, ev.clientX, ev.clientY); });
+      span.addEventListener("mousemove", function(ev){ if(!nameTip.hidden) showNameTip(code, ev.clientX, ev.clientY); });
+      span.addEventListener("mouseleave", hideNameTip);
+      span.addEventListener("touchstart", function(ev){
+        var t = ev.touches && ev.touches[0];
+        if(!t) return;
+        tipTimer = setTimeout(function(){ showNameTip(code, t.clientX, t.clientY); }, 450);
+      }, { passive: true });
+      span.addEventListener("touchend", function(){ setTimeout(hideNameTip, 900); });
+      span.addEventListener("touchcancel", hideNameTip);
+      row.appendChild(cb);
+      row.appendChild(span);
+      box.appendChild(row);
+    });
+    note.textContent = draft ? withLine() : "";
+    resolveLinkNames();
+  }
+
+  /* ---------- step 5: whose is this ---------- */
+  function renderWhoseStep(){
+    var box = document.getElementById("whoBox");
+    box.innerHTML = "";
+    var chars = charList();
+    document.getElementById("whoNote").textContent = chars.length === 0
+      ? "No characters yet stand on the character page. This piece can still be kept; it will carry no name."
+      : "";
+    renderWith();
+    chars.forEach(function(c){
+      var name = String(c.name);
+      var b = el("button", "btn" + (draft.who.indexOf(name) >= 0 ? " on" : ""), name);
+      b.type = "button";
+      b.style.marginBottom = "10px";
+      b.addEventListener("click", function(){
+        var i = draft.who.indexOf(name);
+        if(i >= 0) draft.who.splice(i, 1); else draft.who.push(name);
+        keepDraft();
+        renderWhoseStep();
+      });
+      box.appendChild(b);
+    });
+  }
+
+  /* the checked names, in plain words (Clay, 2026-12-12): a piece
+     stands in the books of exactly the characters checked on it */
+  function standsInLine(){
+    var who = (draft && draft.who) || [];
+    if(!who.length) return "This piece stands in no story yet — tap at least one name.";
+    var poss = who.map(function(n){ return n + "'s"; });
+    var joined = poss.length === 1 ? poss[0]
+      : poss.slice(0, -1).join(", ") + " and " + poss[poss.length - 1];
+    return "This piece stands in: " + joined + (who.length === 1 ? " story." : " stories.");
+  }
+  /* a piece checked to nobody belongs to no book: where characters
+     stand to be checked, at least one name must be checked */
+  function nobodyChecked(){
+    return draft && charList().length > 0 && (!draft.who || draft.who.length === 0);
+  }
+  /* the approval step shows the same checks, so a wrong tap can be
+     righted there before the piece is kept */
+  function renderApproveWho(){
+    document.getElementById("apprWho").textContent = standsInLine();
+    var box = document.getElementById("apprWhoBox");
+    box.innerHTML = "";
+    charList().forEach(function(c){
+      var name = String(c.name);
+      var b = el("button", "btn" + (draft.who.indexOf(name) >= 0 ? " on" : ""), name);
+      b.type = "button";
+      b.style.marginBottom = "10px";
+      b.addEventListener("click", function(){
+        var i = draft.who.indexOf(name);
+        if(i >= 0) draft.who.splice(i, 1); else draft.who.push(name);
+        keepDraft();
+        if(draft.who.length) document.getElementById("apprGate").textContent = "";
+        renderApproveWho();
+      });
+      box.appendChild(b);
+    });
+  }
+
+  document.getElementById("toApproveBtn").addEventListener("click", function(){
+    if(nobodyChecked()){
+      document.getElementById("whoGate").textContent =
+        "This piece is checked to no name, so it would stand in no book. Tap at least one name above.";
+      return;
+    }
+    document.getElementById("whoGate").textContent = "";
+    frameWith(document.getElementById("apprFrame"), draft && draft.img);
+    document.getElementById("apprWords").textContent = (draft && draft.words) ? draft.words : "(No words stand on this piece.)";
+    document.getElementById("apprGate").textContent = "";
+    renderApproveWho();
+    document.getElementById("apprWith").textContent = loadLinks().length ? withLine() : "";
+    document.getElementById("apprPlace").textContent = "The place: " + (draft ? draft.placeName : "") +
+      (draft && draft.placeCode ? " (" + draft.placeCode + ")" : "");
+    if(draft){ draft.date = todayDate(); keepDraft(); }
+    document.getElementById("apprDate").textContent = "The day: " + dateWords(draft ? draft.date : "");
+    show("stepApprove");
+  });
+  document.getElementById("whoseBackBtn").addEventListener("click", function(){
+    renderTaleStep();
+    show("stepTale");
+  });
+
+  /* ---------- step 6: approve and save ---------- */
+  document.getElementById("saveBtn").addEventListener("click", function(){
+    if(!draft) return;
+    if(nobodyChecked()){
+      document.getElementById("apprGate").textContent =
+        "This piece is checked to no name, so it would stand in no book. Tap at least one name above.";
+      return;
+    }
+    visit.pieces.push({
+      placeName: draft.placeName,
+      placeCode: draft.placeCode || "",
+      placeKind: draft.placeKind || "ours",
+      img: draft.img || "",
+      words: draft.words || "",
+      who: (draft.who || []).slice(),
+      with: (draft.with || []).slice(),
+      withNames: JSON.parse(JSON.stringify(draft.withNames || {})),
+      date: draft.date || todayDate(),
+      when: new Date().toISOString()
+    });
+    draft = null;
+    visit.draft = null;
+    saveVisit();
+    var n = visit.pieces.length;
+    document.getElementById("doneNote").innerHTML =
+      "Kept in thy story &#10003; — thy story now holds " + (n === 1 ? "one piece." : n + " pieces.");
+    show("stepDone");
+  });
+  document.getElementById("rightBtn").addEventListener("click", function(){
+    renderTaleStep();
+    show("stepTale");
+  });
+  document.getElementById("addAnotherBtn").addEventListener("click", function(){
+    codeInp.value = "";
+    setAnswer("");
+    stagingBox.innerHTML = "";
+    storyLine();
+    show("stepWhere");
+  });
+
+  /* ---------- the upload: my trip is done, load it to my story ----------
+     The guest's own pick, standing on this page at all times (Clay's
+     ruling, 2026-12-12: a menu choice in this application, never a
+     prompt). The bundle is the visit as it stands on this device —
+     the characters as the character page keeps them (the Courier
+     lifts the sending facts out on its side), the guest's own
+     places, every piece with its date, the ending record if it
+     stands (with any endings set aside before it \u2014 a stay's
+     endings all riding together), and any mail asks the Journal
+     page had to keep on this device when its own write could
+     not be reached, so no ask is ever lost. It goes as ONE file, under uploads/, named
+     upload-<visitId>-<when>.json. */
+  var DONE_KEY = "mhJournalVisitDone";
+  var START_KEY = "mhJournalStart";
+  var MAIL_OUTBOX_KEY = "mhJournalMailOutbox";
+  function slugName(s){
+    return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "guest";
+  }
+  function buildBundle(){
+    var chars = readChars();
+    var startISO = "";
+    try{ startISO = window.localStorage.getItem(START_KEY) || ""; }catch(e){ startISO = ""; }
+    var visitId = "visit-" + (startISO || todayDate()) + "-" + (chars.length ? slugName(chars[0].name) : "guest");
+    var ending = null;
+    try{
+      var rawEnd = window.localStorage.getItem(DONE_KEY);
+      if(rawEnd) ending = JSON.parse(rawEnd);
+    }catch(e){ mhErrLog("reading the visit-done record for the upload", e, "the damaged record was read as not standing and the bundle went without it; the error was written in full"); ending = null; }
+    /* The endings this device set aside when a later ending
+       took their place (the more-than-one-ending design,
+       2026-12-17): they ride the same load, so the Courier
+       files every ending a stay has had, not only the one
+       standing last. */
+    var endingsPast = [];
+    try{
+      var rawPast = window.localStorage.getItem("mhJournalEndingsPast");
+      var pastVal = rawPast ? JSON.parse(rawPast) : [];
+      if(pastVal && pastVal.length !== undefined) endingsPast = pastVal;
+    }catch(e){ mhErrLog("reading the past-endings keeping for the upload", e, "the damaged keeping was read as holding no past endings and the bundle went without them; the error was written in full"); endingsPast = []; }
+    var mailReqs = [];
+    try{
+      var rawBox = window.localStorage.getItem(MAIL_OUTBOX_KEY);
+      var box = rawBox ? JSON.parse(rawBox) : [];
+      if(box && box.length !== undefined) mailReqs = box;
+    }catch(e){ mhErrLog("reading the kept mail asks for the upload", e, "the damaged keeping was read as holding no asks and the bundle went without them; the error was written in full"); mailReqs = []; }
+    return {
+      kind: "journal-trip-upload",
+      visitId: visitId,
+      uploadedAt: new Date().toISOString(),
+      storyShape: (chars[0] && chars[0].storyShape) || "",
+      visibility: (chars[0] && chars[0].visibility) || "",
+      code: (function(){ try{ return window.localStorage.getItem("mhJournalCode") || ""; }catch(e){ return ""; } })(),
+      links: loadLinks(),
+      characters: chars,
+      guestPlaces: visit.guestPlaces,
+      pieces: visit.pieces,
+      ending: ending,
+      endingsPast: endingsPast,
+      mailRequests: mailReqs
+    };
+  }
+  var loadBusy = false;
+  function setLoadNotes(text){
+    var n1 = document.getElementById("loadTripNote");
+    var n2 = document.getElementById("loadTripNote2");
+    if(n1) n1.textContent = text;
+    if(n2) n2.textContent = text;
+  }
+  function loadTripToStory(){
+    if(loadBusy) return;
+    if(!visit.pieces.length){
+      setLoadNotes("Thy story holds no pieces yet — there is nothing to load. Take a picture and tell its tale first.");
+      return;
+    }
+    loadBusy = true;
+    var b1 = document.getElementById("loadTripBtn");
+    var b2 = document.getElementById("loadTripBtn2");
+    if(b1) b1.disabled = true;
+    if(b2) b2.disabled = true;
+    setLoadNotes("Sending thy trip…");
+    var bundle = buildBundle();
+    var when = bundle.uploadedAt.replace(/[:.]/g, "-");
+    var pathInRepo = "uploads/upload-" + bundle.visitId + "-" + when + ".json";
+    ghPutFile(pathInRepo, JSON.stringify(bundle, null, 2)).then(function(){
+      loadBusy = false;
+      if(b1) b1.disabled = false;
+      if(b2) b2.disabled = false;
+      /* the asks that rode this upload stand in the story now; the
+         device's keeping of them is emptied so they are not sent twice */
+      if(bundle.mailRequests.length){
+        try{ window.localStorage.setItem(MAIL_OUTBOX_KEY, "[]"); }catch(e){ mhErrLog("emptying the kept mail asks after the upload", e, "the asks rode the upload and stand in the story; the keeping could not be emptied, so an ask may ride a later upload again — the error was written in full"); }
+      }
+      setLoadNotes("Thy trip stands loaded to thy story ✓");
+    }).catch(function(err){
+      loadBusy = false;
+      if(b1) b1.disabled = false;
+      if(b2) b2.disabled = false;
+      mhErrLog("loading the trip to the story (the repo write)", err, "the write was worked through the routine and could not be worked past; the trip stands kept whole on this tablet, nothing was claimed sent, and the page said so plainly");
+      setLoadNotes("Thy trip could not be sent just now. It stands kept whole on this device — nothing is lost. Try again when the connection is stronger.");
+    });
+  }
+  document.getElementById("loadTripBtn").addEventListener("click", loadTripToStory);
+  document.getElementById("loadTripBtn2").addEventListener("click", loadTripToStory);
+
+  /* ---------- open ---------- */
+  storyLine();
+  show("stepWhere");
+  loadRecord();
+})();
+</script>
+  <!-- THE HELP TAB: the band-aid door to the help page, opening
+       it at this page's own part (the help round, 2026-12-13). -->
+  <a class="mh-help-tab" href="help.html?from=visit#visit" aria-label="help"><span class="mh-help-band"><span class="mh-help-onband">help</span></span></a>
+</body>
+</html>

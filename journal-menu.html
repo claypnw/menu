@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Hearth's Door — The Menu</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  html{background:#171008}
+  body{
+    background:#e8c98c url("scroll-parchment.jpg") 0 0/100% auto repeat-y;color:#241a12;font-family:Arial,Helvetica,sans-serif;
+    margin:0 auto;padding:12px;min-height:100vh;min-height:100dvh;
+  }
+  /* THE GROUND ROUND (the Admin's overall directions,
+     2026-12-16): the page stands on the Morning Scroll's
+     parchment sheet over the dark ground #171008, as wide
+     as the device allows; reading words in Arial, headings
+     in Georgia; the panels keep their dress and their light
+     words, and the words standing on the sheet itself take
+     dark ink so they read on the parchment. */
+  h1,h2,h3,h4,h5,h6{font-family:Georgia,'Times New Roman',serif}
+  .btn{font-family:Georgia,'Times New Roman',serif}
+  .fetchbox{color:#f3e5c3}
+  /* THE THEME ROUND (2026-12-13): the ground gains the Hearth
+     dress's worn glows, the nameplate takes the Scroll's
+     small-caps and letterspacing over a double gold rule, the
+     section head takes the same voice, and the buttons take an
+     inset light and a hard offset shadow. Paint only — the
+     heights, widths, and word sizes settled in the rounds above
+     stand exactly as they stood, and the Stage 1 measure proves
+     them again after this dress. */
+  .mast{text-align:center;padding:52px 0 10px;border-bottom:3px double #6b5320}
+  /* THE FETCH BUTTON (the cross-device round, 2026-12-15 — the
+     Admin's settling of its words and place): "Fetch my visit
+     from the Hearth" stands prominent at the menu's top-left, in
+     the corner where the other pages' Back button stands — the
+     menu is a main screen and carries no Back, so the corner is
+     free — fixed with the window, gold, so a guest sees it at
+     once. The masthead's top room (52px) clears it at rest, so
+     no button covers any text. Pressing it opens the fetch panel
+     below the masthead. */
+  .fetchbtn{position:fixed;top:10px;left:4.5%;z-index:60;
+    display:inline-block;padding:8px 10px;color:#ffe9b0;line-height:1.3;
+    background:#4a3418;border:2px solid #e8b34b;
+    border-radius:10px;font-family:Georgia,'Times New Roman',serif;
+    font-weight:700;font-size:11pt;cursor:pointer}
+  .fetchbox{
+    background:#4a3418;border:2px solid #e8b34b;border-radius:10px;
+    padding:14px;margin:0 auto 10px;max-width:600px;box-shadow:3px 4px 0 rgba(0,0,0,.35);
+  }
+  .fetchbox>*{margin:0 0 10px}
+  .fetchbox>*:last-child{margin-bottom:0}
+  .fetchbox h2{margin:0;font-size:23px;color:#e8b34b;font-weight:normal;font-variant:small-caps;letter-spacing:1px}
+  .fetchbox p{margin:0;font-size:16px;line-height:1.4;color:#f3e5c3}
+  .fetchbox label{display:block;font-size:16px;color:#c9b18a;margin:0 0 4px}
+  .fetchbox input[type="text"],.fetchbox input[type="date"]{
+    width:100%;background:#171008;color:#f3e5c3;
+    border:2px solid #6b5320;border-radius:8px;
+    font-family:inherit;font-size:19px;padding:11px 12px;
+    box-shadow:inset 2px 2px 5px rgba(0,0,0,.55);
+  }
+  .fetchbox .btn{font-size:clamp(12px,calc(5.8vw - 4px),20px);min-height:58px;margin:0 auto}
+  /* the "is this you?" ask (the PIN round, 2026-12-16): the
+     fetched character's face and name, standing over the Yes
+     and No buttons, before anything is taken up */
+  #fetchAsk{text-align:center}
+  #fetchAsk>*{margin:0 0 10px}
+  #fetchAsk>*:last-child{margin-bottom:0}
+  #fetchFace{max-width:132px;max-height:168px;border:2px solid #6b5320;border-radius:8px;background:#171008}
+  #fetchWho{font-size:19px;color:#ffe9b0}
+  #fetchAsk .btn{margin:0 auto 6px}
+  .fetchnote{margin:0;font-size:15px;color:#8a744e}
+  .fetchnote.yes{color:#e8b34b}
+  .fetchnote.bad{color:#e5484d}
+  .mast h1{margin:0;font-size:34px;color:#241a12;letter-spacing:2px;font-variant:small-caps}
+  .mast .sub{margin:4px 0 0;font-size:16px;color:#5a4632;font-style:italic}
+  /* THE BUTTONS AND THEIR WORDS — THE SETTLED FORM (the Admin,
+     2026-12-13, ~18:36 MST): every button stands at one height,
+     68px — the Journal's height after the heights were cut to a
+     quarter — and the widths exactly as they stand. The words
+     stand in two sizes now: the four wide buttons' words at
+     46px, and the two book buttons' words (The Gilded Pages,
+     Trails and Finds) at 35px, so they sit in their narrower
+     boxes with room on both sides. The words stand centered,
+     whole on one line, inside their boxes. No script sizes the
+     words; the sizes stand in this dress alone.
+     THE ROAD HERE, in short. The heights were cut to a quarter
+     (2026-12-13) and the words shrank with them, unnamed, to
+     about 5px — unreadable; the Admin found it himself. The
+     words were then grown to 46px at one like size, and the
+     three short buttons grown to stand at the tall buttons'
+     height. Then, at his word "match the text to the box," a
+     measuring road was built into the page (the menu-autosize
+     round) that sized each button's words to FILL its box edge
+     to edge. Fill was the wrong reading of match: the wide
+     buttons' words grew huge — the Journal's at 141px, its box
+     grown to about 172px tall — while the book buttons stood at
+     46 and 51, and the Admin's picture of the menu on his own
+     PC showed it: "you're way, way off on these the font size."
+     He ordered the road out the same evening. What he means by
+     match stands at the head of this note: words sized to sit
+     right in their box — one size across the menu, fitting
+     every box, boxes at the settled height.
+     The two sizes came an hour later. When the Admin refreshed
+     the menu (~18:36 MST) the two book buttons' words still
+     read too large, and he ordered those two reduced, and no
+     other: at 46px the Gilded word line stands 327px wide
+     against 335px inside its box — edge to edge, no room on
+     either side. At 35px the line stands at about 249px,
+     three quarters of its box, with room on both sides, and
+     the four wide buttons keep their 46px.
+     The Stage 1 pass carries a cap beside its floor for these
+     words: each button's words measure at the standing size
+     for its row — 46px the wide buttons, 35px the two book
+     buttons — none over its cap, none under the 12px readable
+     floor, each whole on one line inside its 68px box.
+     Measured before and after in the menu rounds' records in
+     the build log. */
+  /* THE ONE BOX STYLE AND THE FITTING WORDS (the Admin's word,
+     2026-12-16, from his own screens): the box at the menu's
+     top-left — "Fetch my visit from the Hearth" — is the style
+     for every box on the page: ground #4a3418, a 2px gold edge
+     #e8b34b, 10px corners, and Georgia bold words in #ffe9b0.
+     The fetch panel takes the same ground and edge. And the
+     boxes' words are no longer one fixed size: on his phone the
+     46px words stood wider than their boxes and ran off the
+     paper, jumbling the page. Each box's words now size by the
+     screen's width — the settled sizes (46px the wide buttons,
+     35px the two book buttons, 20px the fetch panel's buttons)
+     stand as the most they can be, on a wide screen, and the
+     words shrink as the screen narrows, so every word stands
+     whole on one line inside its box, and every box stands on
+     the paper, at every width. The step green stands apart, as
+     the green round settled it: it is the one important step's
+     dress, not a box style. */
+  /* THE WORD-FIT ROUND (the Admin's word, 2026-12-16, from his
+     own screens — the PC, the tablet, and the folding phone open
+     and folded): on the wide screens the boxes still ran the
+     paper's whole width and painted over its burnt edges, the
+     fetch button at the top-left with them, standing half on
+     the dark ground round the sheet — and that lost the effect
+     he is after. Now every box sizes to its own words: as wide
+     as its words need, and no wider, with one margin of 10px
+     around the words on every box, and each box centered on
+     the paper. The two book buttons stand side by side in a
+     centered row, each sized to its own words. The fetch button
+     takes the same margin and stands in from the corner (left
+     4.5%) so it stands on the paper at every width. The fetch
+     panel keeps the width its words need on a thin screen and
+     comes in to at most 600px, centered, on a wide one. The
+     dress stands as the box round left it — the fetch box's
+     ground, edge, and corners, the 68px height, the words'
+     sizes, and the step green on "Yes, this is me." */
+  .btn{
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    background:#4a3418;color:#ffe9b0;text-decoration:none;
+    border:2px solid #e8b34b;border-radius:10px;
+    padding:0 10px;font-size:clamp(16px,calc(9.2vw - 3px),46px);font-weight:700;line-height:1.2;min-height:68px;width:fit-content;max-width:100%;
+    box-shadow:inset 0 1px 0 rgba(255,233,176,.16),2px 3px 0 rgba(0,0,0,.35);
+    white-space:nowrap;
+    margin:0 auto 10px;
+  }
+  .btn.primary{background:#4a3418;border-color:#e8b34b;color:#ffe9b0}
+  /* THE STEP GREEN (the Admin's word, 2026-12-16): the button
+     that carries a screen's one important step stands in a muted
+     forest green, so the eye finds the thing to do. One shade
+     across the whole guest set: ground #2f5130, edge #7ca982,
+     words #f8f3e2. On this page it stands on the fetch box's
+     "Yes, this is me" alone — the menu's own buttons are doors,
+     and doors keep their dress. */
+  .btn.step{background:#2f5130;border-color:#7ca982;color:#f8f3e2}
+  .btn.done{border-color:#e8b34b;box-shadow:0 0 0 1px #e8b34b inset,2px 3px 0 rgba(0,0,0,.35)}
+  .btn.tall{min-height:68px}
+  .state{margin:0 0 10px;text-align:center;font-size:16px;color:#5a4632}
+  .state.done{color:#241a12}
+  .pickhead{
+    margin:4px 0 10px;text-align:center;font-size:22px;color:#241a12;font-weight:normal;
+    font-variant:small-caps;letter-spacing:1px;
+  }
+  .picksub{margin:-4px 0 10px;text-align:center;font-size:16px;color:#5a4632;font-style:italic}
+  .rowtab{display:flex;justify-content:center;gap:10px;margin:0 0 10px}
+  .rowtab .btn{margin:0;min-height:68px;font-size:clamp(12px,calc(5.2vw - 3px),35px)}
+  .foot{margin:2px 0 0;text-align:center;font-size:14px;color:#5a4632;font-style:italic}
+</style>
+<style>
+/* THE HELP TAB (the standing drawing): the one Band-Aid mark of
+     help — tan plaster, brown edge, dotted, turned -20 degrees,
+     with the word help written on the bandage itself. The whole
+     bandage is the button: a tap anywhere on it opens help. */
+  .mh-help-tab{
+    position:fixed;right:0;top:36%;width:44px;z-index:45;
+    text-align:center;text-decoration:none;
+    font-family:Georgia,'Times New Roman',serif;
+  }
+  .mh-help-band{
+    display:block;position:relative;width:38px;height:18px;margin:0 auto;
+    border:2px solid #8a5a28;border-radius:9px;background-color:#d9a05f;
+    background-image:radial-gradient(circle at center,#b57e3e 1.3px,rgba(0,0,0,0) 1.5px);
+    background-size:8px 8px;background-position:center;
+    transform:rotate(-20deg);box-shadow:0 1px 3px rgba(0,0,0,.55);
+  }
+  .mh-help-onband{
+    display:block;position:absolute;left:50%;top:50%;
+    transform:translate(-50%,-52%);
+    font-size:10px;font-weight:bold;letter-spacing:.3px;line-height:1;
+    color:#4a2a0e;white-space:nowrap;
+  }
+</style>
+</head>
+<body>
+  <button class="fetchbtn" id="fetchBtn" type="button">Fetch my visit from the Hearth</button>
+  <div class="mast">
+    <h1>The Hearth's Door</h1>
+    <p class="sub">Thy book of the visit, kept on this device.</p>
+    <p class="sub">Every road out of the Hearth starts at this door.</p>
+  </div>
+
+  <div class="fetchbox" id="fetchBox" hidden>
+    <h2>Fetch thy visit</h2>
+    <p>A visit saved at the Hearth — on thy phone at home, or on any other device — is fetched onto this device with one thing: thy PIN, the four digits set on the character page. The page then shows thee thy character and asks if it is thou, and nothing is fetched down until thou sayest Yes. The visit fetched stands in the place of whatever visit stands on this device now.</p>
+    <div>
+      <label for="fetchPin">Thy PIN</label>
+      <input type="text" id="fetchPin" inputmode="numeric" autocomplete="off" maxlength="4">
+    </div>
+    <button class="btn primary" id="fetchGo" type="button">Fetch my visit from the Hearth</button>
+    <div id="fetchAsk" hidden>
+      <img id="fetchFace" alt="Thy character&rsquo;s portrait">
+      <p id="fetchWho"></p>
+      <p>Is this you?</p>
+      <button class="btn step" id="fetchYes" type="button">Yes, this is me</button>
+      <button class="btn" id="fetchNo" type="button">No</button>
+    </div>
+    <p class="fetchnote" id="fetchNote"></p>
+  </div>
+
+  <!-- THE BEFORE THE HEARTH BUTTON (the import round, 2026-12-19):
+       the backstory stands before the Character Page in the
+       guest's road — made there, brought in on the Character
+       Page as a file. -->
+  <a class="btn" href="before-the-hearth.html">Before the Hearth</a>
+  <p class="state">The backstory comes first: make it here, then bring its file in on the Character Page.</p>
+
+  <a class="btn primary" id="charBtn" href="journal-character.html">The Character Page</a>
+  <p class="state" id="charState">No character yet stands.</p>
+
+  <h2 class="pickhead">Pick your places</h2>
+  <p class="picksub">Two books — and every road in the county runs between their pages.</p>
+  <div class="rowtab">
+    <a class="btn" href="https://gilded-pages.pages.dev/">The Gilded Pages</a>
+    <a class="btn" href="https://claypnw.github.io/test-stand/trails-and-finds.html?from=journal">Trails and Finds</a>
+  </div>
+
+  <a class="btn tall" href="journal.html">The Journal</a>
+  <p class="state" id="pickState">No stops picked yet.</p>
+  <a class="btn tall" href="journal-visit.html">During the Visit</a>
+  <a class="btn tall" href="journal-end.html">The visit has ended</a>
+
+  <p class="foot">Mogollon's Hearth — where the Rim touches the sky.</p>
+
+<script>
+(function(){
+  /* ---------- THE ERROR ROUTINE (Clay's standard, 2026-12-13) ----------
+     This routine stands in this program from the start, and every
+     road runs through it. Its aim: mitigate any abnormal end; an
+     abnormal end is the last resort only.
+     - GENERAL, NOT BUILT FOR ONE NAMED ERROR. Any error that occurs
+       goes into the routine and is worked there. A specific error may
+       also carry its own specific handling, with the general routine
+       standing behind it for everything else (the backstop below:
+       window "error" and "unhandledrejection" listeners that write
+       the fault in full through mhErrLog and let the page go on).
+     - WORKING THE ERROR COMES FIRST. When a try fails, the routine
+       looks at the error and tries to resolve it or mitigate it; it
+       does not blindly wait and try again. Waiting and trying again
+       is one tool, used only when the error calls for it (mhWaitsWorth
+       below: a network fault, a short outage). Before any wait, what
+       else may be wrong is checked: mhFetchRetry reads fresh on every
+       try, so a record made since the last try is picked up first.
+     - A RECORD THE PROGRAM EXPECTS THAT IS NOT THERE IS A HANDLED
+       ERROR, NEVER AN ABNORMAL END. It is written down in full
+       through mhErrLog, the program adjusts, and it goes on: a
+       damaged keeping is read as not standing (empty), and the next
+       save writes the keeping whole, as the page already does.
+     - ONLY AN ERROR THE ROUTINE CANNOT WORK PAST STOPS THE RUN, and
+       then only after the tries that error calls for, written up in
+       full before any end. Even a novel error has ALL its information
+       written to ONE named error place of the program's own before
+       any end: the device's own keeping under the localStorage key
+       "mhJournalErrors" — one shared error record for the Journal's
+       pages, each entry naming its page.
+     - THE ITIL STANDARDS STAND BEHIND THIS ROUTINE: where this
+       program's notes name how it works an error, the ITIL standards
+       are the standing behind the routine. */
+  var MH_PAGE = "journal-menu.html";
+  var MH_ERR_KEY = "mhJournalErrors";
+  function mhErrLog(where, err, action) {
+    try {
+      var raw = null;
+      try { raw = window.localStorage.getItem(MH_ERR_KEY); } catch (e) { raw = null; }
+      var list = [];
+      if (raw) {
+        try { var p = JSON.parse(raw); if (p && p.length !== undefined) list = p; } catch (e) { list = []; }
+      }
+      list.push({
+        when: new Date().toISOString(), page: MH_PAGE, where: String(where || ""),
+        error: String(err && err.message ? err.message : err),
+        detail: String(err && err.stack ? err.stack : ""),
+        action: String(action || "")
+      });
+      if (list.length > 50) list = list.slice(list.length - 50);
+      try { window.localStorage.setItem(MH_ERR_KEY, JSON.stringify(list)); } catch (e) {}
+    } catch (e) {}
+  }
+  function mhOnFault(event) {
+    try {
+      mhErrLog("an error the page did not work",
+        (event && (event.error || event.reason || event.message)) || event,
+        "the fault was written down in full in the mhJournalErrors keeping and the page went on");
+    } catch (e) {}
+  }
+  try {
+    window.addEventListener("error", mhOnFault, false);
+    window.addEventListener("unhandledrejection", mhOnFault, false);
+  } catch (e) {}
+  /* Does this error call for waiting and trying again? Only the
+     wait-worthy kind — a network fault, a short outage — earns a
+     wait. Every other error is worked, or stands, without one. */
+  function mhWaitsWorth(err) {
+    var words = String(err && err.message ? err.message : err).toLowerCase();
+    return /failed to fetch|network|load failed|timed out|timeout/.test(words);
+  }
+  /* Fetch through the routine: on a rejected try, if the error is
+     wait-worthy and tries remain, wait (700ms, then 1600ms) and try
+     again — each try reads fresh — up to 3 tries in all. Otherwise
+     the rejection stands for the caller's own handling. */
+  function mhFetchRetry(url, opts) {
+    var waits = [700, 1600];
+    function attempt(tryNo) {
+      return fetch(url, opts).catch(function (err) {
+        if (tryNo < waits.length && mhWaitsWorth(err)) {
+          return new Promise(function (resolve) { setTimeout(resolve, waits[tryNo]); })
+            .then(function () { return attempt(tryNo + 1); });
+        }
+        throw err;
+      });
+    }
+    return attempt(0);
+  }
+
+  var KEY = "mhJournalCharacters";
+  function read(){
+    try{
+      var raw = localStorage.getItem(KEY);
+      if(!raw) return [];
+      var v = JSON.parse(raw);
+      return (v && v.length !== undefined) ? v : [];
+    }catch(e){ mhErrLog("reading the character keeping", e, "the damaged keeping was read as not standing (empty) and the page went on"); return []; }
+  }
+  var chars = read();
+  var named = [];
+  for(var i=0;i<chars.length;i++){
+    if(chars[i] && chars[i].name && String(chars[i].name).replace(/\s+/g,"") !== "") named.push(chars[i]);
+  }
+  var state = document.getElementById("charState");
+  var btn = document.getElementById("charBtn");
+  if(named.length > 0){
+    state.textContent = "Done \u2713 \u2014 " + (named.length === 1 ? "one character stands." : named.length + " characters stand.");
+    state.className = "state done";
+    btn.className = "btn primary done";
+  } else {
+    state.textContent = "No character yet stands.";
+  }
+  /* The trip list (Stage 2): how many stops stand picked, and on which days. */
+  var ORDINALS = ["First","Second","Third","Fourth","Fifth","Sixth","Seventh","Eighth","Ninth","Tenth",
+    "Eleventh","Twelfth","Thirteenth","Fourteenth","Fifteenth","Sixteenth","Seventeenth","Eighteenth","Nineteenth","Twentieth"];
+  /* The day labels (the Admin's newest word, 2026-12-13): Day, then
+     the number as a digit — "Day 1", "Day 2" — never spelled out. */
+  function dayName(i){ return "Day " + (i+1); }
+  var picks = [];
+  try{
+    var praw = localStorage.getItem("mhJournalPicks");
+    if(praw) picks = JSON.parse(praw) || [];
+  }catch(e){ mhErrLog("reading the picked places keeping", e, "the damaged keeping was read as not standing (empty) and the page went on"); picks = []; }
+  var pickState = document.getElementById("pickState");
+  if(picks.length > 0){
+    var perDay = {};
+    for(var j=0;j<picks.length;j++){ var d = picks[j].day || 0; perDay[d] = (perDay[d] || 0) + 1; }
+    var parts = [];
+    Object.keys(perDay).sort(function(a,b){ return a-b; }).forEach(function(k){
+      parts.push(dayName(parseInt(k,10)) + ": " + perDay[k]);
+    });
+    pickState.textContent = picks.length + (picks.length === 1 ? " stop stands" : " stops stand") +
+      " in thy trip list \u2014 " + parts.join(", ") + ".";
+    pickState.className = "state done";
+  } else {
+    pickState.textContent = "No stops picked yet.";
+  }
+
+  /* ---------- THE VISIT ROAD (the cross-device round, 2026-12-15;
+     the key changed by the PIN round, 2026-12-16) ----------
+     The Admin's order: a guest makes their visit on any device,
+     saves it at the Hearth by pressing a button that says so, and
+     fetches it on any other device. The key was the arrival date
+     plus the GOVMNT name; at the Admin's word of 2026-12-16 the
+     key is now a four-digit PIN, set on the character page and
+     used alone. The visit's keeping stands as ONE file in the
+     GitHub repo for Mogollon's Hearth, under
+     visits/by-pin/<pin>.json, put there through the small program
+     standing between (mogollons-journal-send), which alone holds
+     the repo's key and alone can read a visit back. Beside the
+     visits stands the list, visits/pins.json — each PIN in use,
+     naming the visit it belongs to. The fetch below reads the
+     visit AND the list: a PIN the list no longer names for that
+     visit fetches nothing, so a visit the host has re-keyed to a
+     new PIN cannot be fetched by its old one. Before anything is
+     taken up, the page shows the guest their character — the
+     name and the face — and asks "Is this you?"; only a Yes
+     writes the visit into this device's keepings, every keeping
+     at once, so no half-mixed visit ever stands, and the guest
+     is taken straight to the Character Page, where the fetched
+     character stands in the page (the Admin's word, 2026-12-16:
+     the guest fetched the character to work on that character,
+     so the road lands there, not back at the menu). A No loads
+     nothing.
+     The GOVMNT name stands in the visit's key on the keeping
+     side only — it names whose visit the list entry is, and
+     never stands in the story or the book. */
+  var JOURNAL_SEND_ROAD = "https://mogollons-journal-send.claypnw.workers.dev/";
+  function rightName(s) {
+    return String(s || "").replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "");
+  }
+  function slugName(s) {
+    return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "guest";
+  }
+  /* One read of one visit file from the repo, through the small
+     program standing between, worked through the routine like its
+     writes: a wait-worthy failure earns a wait and another try,
+     up to 3 tries in all. A 404 stands apart — no visit under that
+     key — and is answered for by the caller in plain words. */
+  function ghReadVisit(pathInRepo) {
+    var waits = [700, 1600];
+    var opts = {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ path: pathInRepo, read: true })
+    };
+    function tryOnce(tryNo) {
+      return fetch(JOURNAL_SEND_ROAD, opts).then(function (r) {
+        if (r.ok) return r.json();
+        return r.text().then(function (bodyText) {
+          var err = new Error("the read road answered " + r.status + (bodyText ? ": " + bodyText.slice(0, 300) : ""));
+          err.ghStatus = r.status;
+          throw err;
+        });
+      }).catch(function (err) {
+        var worth = mhWaitsWorth(err) || err.ghStatus === 429 ||
+                    (err.ghStatus >= 500 && err.ghStatus < 600);
+        if (tryNo < waits.length && worth) {
+          return new Promise(function (resolve) { setTimeout(resolve, waits[tryNo]); })
+            .then(function () { return tryOnce(tryNo + 1); });
+        }
+        throw err;
+      });
+    }
+    return tryOnce(0);
+  }
+  var fetchBox = document.getElementById("fetchBox");
+  var fetchNote = document.getElementById("fetchNote");
+  var fetchAsk = document.getElementById("fetchAsk");
+  function setFetchNote(text, cls) {
+    fetchNote.textContent = text;
+    fetchNote.className = "fetchnote" + (cls ? " " + cls : "");
+  }
+  /* THE FETCH BOX (the Admin's settling, 2026-12-16): the box
+     stands on the menu only between the tap on the fetch button
+     and the fetch's end. A finished fetch takes the whole box
+     away — a No clears it and the menu stands as it stood; a Yes
+     clears it and takes the guest to the Character Page (the
+     landing, the Admin's word, 2026-12-16) — and nothing opens
+     the box again but the button. The button always stands at
+     the top-left, ready for the next PIN: a home can hold two
+     visits, each under its own PIN, fetched one after the other
+     on this one device. */
+  document.getElementById("fetchBtn").addEventListener("click", function () {
+    fetchBox.hidden = !fetchBox.hidden;
+    if (!fetchBox.hidden) {
+      var d = document.getElementById("fetchPin");
+      if (d) d.focus();
+    }
+  });
+  /* THE LIST, read on every fetch: the one book of which PIN
+     fetches which visit. A list that does not stand yet reads as
+     an empty list — no PIN has ever been claimed, so no PIN can
+     fetch. A list that cannot be read stops the fetch: a visit
+     is never taken up on an unchecked list. */
+  var PIN_LIST_PATH = "visits/pins.json";
+  function readPinList() {
+    return ghReadVisit(PIN_LIST_PATH).then(function (ans) {
+      var list = null;
+      try { list = JSON.parse(ans.text); } catch (e) { list = null; }
+      if (!list || list.kind !== "hearths-door-pins" || !list.pins || typeof list.pins !== "object") {
+        throw new Error("the file that answered for the PIN list was not the list");
+      }
+      return list;
+    }).catch(function (err) {
+      if (err && err.ghStatus === 404) return { kind: "hearths-door-pins", updatedAt: "", pins: {} };
+      throw err;
+    });
+  }
+  var WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  var MONTHS = ["January", "February", "March", "April", "May", "June", "July",
+    "August", "September", "October", "November", "December"];
+  function dateWords(iso) {
+    var p = String(iso || "").split("-");
+    if (p.length !== 3) return "";
+    var d = new Date(+p[0], +p[1] - 1, +p[2]);
+    if (isNaN(d.getTime())) return "";
+    return WEEKDAYS[d.getDay()] + ", " + MONTHS[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear();
+  }
+  /* the character the guest is shown: the book person's, else
+     the first character with a name standing */
+  function shownCharacter(visit) {
+    var chars = (visit && visit.characters) || [];
+    var named = null;
+    for (var i = 0; i < chars.length; i++) {
+      if (!chars[i]) continue;
+      if (chars[i].book && chars[i].name) return chars[i];
+      if (!named && chars[i].name) named = chars[i];
+    }
+    return named;
+  }
+  var fetchBusy = false;
+  var fetchedVisit = null, fetchedPin = "";
+  document.getElementById("fetchGo").addEventListener("click", function () {
+    if (fetchBusy) return;
+    var pin = String(document.getElementById("fetchPin").value || "").replace(/\s+/g, "");
+    fetchAsk.hidden = true;
+    fetchedVisit = null; fetchedPin = "";
+    if (!/^\d{4}$/.test(pin)) {
+      setFetchNote("A PIN stands as four digits — no more, no fewer. Type the four digits set on the character page.", "bad");
+      return;
+    }
+    var path = "visits/by-pin/" + pin + ".json";
+    fetchBusy = true;
+    setFetchNote("Fetching\u2026", "");
+    Promise.all([ghReadVisit(path), readPinList()]).then(function (answers) {
+      fetchBusy = false;
+      var visit = null;
+      try { visit = JSON.parse(answers[0].text); } catch (e) { visit = null; }
+      if (!visit || visit.kind !== "hearths-door-visit" ||
+          !visit.key || String(visit.key.pin || "") !== pin) {
+        mhErrLog("fetching the visit", new Error("the file that answered was not the visit under that PIN"), "the visit was not taken up; this device's keepings stand untouched");
+        setFetchNote("What answered was not the visit under that PIN, so nothing was fetched. Check the PIN and try again.", "bad");
+        return;
+      }
+      var entry = answers[1].pins[pin];
+      if (!entry || entry.arrival !== visit.key.arrival || rightName(entry.govname) !== rightName(visit.key.govname)) {
+        setFetchNote("No visit stands at the Hearth under that PIN. Check the PIN and try again — or begin on the Character Page.", "bad");
+        return;
+      }
+      var c = shownCharacter(visit);
+      if (!c) {
+        mhErrLog("fetching the visit", new Error("the visit under that PIN carries no named character to show"), "the visit was not taken up; this device's keepings stand untouched");
+        setFetchNote("The visit under that PIN carries no character to show thee, so nothing was fetched. Tell thy host.", "bad");
+        return;
+      }
+      fetchedVisit = visit; fetchedPin = pin;
+      var face = document.getElementById("fetchFace");
+      if (c.portrait) { face.src = c.portrait; face.hidden = false; }
+      else { face.removeAttribute("src"); face.hidden = true; }
+      var who = String(c.name || "");
+      if (c.byname && String(c.byname) !== who) who += " \u2014 " + String(c.byname);
+      var arrives = dateWords(visit.start || visit.key.arrival);
+      if (arrives) who += " \u00b7 arrives " + arrives;
+      document.getElementById("fetchWho").textContent = who;
+      fetchAsk.hidden = false;
+      setFetchNote("", "");
+    }).catch(function (err) {
+      fetchBusy = false;
+      if (err && err.ghStatus === 404) {
+        setFetchNote("No visit stands at the Hearth under that PIN. Check the PIN and try again — or begin on the Character Page.", "bad");
+        return;
+      }
+      mhErrLog("fetching the visit from the Hearth", err, "the read was worked through the routine and could not be worked past; this device's keepings stand untouched and the page said so plainly");
+      setFetchNote("Thy visit could not be fetched just now. This device's keepings stand as they stood. Try again when the connection is stronger.", "bad");
+    });
+  });
+  document.getElementById("fetchNo").addEventListener("click", function () {
+    fetchedVisit = null; fetchedPin = "";
+    fetchAsk.hidden = true;
+    setFetchNote("", "");
+    document.getElementById("fetchPin").value = "";
+    fetchBox.hidden = true;
+  });
+  document.getElementById("fetchYes").addEventListener("click", function () {
+    var visit = fetchedVisit, pin = fetchedPin;
+    if (!visit) return;
+    try {
+      localStorage.setItem("mhJournalCharacters", JSON.stringify(visit.characters || []));
+      localStorage.setItem("mhJournalPicks", JSON.stringify(visit.picks || []));
+      localStorage.setItem("mhJournalStart", String(visit.start || visit.key.arrival));
+      localStorage.setItem("mhJournalDayDates", JSON.stringify(visit.dayDates || []));
+      localStorage.setItem("mhJournalQuest", JSON.stringify(visit.quest || {}));
+      localStorage.setItem("mhJournalSavedDays", JSON.stringify(visit.savedDays || {}));
+      if (visit.bookOrder === null || visit.bookOrder === undefined) localStorage.removeItem("mhJournalBookOrder");
+      else localStorage.setItem("mhJournalBookOrder", JSON.stringify(visit.bookOrder));
+      localStorage.setItem("mhJournalDay", String(visit.day || 0));
+      localStorage.setItem("mhJournalPin", pin);
+      /* the code rides with the visit (the code round,
+         2026-12-17): a fetched visit's code stands in this
+         device's keeping, so the Character Page can show it at
+         its top; a visit carrying no code yet clears the
+         keeping, so another visit's code is never shown for it */
+      if (visit.code) localStorage.setItem("mhJournalCode", String(visit.code));
+      else localStorage.removeItem("mhJournalCode");
+      /* the links ride with the visit too (the link round,
+         2026-12-17): a fetched visit's fellow travelers stand in
+         this device's keeping, so the character page shows them
+         in its link box and During the Visit can ask after them;
+         a visit carrying no links clears the keeping, so another
+         visit's fellows are never shown for it */
+      if (visit.links && visit.links.length !== undefined) localStorage.setItem("mhJournalLinks", JSON.stringify(visit.links));
+      else localStorage.removeItem("mhJournalLinks");
+    } catch (e) {
+      mhErrLog("writing the fetched visit into this device's keepings", e, "the fetched visit could not be written whole; the page said so plainly and did not open again on a half-written visit");
+      setFetchNote("Thy visit was fetched, but this device could not keep it whole. Nothing stands changed. Tell thy host.", "bad");
+      return;
+    }
+    fetchedVisit = null; fetchedPin = "";
+    fetchAsk.hidden = true;
+    setFetchNote("", "");
+    document.getElementById("fetchPin").value = "";
+    fetchBox.hidden = true;
+    /* the landing (the Admin's word, 2026-12-16): a Yes takes
+       the guest to the Character Page, with the fetched visit
+       standing in this device's keepings for the page to read —
+       not back to the menu. */
+    location.href = "journal-character.html";
+  });
+
+})();
+</script>
+  <!-- THE HELP TAB: the band-aid door to the help page, opening
+       it at this page's own part (the help round, 2026-12-13). -->
+  <a class="mh-help-tab" href="help.html?from=menu#menu" aria-label="help"><span class="mh-help-band"><span class="mh-help-onband">help</span></span></a>
+</body>
+</html>

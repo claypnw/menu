@@ -1,0 +1,2600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Character Page — The Hearth's Door</title>
+<style>
+  /* THE THEME ROUND (2026-12-13): the ground gains the Hearth
+     dress's worn glows, the heading takes the Scroll's
+     small-caps and letterspacing over a double gold rule,
+     panels take the hard offset shadow, buttons an inset
+     light and the same shadow, fields an inset depth.
+     Paint only — no layout, no wording changed. */
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  html{background:#171008}
+  body{
+    background:#e8c98c url("scroll-parchment.jpg") 0 0/100% auto repeat-y;color:#241a12;font-family:Arial,Helvetica,sans-serif;
+    margin:0 auto;padding:64px 12px 12px;
+    min-height:100vh;min-height:100dvh;
+  }
+  /* THE GROUND ROUND (the Admin's overall directions,
+     2026-12-16): the page stands on the Morning Scroll's
+     parchment sheet over the dark ground #171008, as wide
+     as the device allows; reading words in Arial, headings
+     in Georgia; the panels keep their dress and their light
+     words, and the words standing on the sheet itself take
+     dark ink so they read on the parchment. */
+  h1,h2,h3,h4,h5,h6{font-family:Georgia,'Times New Roman',serif}
+  .btn{font-family:Georgia,'Times New Roman',serif}
+  .note,.card,.pickblock{color:#f3e5c3}
+  /* The Back button (the Admin, 2026-12-13; made to float,
+     the Admin, 2026-12-14): the standing floating form, the
+     same as the help page's — fixed at the window's top-left,
+     traveling with the window as the page scrolls, so a guest
+     can always go back from any place on the page. Print drops
+     it. The body's top room (64px) clears it at rest. */
+  .menu-back{position:fixed;top:10px;left:10px;z-index:60;
+    display:inline-block;padding:8px 14px;color:#e8b64c;
+    background:rgba(24,15,9,.88);border:2px solid #8f8068;
+    border-radius:10px;font-family:Georgia,'Times New Roman',serif;
+    font-weight:700;font-size:11pt;text-decoration:none}
+  @media print{.menu-back{display:none}}
+  /* THE CODE CHIP (the code round, 2026-12-17; its color changed
+     the same day at the Admin's word): the character's code stands
+     at the window's top-right, traveling with the window as the
+     page scrolls, every time the page opens with that character
+     standing in it. Its dress is a light blue ground with dark
+     words — NOT the Back chip's dark dress, and not the forest
+     green below — so the guest sees it and remembers the code.
+     Print drops it, as it drops the Back chip. */
+  #codeChip{position:fixed;top:10px;right:10px;z-index:60;
+    padding:8px 14px;color:#1b2a3a;
+    background:#a9cdee;border:2px solid #4a7298;
+    border-radius:10px;font-family:Georgia,'Times New Roman',serif;
+    font-weight:700;font-size:11pt;cursor:pointer}
+  #codeChip[hidden]{display:none}
+  @media print{#codeChip{display:none}}
+  body>*{margin:0 0 12px}
+  body>*:last-child{margin-bottom:0}
+  h1{margin:0;text-align:center;font-size:32px;color:#241a12;letter-spacing:2px;font-variant:small-caps;border-bottom:3px double #6b5320;padding-bottom:8px}
+  .sub{text-align:center;font-size:16px;color:#5a4632;font-style:italic}
+  /* WORD-FIT BOXES (the Admin's word, 2026-12-16, after the menu
+     page's try stood good on his own screens): every box sizes to
+     its own words -- as wide as its words need, and no wider --
+     with 10px of space around the words, and each box centered on
+     the paper, so no box floats off the sheet at any screen width.
+     The dress stands as it stood; only the sizing changed. The
+     centering stands in its own rule after this one, so the
+     pages' own child-margin rules keep the up-and-down gaps
+     without pushing the boxes back to the left edge. */
+  /* The plain working buttons wear the settled dark-wood dress (the Admin's word, 2026-12-17): ground #542d1b, white bold words, 2px solid #2f1a12 edge, 9px corners, 11px by 18px padding, at least 50px tall. The word-fit sizing in this rule stands as it stood. */
+  .btn{
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    background:#542d1b;color:#fff;font-weight:700;text-decoration:none;
+    border:2px solid #2f1a12;border-radius:9px;
+    padding:11px 18px;font-size:20px;line-height:1.2;min-height:58px;width:fit-content;max-width:100%;
+    font-family:Georgia,'Times New Roman',serif;cursor:pointer;
+    box-shadow:inset 0 1px 0 rgba(255,233,176,.16),2px 3px 0 rgba(0,0,0,.35);
+  }
+  body .btn{margin-left:auto;margin-right:auto}
+  .btn.gold{background:#4a3418;border-color:#e8b34b;color:#ffe9b0}
+  /* THE STEP GREEN (the Admin's word, 2026-12-16): the button
+     that carries a screen's one important step stands in a muted
+     forest green, so the eye finds the thing to do. One shade
+     across the whole guest set: ground #2f5130, edge #7ca982,
+     words #f8f3e2. On this page it stands on "Save my visit at
+     the Hearth" — the save at the page's foot — and on the leave
+     ask's own road back to save. */
+  .btn.step{background:#2f5130;border-color:#7ca982;color:#f8f3e2}
+  /* THE LEAVE ASK (the Admin's word, 2026-12-16): the pop-up
+     that stops the road back to the menu when the character
+     stands made or changed and not yet saved at the Hearth.
+     A dim ground over the page, the ask in the page's own panel
+     dress at its center. */
+  #leaveAsk{position:fixed;inset:0;z-index:80;background:rgba(10,6,3,.72);
+    display:flex;align-items:center;justify-content:center;padding:16px}
+  #leaveAsk[hidden]{display:none}
+  .leavebox{
+    background:#241a12;border:2px solid #6b5320;border-radius:10px;
+    padding:16px;width:100%;max-width:520px;
+    box-shadow:3px 4px 0 rgba(0,0,0,.35);
+  }
+  .leavebox>*{margin:0 0 12px}
+  .leavebox>*:last-child{margin-bottom:0}
+  .leavewords{margin:0;font-size:18px;line-height:1.45;color:#f3e5c3}
+  .btn.quiet{font-size:17px;min-height:48px;color:#c9b18a}
+  .btn.back{font-size:18px;min-height:50px}
+  .note{
+    background:#241a12;border:2px solid #6b5320;border-radius:10px;
+    padding:12px 14px;font-size:16px;line-height:1.4;
+    box-shadow:3px 4px 0 rgba(0,0,0,.35);
+  }
+  .card{
+    background:#241a12;border:2px solid #6b5320;border-radius:10px;
+    padding:14px;width:100%;max-width:100%;margin:0 0 12px;
+    overflow:hidden;
+    box-shadow:3px 4px 0 rgba(0,0,0,.35);
+  }
+  .card:last-child{margin-bottom:0}
+  .card>*{margin:0 0 10px}
+  .card>*:last-child{margin-bottom:0}
+  .card h2{margin:0;font-size:23px;color:#e8b34b;font-weight:normal;font-variant:small-caps;letter-spacing:1px}
+  .cardrow{display:table;width:100%;border-spacing:0}
+  .wordscol{display:table-cell;vertical-align:top;padding-right:14px}
+  .wordscol>*{margin:0 0 10px}
+  .wordscol>*:last-child{margin-bottom:0}
+  .piccol{display:table-cell;width:200px;vertical-align:top}
+  .piccol>*{margin:0 0 10px}
+  .piccol>*:last-child{margin-bottom:0}
+  .frame{
+    border:2px solid #e8b34b;border-radius:8px;background:#171008;overflow:hidden;
+    box-shadow:3px 4px 0 rgba(0,0,0,.35);
+  }
+  .frame.empty{height:150px;display:flex;align-items:center;justify-content:center}
+  .frame img{width:100%;height:auto;max-height:280px;object-fit:contain;display:block;margin:0 auto}
+  .frame .none{color:#8a744e;font-style:italic;font-size:16px;padding:0 12px;text-align:center}
+  label{display:block;font-size:16px;color:#c9b18a;margin:0 0 4px}
+  input[type="text"],input[type="email"]{
+    width:100%;background:#171008;color:#f3e5c3;
+    border:2px solid #6b5320;border-radius:8px;
+    font-family:inherit;font-size:19px;padding:11px 12px;
+    box-shadow:inset 2px 2px 5px rgba(0,0,0,.55);
+  }
+  .booklabel{margin:0;font-size:19px;color:#e8b34b}
+  .bookfields>*{margin:0 0 10px}
+  .bookfields>*:last-child{margin-bottom:0}
+  .bookline{margin:0;font-size:15px;color:#c9b18a;font-style:italic}
+  .kept{margin:0;font-size:15px;color:#8a744e}
+  .kept.yes{color:#e8b34b}
+  .kept.bad{color:#e5484d}
+  .foot{margin:0;text-align:center;font-size:14px;color:#5a4632;font-style:italic}
+  .pickblock{
+    background:#241a12;border:2px solid #6b5320;border-radius:10px;
+    padding:14px;width:100%;max-width:100%;margin:0 0 12px;
+    box-shadow:3px 4px 0 rgba(0,0,0,.35);
+  }
+  .pickblock>*{margin:0 0 10px}
+  .pickblock>*:last-child{margin-bottom:0}
+  .pickq{margin:0;font-size:20px;color:#e8b34b;font-variant:small-caps;letter-spacing:.5px}
+  .picknote{margin:0;font-size:15px;color:#c9b18a;line-height:1.4}
+  /* the link box's field stood here while the codes were typed
+     in; the pick list (2026-12-17) took its place — the rows
+     below wear the field's dress */
+  .linkrow{
+    display:flex;align-items:center;gap:12px;
+    background:#171008;color:#f3e5c3;border:2px solid #6b5320;border-radius:8px;
+    padding:11px 12px;font-size:19px;line-height:1.4;margin:0 0 8px;
+    box-shadow:inset 2px 2px 5px rgba(0,0,0,.55);cursor:pointer;
+  }
+  .linkrow input[type="checkbox"]{width:26px;height:26px;flex:0 0 auto;accent-color:#2f5130;cursor:pointer}
+  .linkrow .linkwho{flex:1 1 auto}
+  /* THE ARRIVAL CALENDAR (the cross-device round, 2026-12-15): the
+     calendar in the Journal page's own dress, standing here so the
+     day you arrive can be set on this page too — one keeping
+     (mhJournalStart), two doors, as settled 2026-12-12. */
+  .jcal{
+    background:#171008;border:1px solid #6b5320;border-radius:8px;padding:8px;
+    margin:8px 0;max-width:302px;color:#efe3c2;
+    box-shadow:3px 4px 0 rgba(0,0,0,.35);
+  }
+  .jcal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+  .jcal-title{font-weight:bold;color:#e8b34b;font-size:16px;font-variant:small-caps;letter-spacing:.5px}
+  .jcal-nav{
+    background:#241a0c;color:#efe3c2;border:1px solid #6b5320;border-radius:6px;
+    padding:4px 11px;font-size:15px;font-family:Georgia,serif;cursor:pointer;
+  }
+  .jcal-week,.jcal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+  .jcal-week span{color:#c9b18a;font-size:12px;padding:2px 0}
+  .jcal-day{
+    background:transparent;color:#efe3c2;border:1px solid transparent;border-radius:6px;
+    padding:5px 0;font-size:14px;font-family:Georgia,serif;cursor:pointer;
+  }
+  .jcal-day.on{background:#e8b34b;color:#171008;font-weight:bold}
+  .jcal-day.past{color:#7d6c4a;background:transparent;font-weight:normal;cursor:default;opacity:.5}
+  .jcal-blank{display:block}
+</style>
+<style>
+/* THE HELP TAB (the standing drawing): the one Band-Aid mark of
+     help — tan plaster, brown edge, dotted, turned -20 degrees,
+     with the word help written on the bandage itself. The whole
+     bandage is the button: a tap anywhere on it opens help. */
+  .mh-help-tab{
+    position:fixed;right:0;top:36%;width:44px;z-index:45;
+    text-align:center;text-decoration:none;
+    font-family:Georgia,'Times New Roman',serif;
+  }
+  .mh-help-band{
+    display:block;position:relative;width:38px;height:18px;margin:0 auto;
+    border:2px solid #8a5a28;border-radius:9px;background-color:#d9a05f;
+    background-image:radial-gradient(circle at center,#b57e3e 1.3px,rgba(0,0,0,0) 1.5px);
+    background-size:8px 8px;background-position:center;
+    transform:rotate(-20deg);box-shadow:0 1px 3px rgba(0,0,0,.55);
+  }
+  .mh-help-onband{
+    display:block;position:absolute;left:50%;top:50%;
+    transform:translate(-50%,-52%);
+    font-size:10px;font-weight:bold;letter-spacing:.3px;line-height:1;
+    color:#4a2a0e;white-space:nowrap;
+  }
+  .backstory{border-top:2px solid #6b5320;margin-top:12px;padding-top:10px}
+  .backstory h3{color:#e8b34b;font-size:19px;margin:0 0 8px;font-variant:small-caps;letter-spacing:.5px}
+  .backstory p{font-size:16px;line-height:1.5;margin:0 0 10px}
+  .backstory .bqtitle{font-weight:bold;color:#e8b34b}
+  /* THE SEALED CHARGE (the quest-box round, 2026-12-19): the
+     special quest stands on this page in the same dress the
+     Before the Hearth page gives it — a parchment fieldset with
+     the legend "◆ A Sealed Charge from the Hearth" — its colors
+     read on this page's dark card. */
+  .backstory .quest-choice{border:1px solid #ad8b5a;border-radius:8px;background:rgba(255,244,210,.94);color:#29251d;margin:0 0 10px;padding:.4rem .6rem;min-width:0}
+  .backstory .quest-choice legend{font:700 1.12rem Georgia,serif;color:#264634;padding:0 .45rem}
+  .backstory .quest-choice h3{font:700 1.3rem/1.15 Georgia,serif;color:#264634;margin:.1rem 0 .25rem;font-variant:normal;letter-spacing:0}
+  .backstory .quest-choice p{color:#29251d}
+  .backstory .quest-choice .qvisit{color:#575044}
+  .backstory .quest-choice .qvisit strong{color:#29251d}
+  .backstory .quest-choice .qhintlist p{margin:0 0 6px}
+  .backstory .quest-choice .qhintlist p:last-child{margin-bottom:0}
+  .backstory ul{margin:0 0 4px;padding-left:20px;font-size:16px;line-height:1.45}
+  .backstory .bvoice{margin:0 0 10px}
+  .backstory .vnote{font-size:14px;line-height:1.45;margin:6px 0 0}
+  .backstory .bvoice audio{width:100%;margin-top:8px}
+  .backstory .bvoice button.voiceready{border-color:#c9a227;box-shadow:0 0 0 2px #c9a227 inset}
+  .importshow{border:1px solid #6b5320;border-radius:8px;padding:10px 12px;margin-top:12px}
+  .importshow p{margin:0 0 8px;font-size:16px;line-height:1.45}
+  .importshow .btn{margin-top:4px}
+</style>
+  <link rel="stylesheet" href="./shared/narration.css">
+</head>
+<body>
+  <a class="menu-back" id="backBtn" href="journal-menu.html">&larr; Back</a>
+  <!-- THE CODE CHIP (the code round, 2026-12-17): the character's
+       code, standing at the window's top-right whenever one stands
+       for the character in this device's keeping; the script below
+       fills it and hides it. It stands before the script because
+       the script takes hold of it as the page opens.
+       THE FIVE TAPS (the pick-list round, 2026-12-17): the box is
+       a button — five taps fast put the code back into the bucket
+       and pick at random again; the script's own words below tell
+       the whole of it. -->
+  <button type="button" id="codeChip" hidden></button>
+  <h1>The Character Page</h1>
+  <p class="sub">Tell it true — these are the names the story will know you by.</p>
+  <div data-hearth-player></div>
+
+  <div class="note">No lock stands upon this page. You may change it at any hour, right up until your visit ends. Only one version stands: change a thing, and the older one is gone. Your story takes your name and your picture as they stand when your visit ends. What you write here is kept on this device — and at the Hearth too, when you save it there with the button below, so it can be fetched on any device you open.</div>
+
+  <div class="pickblock" id="arriveCard">
+    <p class="pickq">The day you arrive</p>
+    <p class="picknote">The first day of thy visit — every other day takes its date from it. It can also be set on the Journal page; the two read one keeping. Thy visit is fetched on another device by thy PIN, set below.</p>
+    <button class="btn" id="arriveBtn" type="button">Tap to pick the date</button>
+    <div id="arriveCal"></div>
+    <p class="kept" id="arriveNote"></p>
+  </div>
+
+  <div class="pickblock" id="pinCard">
+    <p class="pickq">Thy PIN</p>
+    <p class="picknote">Four digits, of thy own choosing. Thy PIN is the key that fetches thy visit on another device — the Hearth&rsquo;s tablet, or any device of thine. No visit can be saved at the Hearth until a PIN stands, and no two visits share a PIN: if the PIN thou typest already stands taken, the page says so, and thou typest another. Keep it in memory. If it slips thy mind, thy host can look it up, or set thy visit under a new PIN of his naming.</p>
+    <input type="text" id="pinField" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="Four digits">
+    <button class="btn" id="pinSetBtn" type="button">Set my PIN</button>
+    <p class="kept" id="pinNote"></p>
+  </div>
+
+  <!-- THE ONE-CHARACTER ROUND (2026-12-16): this page holds ONE
+       character — the block below stands for that one character
+       alone. There is no second card and no road to add one. -->
+  <div id="cards"></div>
+  <div id="picks"></div>
+
+  <!-- THE IMPORT BLOCK (the import round, 2026-12-19; the
+       Admin's word the same day): a backstory made on the Before
+       the Hearth page comes in here as the file that page
+       downloads. The block stands after the character, before
+       the fellow travelers: the file fills the name, the road,
+       and the arrival day above, and the story itself stands on
+       the character card. The script's import section below
+       carries the checks. -->
+  <div class="pickblock" id="importBlock">
+    <p class="pickq">Thy backstory, made Before the Hearth</p>
+    <p class="picknote">The backstory comes first in the visit: it is made on the Before the Hearth page, before this page is filled in. It is not a requirement: a guest who makes none is the Mysterious Stranger, and the standing words on thy character below tell that tale until a backstory of thine own takes their place. If thou madest thy backstory there and downloaded thy character file, thou canst bring it in here. The page reads the file on this device alone &mdash; nothing is sent anywhere &mdash; checks it against the Hearth&rsquo;s own rules, and shows thee what stands in it before anything is brought in. A file that does not pass the checks brings nothing in, and the page says why in plain words. Thy name, where thou camest from, where thou art going, and the day you arrive take the file&rsquo;s values, and thy backstory stands on thy character below, to ride with thy visit when thou savest it at the Hearth.</p>
+    <input type="file" id="importFile" accept=".json,application/json" hidden>
+    <button class="btn" id="importBtn" type="button">Choose the character file</button>
+    <div id="importPreview"></div>
+    <p class="kept" id="importNote"></p>
+  </div>
+
+  <!-- THE LINK BOX (the link round, 2026-12-17): the Admin's
+       first draft of 2026-12-16 — at the bottom of the character
+       page, a box holds the travelers this character is linked
+       to. As first built the codes were typed in, one after the
+       other with a comma between them.
+       THE PICK LIST (the pick-list round, 2026-12-17, the
+       Admin's own better idea): no typing. The page lists the
+       people who have arrived and have not ended their story —
+       each by name, with their code beside the name — and the
+       guest checks the boxes of their fellows. If a new person
+       arrives later, the others come back to this page and
+       check that person in; that is the process. The typed box
+       is out. The PIN road stands untouched. -->
+  <div class="pickblock" id="linkBlock">
+    <p class="pickq">Thy fellow travelers</p>
+    <p class="picknote">Traveling with others? Here stand the travelers who have come to the Hearth and have not ended their story &mdash; each by name, with their code beside it. Check the boxes of thy fellows; there is no typing to do, for the Hearth keeps the codes. If a fellow comes later, open this page again and check them in then. Out on the road, During the Visit will ask who stood with thee at each stop, and thy story will tell it.</p>
+    <div id="linkList"></div>
+    <p class="kept" id="linkNote"></p>
+  </div>
+
+  <div class="pickblock" id="saveBlock">
+    <p class="pickq">Thy visit, kept at the Hearth</p>
+    <p class="picknote">When thy visit stands as thou wouldst keep it, save it at the Hearth. Then it can be fetched onto any device — thy own phone, or the Hearth&rsquo;s tablet — with thy PIN alone.</p>
+    <button class="btn step" id="saveVisitBtn" type="button">Save my visit at the Hearth</button>
+    <p class="kept" id="saveVisitNote"></p>
+  </div>
+
+  <p class="foot">Mogollon's Hearth — where the Rim touches the sky.</p>
+
+  <!-- THE LEAVE ASK (the Admin's word, 2026-12-16): stands hidden
+       until the Back road is tapped with the character made or
+       changed and not yet saved at the Hearth. Its words are the
+       Admin's own ask, in the Skyrim voice; its two buttons are
+       the way back to the page to save, and the way to leave
+       without saving — the guest's own choice, plainly worded.
+       It stands before the script because the script takes hold
+       of it as the page opens. -->
+  <div id="leaveAsk" hidden>
+    <div class="leavebox">
+      <p class="leavewords">Thy character is not saved. Scroll to the bottom of the page and tap &ldquo;Save my visit at the Hearth&rdquo; to save it.</p>
+      <button class="btn step" id="leaveStay" type="button">Go back and save it</button>
+      <button class="btn" id="leaveGo" type="button">Leave without saving</button>
+    </div>
+  </div>
+
+<script>
+(function(){
+  /* ---------- THE ERROR ROUTINE (Clay's standard, 2026-12-13) ----------
+     This routine stands in this program from the start, and every
+     road runs through it. Its aim: mitigate any abnormal end; an
+     abnormal end is the last resort only.
+     - GENERAL, NOT BUILT FOR ONE NAMED ERROR. Any error that occurs
+       goes into the routine and is worked there. A specific error may
+       also carry its own specific handling, with the general routine
+       standing behind it for everything else (the backstop below:
+       window "error" and "unhandledrejection" listeners that write
+       the fault in full through mhErrLog and let the page go on).
+     - WORKING THE ERROR COMES FIRST. When a try fails, the routine
+       looks at the error and tries to resolve it or mitigate it; it
+       does not blindly wait and try again. Waiting and trying again
+       is one tool, used only when the error calls for it (mhWaitsWorth
+       below: a network fault, a short outage). Before any wait, what
+       else may be wrong is checked: mhFetchRetry reads fresh on every
+       try, so a record made since the last try is picked up first.
+     - A RECORD THE PROGRAM EXPECTS THAT IS NOT THERE IS A HANDLED
+       ERROR, NEVER AN ABNORMAL END. It is written down in full
+       through mhErrLog, the program adjusts, and it goes on: a
+       damaged keeping is read as not standing (empty), and the next
+       save writes the keeping whole, as the page already does.
+     - ONLY AN ERROR THE ROUTINE CANNOT WORK PAST STOPS THE RUN, and
+       then only after the tries that error calls for, written up in
+       full before any end. Even a novel error has ALL its information
+       written to ONE named error place of the program's own before
+       any end: the device's own keeping under the localStorage key
+       "mhJournalErrors" — one shared error record for the Journal's
+       pages, each entry naming its page.
+     - THE ITIL STANDARDS STAND BEHIND THIS ROUTINE: where this
+       program's notes name how it works an error, the ITIL standards
+       are the standing behind the routine. */
+  var MH_PAGE = "journal-character.html";
+  var MH_ERR_KEY = "mhJournalErrors";
+  function mhErrLog(where, err, action) {
+    try {
+      var raw = null;
+      try { raw = window.localStorage.getItem(MH_ERR_KEY); } catch (e) { raw = null; }
+      var list = [];
+      if (raw) {
+        try { var p = JSON.parse(raw); if (p && p.length !== undefined) list = p; } catch (e) { list = []; }
+      }
+      list.push({
+        when: new Date().toISOString(), page: MH_PAGE, where: String(where || ""),
+        error: String(err && err.message ? err.message : err),
+        detail: String(err && err.stack ? err.stack : ""),
+        action: String(action || "")
+      });
+      if (list.length > 50) list = list.slice(list.length - 50);
+      try { window.localStorage.setItem(MH_ERR_KEY, JSON.stringify(list)); } catch (e) {}
+    } catch (e) {}
+  }
+  function mhOnFault(event) {
+    try {
+      mhErrLog("an error the page did not work",
+        (event && (event.error || event.reason || event.message)) || event,
+        "the fault was written down in full in the mhJournalErrors keeping and the page went on");
+    } catch (e) {}
+  }
+  try {
+    window.addEventListener("error", mhOnFault, false);
+    window.addEventListener("unhandledrejection", mhOnFault, false);
+  } catch (e) {}
+  /* Does this error call for waiting and trying again? Only the
+     wait-worthy kind — a network fault, a short outage — earns a
+     wait. Every other error is worked, or stands, without one. */
+  function mhWaitsWorth(err) {
+    var words = String(err && err.message ? err.message : err).toLowerCase();
+    return /failed to fetch|network|load failed|timed out|timeout/.test(words);
+  }
+  /* Fetch through the routine: on a rejected try, if the error is
+     wait-worthy and tries remain, wait (700ms, then 1600ms) and try
+     again — each try reads fresh — up to 3 tries in all. Otherwise
+     the rejection stands for the caller's own handling. */
+  function mhFetchRetry(url, opts) {
+    var waits = [700, 1600];
+    function attempt(tryNo) {
+      return fetch(url, opts).catch(function (err) {
+        if (tryNo < waits.length && mhWaitsWorth(err)) {
+          return new Promise(function (resolve) { setTimeout(resolve, waits[tryNo]); })
+            .then(function () { return attempt(tryNo + 1); });
+        }
+        throw err;
+      });
+    }
+    return attempt(0);
+  }
+
+  var KEY = "mhJournalCharacters";
+  /* THE ONE-CHARACTER ROUND (the Admin's order, 2026-12-16): this
+     page holds ONE character. If several people are coming, each
+     one makes a page of their own, under their own PIN; characters
+     are put together only where the story is made (During the
+     Visit) and when the book is made. A keeping made before this
+     round may still hold more than one character — the page then
+     shows and edits the FIRST character alone, and every other
+     character stands in the keeping exactly as it stood: nothing
+     is dropped, moved, or cleared from this page. */
+
+  function blank(){
+    return { name:"", byname:"", from:"", going:"", portrait:"",
+             book:false, govname:"", email:"",
+             sex:"female", ageGroup:"30-39",
+             voice:"Wary Drawbridge", narrator:"bryony",
+             backstory:"", backstoryQuest:null, backstoryPicks:[], extraQuests:[] };
+  }
+  function read(){
+    try{
+      var raw = localStorage.getItem(KEY);
+      if(!raw) return null;
+      var v = JSON.parse(raw);
+      if(!v || v.length === undefined) return null;
+      return v;
+    }catch(e){ mhErrLog("reading the character keeping", e, "the damaged keeping was read as not standing and the page went on; the next save writes the keeping whole"); return null; }
+  }
+  /* The save-state line on every card tells the true state at all
+     times (the Admin's settled wording, 2026-12-13): the saved line
+     with its check mark when the write-through keeping confirms the
+     save — the written keeping is read back and must stand as
+     written — and the red not-saved line the moment a save does not
+     stand. A failed write is also written in full to the error
+     place by the error routine; the red line is the guest-facing
+     half of that same fact. */
+  var saveOk = true;
+  var saveLines = [];
+  function markOneSaveLine(elm){
+    if(saveOk){
+      elm.textContent = "\u2713 This character information has been saved on the device";
+      elm.className = "kept yes";
+    } else {
+      elm.textContent = "This character information has not been saved on this device. There seems to be a problem.";
+      elm.className = "kept bad";
+    }
+  }
+  function markSaveLines(){
+    for(var i=0;i<saveLines.length;i++) markOneSaveLine(saveLines[i]);
+  }
+  function save(){
+    stampPicks();
+    var text = JSON.stringify(chars);
+    try{
+      localStorage.setItem(KEY, text);
+      if(localStorage.getItem(KEY) !== text){
+        throw new Error("the keeping did not read back as written");
+      }
+      saveOk = true;
+    }catch(e){ saveOk = false; mhErrLog("keeping the characters on this tablet", e, "the save could not be written and the page went on"); }
+    markSaveLines();
+  }
+
+  /* The picks kept with the character: who may see the story is
+     picked on this page, in the singular, for the one character.
+     The story's shape (storyShape: "together" | "each" | "single")
+     is NOT picked here — characters are put together only where
+     the story is made and when the book is made. A one-character
+     keeping reads "single"; a keeping made before this round
+     keeps the shape it already holds, untouched. The picks are
+     stamped on the FIRST character alone — the one this page
+     edits — because the Courier reads them off the first card of
+     the bundle, and because this page changes nothing that stands
+     on any other character. visibility "guests" | "private"
+     (private until the guest says otherwise). */
+  var partyShape = "";
+  var partyVis = "";
+  function stampPicks(){
+    if(!chars || !chars.length) return;
+    chars[0].storyShape = partyShape;
+    chars[0].visibility = partyVis;
+  }
+  function settleShape(){
+    if(chars.length <= 1){ partyShape = "single"; }
+    else if(partyShape !== "each" && partyShape !== "together"){ partyShape = "together"; }
+  }
+
+  /* The book person's mark: the mark stands where it stands, and
+     this page never moves it and never clears another character's
+     GOVMNT name or email (the one-character round, 2026-12-16:
+     this page drops nothing). A keeping with no mark gives it to
+     the first character — on a one-character page, that character
+     is the book person, and the Government name and email fields
+     stand open on the card. (The Admin's word, 2026-12-13: the
+     fields stand open on the book person's card — no button, no
+     expanding — and "The book is sent to this one" stands on that
+     card as a plain label.) */
+  function settleBook(){
+    var idx = -1, changed = false, i;
+    for(i=0;i<chars.length;i++){ if(chars[i].book){ idx = i; break; } }
+    if(idx === -1 && chars.length){ chars[0].book = true; changed = true; }
+    return changed;
+  }
+
+  /* THE MYSTERIOUS STRANGER (the Admin's corrected ruling,
+     2026-12-19): the backstory is first in the visit, and it is
+     NOT a requirement — no gate stands on this page, and the
+     build goes on as it always did for a guest who makes no
+     backstory. A guest with none is the Mysterious Stranger: the
+     standing words below stand where their backstory would
+     stand — on the card, in the keeping, and in the book (the
+     book-maker holds the same words for a character whose
+     keeping carries none). The settle below sets the words into
+     the keeping when no backstory stands, the same housekeeping
+     road as settleBook; a backstory brought in from Before the
+     Hearth takes their place, and the words stand again only
+     while no backstory stands. */
+  var DEFAULT_BACKSTORY = "Of this traveler\u2019s road before the Hearth, nothing is told. They came out of the wild as the Mysterious Stranger: no home named, no kin spoken of, no tale of the years behind them. The Hearth does not press them. What they were is theirs to keep \u2014 their story begins at the door.";
+  function backstoryIsDefault(c){
+    return !!c && c.backstory === DEFAULT_BACKSTORY;
+  }
+  function settleDefault(){
+    if(!chars.length) return false;
+    var c = chars[0];
+    if(c.backstory && String(c.backstory).replace(/^\s+|\s+$/g, "")) return false;
+    if(c.backstory === DEFAULT_BACKSTORY) return false;
+    c.backstory = DEFAULT_BACKSTORY;
+    return true;
+  }
+
+  var chars = read();
+  if(!chars || chars.length === 0){ chars = [blank()]; save(); }
+  for(var i=0;i<chars.length;i++){
+    var c = chars[i], b = blank();
+    for(var k in b){ if(c[k] === undefined) c[k] = b[k]; }
+  }
+
+  /* the picks, as they stand on the FIRST character — the one this
+     page edits — settled for this opening: visibility is private
+     until the guest says otherwise; the story shape stands as the
+     keeping holds it (see settleShape) */
+  if(chars.length){
+    if(chars[0].storyShape) partyShape = chars[0].storyShape;
+    if(chars[0].visibility) partyVis = chars[0].visibility;
+  }
+  if(partyVis !== "guests") partyVis = "private";
+  settleShape();
+  settleBook();
+  settleDefault();
+  save();
+
+  var cardsEl = document.getElementById("cards");
+  var picksEl = document.getElementById("picks");
+
+  function el(tag, cls, text){
+    var e = document.createElement(tag);
+    if(cls) e.className = cls;
+    if(text !== undefined) e.textContent = text;
+    return e;
+  }
+
+  function field(labelText, value, oninput, type){
+    var wrap = document.createElement("div");
+    var lab = el("label", null, labelText);
+    var inp = document.createElement("input");
+    inp.type = type || "text";
+    inp.value = value || "";
+    inp.addEventListener("input", function(){ oninput(inp.value); });
+    wrap.appendChild(lab);
+    wrap.appendChild(inp);
+    return wrap;
+  }
+
+  function render(){
+    var shapeBefore = partyShape;
+    settleShape();
+    if(partyShape !== shapeBefore) save();
+    if(settleBook()) save();
+    if(settleNarrator()) save();
+    saveLines = [];
+    cardsEl.innerHTML = "";
+    /* one card stands: the page's one character (the first
+       character of the keeping). Any character standing after
+       the first — a keeping made before this round — is not
+       shown here and is not touched here. */
+    if(chars.length) cardsEl.appendChild(buildCard(0));
+    renderPicks();
+  }
+
+  function pickBtn(label, standing, onpick){
+    var b = el("button", "btn" + (standing ? " gold" : ""),
+      (standing ? "\u2611 " : "\u2610 ") + label);
+    b.type = "button";
+    b.addEventListener("click", onpick);
+    return b;
+  }
+
+  function renderPicks(){
+    picksEl.innerHTML = "";
+
+    /* The story-shape pick does NOT stand on this page (the
+       one-character round, 2026-12-16): characters are put
+       together only where the story is made and when the book
+       is made. A one-character keeping's shape reads "single"
+       on its own (see settleShape), and an older keeping's
+       stored shape stands untouched. */
+
+    /* who may see thy story: the one character's pick, made here
+       at the start, in the singular */
+    var vb = el("div", "pickblock");
+    vb.id = "visBlock";
+    vb.appendChild(el("p", "pickq", "Who may see thy story?"));
+    vb.appendChild(el("p", "picknote",
+      "Other guests: those who stay at the Hearth may read thy story. " +
+      "Private: no other guest sees it \u2014 the story goes to thee alone."));
+    vb.appendChild(pickBtn("Other guests may see it",
+      partyVis === "guests",
+      function(){ partyVis = "guests"; save(); renderPicks(); }));
+    vb.appendChild(pickBtn("Keep it private",
+      partyVis === "private",
+      function(){ partyVis = "private"; save(); renderPicks(); }));
+    picksEl.appendChild(vb);
+  }
+
+  /* the backstory on the card (the import round, 2026-12-19):
+     the story as it was brought in, standing under the
+     character's own words — the story's paragraphs, the special
+     quest when one was taken up, and the Hearth's six picks.
+     It is shown, not edited: the story is made and changed on
+     the Before the Hearth page, and brought in again from
+     there. All guest words are set with textContent.
+     THE MYSTERIOUS STRANGER (the Admin's corrected ruling,
+     2026-12-19): while no backstory stands, the block carries
+     the standing words under their own heading — the character
+     is a mysterious stranger whose past is not told. */
+  /* Read this to me (the read-back round, 2026-12-19 — the
+     Admin's approved voices; the timing round, the same day —
+     the Admin's design): the backstory is read aloud by a
+     voice made for the character — a man's voice for a man, a
+     woman's voice for a woman, the voice's age by the character's
+     age group — made on Muggy's side and kept with the character
+     in the stories repository. The bring-in tap is the trigger:
+     at that same moment the page files a voice request with
+     the journal program, and this block starts grayed, with a
+     line saying the voice is being made; the page asks the
+     serve road every ten seconds, and when the reading is kept
+     the button takes its working color and the line clears.
+     A character whose voice was asked for by an earlier save
+     keeps the plain tap below. Every ask sends the mark of
+     this page's story, so a story changed since its voice was
+     made is answered in plain words and no older draft is
+     played as the guest's own. No device voice is used,
+     anywhere. The story the voice reads is the backstory and,
+     when the character carries a special quest taken up
+     Before the Hearth, the quest after it (the Admin's order,
+     2026-12-19) — voiceStoryOf below builds that form, and
+     the saved visit's own making follows the same form.
+     Every ask also names the voice the character's record
+     carries (the Admin's order, 2026-12-19): the reading
+     served must be in that very voice, so the voice that
+     reads the character here is the voice that read it
+     Before the Hearth — the carried reading itself, fetched
+     by the story's own mark, never a new making in another
+     voice. */
+//   function sha256hex(text){
+//     return crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(text))).then(function(buf){
+//       return Array.from(new Uint8Array(buf), function(b){ return ("0" + b.toString(16)).slice(-2); }).join("");
+//     });
+//   }
+  /* the story the voice reads for a character (the Admin's
+     order, 2026-12-19): the backstory, and — when the character
+     carries a special quest taken up Before the Hearth — the
+     quest after it, in the same form the Before the Hearth
+     page files it: "Special quest: <title>" and the quest's
+     own words. A character with no quest reads the backstory
+     alone, exactly as before. Every ask, mark, and request on
+     this page is made over this form, so the reading kept at
+     the Hearth is the reading this page asks for. */
+//   function voiceStoryOf(c){
+//     var s = String(c.backstory || "");
+//     var q = c.backstoryQuest;
+//     if(q && q.title && q.storyText) s += "\n\nSpecial quest: " + q.title + "\n" + q.storyText;
+//     return s;
+//   }
+  /* the story whose voice the bring-in tap asked for, and its
+     place; set by applyImport before the card is drawn again */
+//   var voiceMakingStory = null;
+//   var voiceMakingIndex = -1;
+//   var voiceTimers = {};
+//   function voiceBlock(c, idx){
+//     var wrap = el("div", "bvoice");
+//     var btn = el("button", null, "Read this to me");
+//     btn.type = "button";
+//     var note = el("p", "vnote", "");
+//     var player = null;
+//     var blobUrl = "";
+//     var mode = (voiceMakingStory !== null && idx === voiceMakingIndex &&
+//                 voiceStoryOf(c) === voiceMakingStory) ? "making" : "ask";
+//     function playBlob(){
+//       if(!player){ player = document.createElement("audio"); player.controls = true; wrap.appendChild(player); }
+//       player.src = blobUrl;
+//       note.textContent = "";
+//       player.play();
+//     }
+//     function askNow(){
+//       var key = visitKey();
+//       var code = loadCode();
+//       if(key.missing || !code){
+//         note.textContent = "Save thy visit at the Hearth first \u2014 thy voice is made from the story as it is saved there.";
+//         return;
+//       }
+//       note.textContent = "Asking the Hearth for thy voice\u2026";
+//       sha256hex(voiceStoryOf(c)).then(function(hash){
+//         return fetch(JOURNAL_SEND_ROAD, { method: "POST", headers: { "Content-Type": "application/json" },
+//           body: JSON.stringify({ voice: true, pin: key.pin, code: seenOf(code), index: idx, hash: hash, sex: c.sex, ageGroup: c.ageGroup, voiceName: c.voice }) });
+//       }).then(function(r){
+//         var ct = r.headers.get("Content-Type") || "";
+//         if(r.ok && ct.indexOf("audio") === 0){
+//           return r.blob().then(function(b){
+//             if(!player){ player = document.createElement("audio"); player.controls = true; wrap.appendChild(player); }
+//             player.src = URL.createObjectURL(b);
+//             note.textContent = "";
+//             player.play();
+//           });
+//         }
+//         return r.json().then(function(j){
+//           if(r.status === 404) note.textContent = "Thy voice is not made yet. The ask for it goes out at the bring-in, and for a story set here, when the visit is saved \u2014 and the making takes a little while. Try again soon.";
+//           else if(r.status === 409) note.textContent = "Thy voice reads the story as it is saved at the Hearth. Save thy visit, and a new voice will be made for the story as it now reads.";
+//           else note.textContent = (j && j.error) || "Thy voice could not be asked for. Try again in a little while.";
+//         }, function(){ note.textContent = "Thy voice could not be asked for. Try again in a little while."; });
+//       }).catch(function(e){
+//         mhErrLog("asking for the character's voice", e, "the ask was answered in plain words on the page and the page went on");
+//         note.textContent = "Thy voice could not be asked for \u2014 the road did not answer. Try again in a little while.";
+//       });
+//     }
+//     btn.addEventListener("click", function(){
+//       if(mode === "ready"){ playBlob(); return; }
+//       if(mode === "ask"){ askNow(); }
+//     });
+//     if(mode === "making"){
+//       btn.disabled = true;
+//       note.textContent = "Thy voice is being made \u2014 this button will light when the reading is ready.";
+//       if(voiceTimers[idx]){ clearInterval(voiceTimers[idx]); voiceTimers[idx] = null; }
+//       var tries = 0;
+//       var poll = function(){
+//         if(mode !== "making") return;
+//         tries++;
+//         sha256hex(voiceStoryOf(c)).then(function(hash){
+//           var key = visitKey();
+//           var code = loadCode();
+//           var body;
+//           if(!key.missing && key.pin && code){
+//             body = { voice: true, pin: key.pin, code: seenOf(code), index: idx, hash: hash, sex: c.sex, ageGroup: c.ageGroup, voiceName: c.voice };
+//           } else {
+//             var ar = "";
+//             try { ar = localStorage.getItem(START_KEY) || ""; } catch(e){ ar = ""; }
+//             body = { voice: true, name: c.name, arrival: ar, hash: hash, sex: c.sex, ageGroup: c.ageGroup, voiceName: c.voice };
+//           }
+//           return fetch(JOURNAL_SEND_ROAD, { method: "POST", headers: { "Content-Type": "application/json" },
+//             body: JSON.stringify(body) });
+//         }).then(function(r){
+//           if(mode !== "making") return;
+//           var ct = r.headers.get("Content-Type") || "";
+//           if(r.ok && ct.indexOf("audio") === 0){
+//             return r.blob().then(function(b){
+//               if(mode !== "making") return;
+//               blobUrl = URL.createObjectURL(b);
+//               mode = "ready";
+//               if(voiceTimers[idx]){ clearInterval(voiceTimers[idx]); voiceTimers[idx] = null; }
+//               if(voiceMakingStory === voiceStoryOf(c)){ voiceMakingStory = null; voiceMakingIndex = -1; }
+//               btn.disabled = false;
+//               btn.classList.add("voiceready");
+//               note.textContent = "Thy voice is ready \u2014 tap to hear thy story.";
+//             });
+//           }
+//           if(r.status === 409){
+//             mode = "ask";
+//             if(voiceTimers[idx]){ clearInterval(voiceTimers[idx]); voiceTimers[idx] = null; }
+//             btn.disabled = false;
+//             note.textContent = "Thy voice reads the story as it is saved at the Hearth. Save thy visit, and a new voice will be made for the story as it now reads.";
+//             return;
+//           }
+//           if(tries >= 90){
+//             mode = "ask";
+//             if(voiceTimers[idx]){ clearInterval(voiceTimers[idx]); voiceTimers[idx] = null; }
+//             btn.disabled = false;
+//             note.textContent = "Thy voice is taking longer than is usual, and it is still being made. Tap the button in a little while, and it will ask again.";
+//           }
+//         }).catch(function(){
+//           if(tries >= 90 && mode === "making"){
+//             mode = "ask";
+//             if(voiceTimers[idx]){ clearInterval(voiceTimers[idx]); voiceTimers[idx] = null; }
+//             btn.disabled = false;
+//             note.textContent = "Thy voice could not be asked for \u2014 the road did not answer. Tap the button to ask again.";
+//           }
+//         });
+//       };
+//       poll();
+//       voiceTimers[idx] = setInterval(poll, 10000);
+//     }
+//     wrap.appendChild(btn);
+//     wrap.appendChild(note);
+//     return wrap;
+//   }
+// 
+  /* THE QUEST BOX ON THIS PAGE (the Admin's order, 2026-12-19):
+     the whole quest box moves forward into the character build.
+     Whenever the character standing on the page carries a
+     special quest, the box stands here at every opening of the
+     page — the quest's title and its story, in the
+     sealed-charge dress the Before the Hearth page uses — so
+     a guest with a question about their quest can always come
+     back to this page and see it. A character with no quest
+     shows no box. (The "For your visit" line the box once
+     carried is off the box since 2026-12-20, at the Admin's
+     ruling: its directions are the last hint now.)
+     THE HINT RESET (the Admin's word, the same day): the Hint
+     button stands with the box, working on the hints the
+     character file carries, one hint per press, in order. Every
+     opening of this page starts the hints again at NO hint
+     shown: the count of hints shown lives only in this box as
+     it is built, starts at none each time the box is built, and
+     is kept nowhere — not on the device, not anywhere else —
+     so the guest presses fresh each visit to the page. (Before
+     this round the same count likewise lived only in the box
+     as built and was kept nowhere; the rule now stands written
+     here and in the standing rules.) */
+  function questBox(c){
+    return questBoxFor(c.backstoryQuest, null);
+  }
+  /* QUESTS TWO THROUGH FIVE (the Admin's rulings, 2026-12-20):
+     a character may hold five quests in all. The backstory
+     quest is the first and cannot be taken out. Each added
+     quest carries a HOLD — the guest picks the hold from the
+     holds the places record truly holds, and the quest is
+     drawn from the record's stops in that hold, built under
+     the eleven quest rules with five hints in the same form,
+     the last hint naming the stop. One quest per place per
+     character. An added quest can be taken back out. The pool
+     below was built from the places record (stop-points.json)
+     on 2026-12-20: each entry's words are that stop's own
+     record words, and no place is named before the last hint. */
+  var QUEST_HOLDS = ["Payson with Star Valley","Pine and Strawberry","Prescott","Prescott Valley","Show Low","Pinetop and Lakeside","Sedona","Cottonwood","Camp Verde"];
+  var EXTRA_QUEST_POOL = [{"id": "quest-a01", "hold": "Payson with Star Valley", "locationRef": "A01", "title": "A Charge in Payson", "storyText": "Muggy weighted the traveler's map with mugs and pointed toward the Payson with Star Valley country. “In Payson is a place of which the record says: It stands across from the fairgrounds and is much loved by the town' Go and see it with your own eyes. Take nothing away — a picture, a sketch, or a few honest lines will serve. Write what the place is, and what stands nearest it, so the next traveler can find it too.”", "hints": ["The place is in Payson, in the Payson with Star Valley country. It is a real place, and the Hearth's record holds it.", "It stands across from the fairgrounds and is much loved by the town'", "It stands across from the fairgrounds and is much loved by the town'", "Look on the Hearth's lists for the stop numbered A01. That is the place the charge means.", "Go to Event Center / Gila County Trail in Payson (stop A01). See it with your own eyes, take its picture or sketch it, and write what the place is and what stands nearest it. That is what you bring back — take nothing away, and leave the place as you found it."]}, {"id": "quest-a03", "hold": "Payson with Star Valley", "locationRef": "A03", "title": "A Charge in Payson", "storyText": "Muggy weighted the traveler's map with mugs and pointed toward the Payson with Star Valley country. “In Payson is a place of which the record says: This is a mountain bike park at Rim Country Middle School: a climbing line, jumps and downhill lines, a pump track, and a skills area with wooden features. Open in non-school hours — the park is closed when school is in Go and see it with your own eyes. Take nothing away — a picture, a sketch, or a few honest lines will serve. Write what the place is, and what stands nearest it, so the next traveler can find it too.”", "hints": ["The place is in Payson, in the Payson with Star Valley country. It is a real place, and the Hearth's record holds it.", "This is a mountain bike park at Rim Country Middle School: a climbing line, jumps and downhill lines, a pump track, and a skills area with wooden features.", "Open in non-school hours — the park is closed when school is in", "Look on the Hearth's lists for the stop numbered A03. That is the place the charge means.", "Go to Trek Trails Longhorn Bike Park in Payson (stop A03). See it with your own eyes, take its picture or sketch it, and write what the place is and what stands nearest it. That is what you bring back — take nothing away, and leave the place as you found it."]}, {"id": "quest-a04", "hold": "Payson with Star Valley", "locationRef": "A04", "title": "A Charge in Payson", "storyText": "Muggy weighted the traveler's map with mugs and pointed toward the Payson with Star Valley country. “In Payson is a place of which the record says: The trail stands in town, off Main Street, with trailhead posts on Webster Street and Pheasant Lane. Go and see it with your own eyes. Take nothing away — a picture, a sketch, or a few honest lines will serve. Write what the place is, and what stands nearest it, so the next traveler can find it too.”", "hints": ["The place is in Payson, in the Payson with Star Valley country. It is a real place, and the Hearth's record holds it.", "The trail stands in town, off Main Street, with trailhead posts on Webster Street and Pheasant Lane.", "The trail stands in town, off Main Street, with trailhead posts on Webster Street and Pheasant Lane.", "Look on the Hearth's lists for the stop numbered A04. That is the place the charge means.", "Go to American Gulch Trail in Payson (stop A04). See it with your own eyes, take its picture or sketch it, and write what the place is and what stands nearest it. That is what you bring back — take nothing away, and leave the place as you found it."]}, {"id": "quest-a06", "hold": "Payson with Star Valley", "locationRef": "A06", "title": "A Charge in Payson", "storyText": "Muggy weighted the traveler's map with mugs and pointed toward the Payson with Star Valley country. “In Payson is a place of which the record says: Wildflowers bloom in spring, and javelina are about. Go and see it with your own eyes. Take nothing away — a picture, a sketch, or a few honest lines will serve. Write what the place is, and what stands nearest it, so the next traveler can find it too.”", "hints": ["The place is in Payson, in the Payson with Star Valley country. It is a real place, and the Hearth's record holds it.", "Wildflowers bloom in spring, and javelina are about.", "Wildflowers bloom in spring, and javelina are about.", "Look on the Hearth's lists for the stop numbered A06. That is the place the charge means.", "Go to Boulders Loop Trail in Payson (stop A06). See it with your own eyes, take its picture or sketch it, and write what the place is and what stands nearest it. That is what you bring back — take nothing away, and leave the place as you found it."]}, {"id": "quest-g00002", "hold": "Payson with Star Valley", "locationRef": "G00002", "title": "A Charge in Payson", "storyText": "Muggy weighted the traveler's map with mugs and pointed toward the Payson with Star Valley country. “In Payson is a place of which the record says: The apothecary counter inside Payson’s great provisioning hall, up the north Beeline. Go and see it with your own eyes. Take nothing away — a picture, a sketch, or a few honest lines will serve. Write what the place is, and what stands nearest it, so the next traveler can find it too.”", "hints": ["The place is in Payson, in the Payson with Star Valley country. It is a real place, and the Hearth's record holds it.", "The apothecary counter inside Payson’s great provisioning hall, up the north Beeline.", "The apothecary counter inside Payson’s great provisioning hall, up the north Beeline.", "Look on the Hearth's lists for the stop numbered G00002. That is the place the charge means.", "Go to Walmart Pharmacy - Payson in Payson (stop G00002). See it with your own eyes, take its picture or sketch it, and write what the place is and what stands nearest it. That is what you bring back — take nothing away, and leave the place as you found it."]}, {"id": "quest-g00030", "hold": "Pine and Strawberry", "locationRef": "G00030", "title": "A Charge in Pine", "storyText": "Muggy weighted the traveler's map with mugs and pointed toward the Pine and Strawberry country. “In Pine is a place of which the record says: In a stoplight-free mountain town under the Rim, Old County Inn fires up its wood oven every day it is open for scratch-made wood-fired pizzas, with the sausage, bacon, pickles, and cocktail syrups all made in house. Go and see it with your own eyes. Take nothing away — a picture, a sketch, or a few honest lines will serve. Write what the place is, and what stands nearest it, so the next traveler can find it too.”", "hints": ["The place is in Pine, in the Pine and Strawberry country. It is a real place, and the Hearth's record holds it.", "In a stoplight-free mountain town under the Rim, Old County Inn fires up its wood oven every day it is open for scratch-made wood-fired pizzas, with the sausage, bacon, pickles, and cocktail syrups all made in house.", "In a stoplight-free mountain town under the Rim, Old County Inn fires up its wood oven every day it is open for scratch-made wood-fired pizzas, with the sausage, bacon, pickles, and cocktail syrups all made in house.", "Look on the Hearth's lists for the stop numbered G00030. That is the place the charge means.", "Go to Old County Inn in Pine (stop G00030). See it with your own eyes, take its picture or sketch it, and write what the place is and what stands nearest it. That is what you bring back — take nothing away, and leave the place as you found it."]}, {"id": "quest-g00041", "hold": "Pine and Strawberry", "locationRef": "G00041", "title": "A Charge in Strawberry", "storyText": "Muggy weighted the traveler's map with mugs and pointed toward the Pine and Strawberry country. “In Strawberry is a place of which the record says: A farm-fresh breakfast and lunch stand in Strawberry, serving chorizo breakfast burritos, baked French toast, lemon ricotta pancakes, and coffee cake in a relaxed farm setting with outdoor tables — and goats for neighbor Go and see it with your own eyes. Take nothing away — a picture, a sketch, or a few honest lines will serve. Write what the place is, and what stands nearest it, so the next traveler can find it too.”", "hints": ["The place is in Strawberry, in the Pine and Strawberry country. It is a real place, and the Hearth's record holds it.", "A farm-fresh breakfast and lunch stand in Strawberry, serving chorizo breakfast burritos, baked French toast, lemon ricotta pancakes, and coffee cake in a relaxed farm setting with outdoor tables — and goats for neighbor", "A farm-fresh breakfast and lunch stand in Strawberry, serving chorizo breakfast burritos, baked French toast, lemon ricotta pancakes, and coffee cake in a relaxed farm setting with outdoor tables — and goats for neighbor", "Look on the Hearth's lists for the stop numbered G00041. That is the place the charge means.", "Go to Fossil Creek Farm in Strawberry (stop G00041). See it with your own eyes, take its picture or sketch it, and write what the place is and what stands nearest it. That is what you bring back — take nothing away, and leave the place as you found it."]}, {"id": "quest-g00121", "hold": "Pine and Strawberry", "locationRef": "G00121", "title": "A Charge in Pine", "storyText": "Muggy weighted the traveler's map with mugs and pointed toward the Pine and Strawberry country. “In Pine is a place of which the record says: Inside Old Settlers Village, a charm-laden trove of retro clothing, turquoise jewelry, collectible antiques and funky junk — buy, sell and trade, as the old traders did. Go and see it with your own eyes. Take nothing away — a picture, a sketch, or a few honest lines will serve. Write what the place is, and what stands nearest it, so the next traveler can find it too.”", "hints": ["The place is in Pine, in the Pine and Strawberry country. It is a real place, and the Hearth's record holds it.", "Inside Old Settlers Village, a charm-laden trove of retro clothing, turquoise jewelry, collectible antiques and funky junk — buy, sell and trade, as the old traders did.", "Inside Old Settlers Village, a charm-laden trove of retro clothing, turquoise jewelry, collectible antiques and funky junk — buy, sell and trade, as the old traders did.", "Look on the Hearth's lists for the stop numbered G00121. That is the place the charge means.", "Go to Rim Country Charm in Pine (stop G00121). See it with your own eyes, take its picture or sketch it, and write what the place is and what stands nearest it. That is what you bring back — take nothing away, and leave the place as you found it."]}, {"id": "quest-g00123", "hold": "Pine and Strawberry", "locationRef": "G00123", "title": "A Charge in Pine", "storyText": "Muggy weighted the traveler's map with mugs and pointed toward the Pine and Strawberry country. “In Pine is a place of which the record says: The second Tymeless hall on the highway — many dealers of antiques, vintage and collectibles, rustic cabin decor, and a back patio of yard art. Go and see it with your own eyes. Take nothing away — a picture, a sketch, or a few honest lines will serve. Write what the place is, and what stands nearest it, so the next traveler can find it too.”", "hints": ["The place is in Pine, in the Pine and Strawberry country. It is a real place, and the Hearth's record holds it.", "The second Tymeless hall on the highway — many dealers of antiques, vintage and collectibles, rustic cabin decor, and a back patio of yard art.", "The second Tymeless hall on the highway — many dealers of antiques, vintage and collectibles, rustic cabin decor, and a back patio of yard art.", "Look on the Hearth's lists for the stop numbered G00123. That is the place the charge means.", "Go to Tymeless Antiques & Treasures Too in Pine (stop G00123). See it with your own eyes, take its picture or sketch it, and write what the place is and what stands nearest it. That is what you bring back — take nothing away, and leave the place as you found it."]}, {"id": "quest-g00124", "hold": "Pine and Strawberry", "locationRef": "G00124", "title": "A Charge in Pine", "storyText": "Muggy weighted the traveler's map with mugs and pointed toward the Pine and Strawberry country. “In Pine is a place of which the record says: A great log cabin stuffed with old and new — vintage furniture, collectibles, postcards, books and cabin accents, with something for everyone. Go and see it with your own eyes. Take nothing away — a picture, a sketch, or a few honest lines will serve. Write what the place is, and what stands nearest it, so the next traveler can find it too.”", "hints": ["The place is in Pine, in the Pine and Strawberry country. It is a real place, and the Hearth's record holds it.", "A great log cabin stuffed with old and new — vintage furniture, collectibles, postcards, books and cabin accents, with something for everyone.", "A great log cabin stuffed with old and new — vintage furniture, collectibles, postcards, books and cabin accents, with something for everyone.", "Look on the Hearth's lists for the stop numbered G00124. That is the place the charge means.", "Go to Moose Mountain Gifts & Antiques in Pine (stop G00124). See it with your own eyes, take its picture or sketch it, and write what the place is and what stands nearest it. That is what you bring back — take nothing away, and leave the place as you found it."]}, {"id": "quest-g00020", "hold": "Prescott", "locationRef": "G00020", "title": "A Charge in Prescott", "storyText": "Muggy weighted the traveler's map with mugs and pointed toward the Prescott country. “In Prescott is a place of which the record says: The Prescott apothecaries - Walgreens' two Prescott stores, on Sheldon Street and Willow Creek Road. Go and see it with your own eyes. Take nothing away — a picture, a sketch, or a few honest lines will serve. Write what the place is, and what stands nearest it, so the next traveler can find it too.”", "hints": ["The place is in Prescott, in the Prescott country. It is a real place, and the Hearth's record holds it.", "The Prescott apothecaries - Walgreens' two Prescott stores, on Sheldon Street and Willow Creek Road.", "The Prescott apothecaries - Walgreens' two Prescott stores, on Sheldon Street and Willow Creek Road.", "Look on the Hearth's lists for the stop numbered G00020. That is the place the charge means.", "Go to Walgreens - Prescott (Prescott) in Prescott (stop G00020). See it with your own eyes, take its picture or sketch it, and write what the place is and what stands nearest it. That is what you bring back — take nothing away, and leave the place as you found it."]}, {"id": "quest-g00022", "hold": "Prescott", "locationRef": "G00022", "title": "A Charge in Prescott", "storyText": "Muggy weighted the traveler's map with mugs and pointed toward the Prescott country. “In Prescott is a place of which the record says: The Whipple Street apothecaries - Genoa's in-clinic pharmacy in Prescott. Go and see it with your own eyes. Take nothing away — a picture, a sketch, or a few honest lines will serve. Write what the place is, and what stands nearest it, so the next traveler can find it too.”", "hints": ["The place is in Prescott, in the Prescott country. It is a real place, and the Hearth's record holds it.", "The Whipple Street apothecaries - Genoa's in-clinic pharmacy in Prescott.", "The Whipple Street apothecaries - Genoa's in-clinic pharmacy in Prescott.", "Look on the Hearth's lists for the stop numbered G00022. That is the place the charge means.", "Go to Genoa Healthcare - Prescott in Prescott (stop G00022). See it with your own eyes, take its picture or sketch it, and write what the place is and what stands nearest it. That is what you bring back — take nothing away, and leave the place as you found it."]}, {"id": "quest-g00032", "hold": "Prescott", "locationRef": "G00032", "title": "A Charge in Prescott", "storyText": "Muggy weighted the traveler's map with mugs and pointed toward the Prescott country. “In Prescott is a place of which the record says: A downtown Prescott institution on Cortez Street, right across from Courthouse Square and Whiskey Row, serving sourdough-crust pizzas with fresh toppings — by the whole pie or by the slice. Go and see it with your own eyes. Take nothing away — a picture, a sketch, or a few honest lines will serve. Write what the place is, and what stands nearest it, so the next traveler can find it too.”", "hints": ["The place is in Prescott, in the Prescott country. It is a real place, and the Hearth's record holds it.", "A downtown Prescott institution on Cortez Street, right across from Courthouse Square and Whiskey Row, serving sourdough-crust pizzas with fresh toppings — by the whole pie or by the slice.", "A downtown Prescott institution on Cortez Street, right across from Courthouse Square and Whiskey Row, serving sourdough-crust pizzas with fresh toppings — by the whole pie or by the slice.", "Look on the Hearth's lists for the stop numbered G00032. That is the place the charge means.", "Go to Bill’s Pizza in Prescott (stop G00032). See it with your own eyes, take its picture or sketch it, and write what the place is and what stands nearest it. That is what you bring back — take nothing away, and leave the place as you found it."]}, {"id": "quest-g00049", "hold": "Prescott", "locationRef": "G00049", "title": "A Charge in Prescott", "storyText": "Muggy weighted the traveler's map with mugs and pointed toward the Prescott country. “In Prescott is a place of which the record says: The handsome modern inn — a steaming hot-springs pool and mountain views; even the monthly Altmer patrol beds down here, though none will admit to waving. Go and see it with your own eyes. Take nothing away — a picture, a sketch, or a few honest lines will serve. Write what the place is, and what stands nearest it, so the next traveler can find it too.”", "hints": ["The place is in Prescott, in the Prescott country. It is a real place, and the Hearth's record holds it.", "The handsome modern inn — a steaming hot-springs pool and mountain views; even the monthly Altmer patrol beds down here, though none will admit to waving.", "The handsome modern inn — a steaming hot-springs pool and mountain views; even the monthly Altmer patrol beds down here, though none will admit to waving.", "Look on the Hearth's lists for the stop numbered G00049. That is the place the charge means.", "Go to Hampton Inn in Prescott (stop G00049). See it with your own eyes, take its picture or sketch it, and write what the place is and what stands nearest it. That is what you bring back — take nothing away, and leave the place as you found it."]}, {"id": "quest-g00050", "hold": "Prescott", "locationRef": "G00050", "title": "A Charge in Prescott", "storyText": "Muggy weighted the traveler's map with mugs and pointed toward the Prescott country. “In Prescott is a place of which the record says: The grand resort — dragon-fountain halls and red-rock views; for when the quest deserves a feast of a stay. Go and see it with your own eyes. Take nothing away — a picture, a sketch, or a few honest lines will serve. Write what the place is, and what stands nearest it, so the next traveler can find it too.”", "hints": ["The place is in Prescott, in the Prescott country. It is a real place, and the Hearth's record holds it.", "The grand resort — dragon-fountain halls and red-rock views; for when the quest deserves a feast of a stay.", "The grand resort — dragon-fountain halls and red-rock views; for when the quest deserves a feast of a stay.", "Look on the Hearth's lists for the stop numbered G00050. That is the place the charge means.", "Go to Hilton (Prescott) in Prescott (stop G00050). See it with your own eyes, take its picture or sketch it, and write what the place is and what stands nearest it. That is what you bring back — take nothing away, and leave the place as you found it."]}, {"id": "quest-g00280", "hold": "Prescott Valley", "locationRef": "G00280", "title": "A Charge in Prescott Valley", "storyText": "Muggy weighted the traveler's map with mugs and pointed toward the Prescott Valley country. “In Prescott Valley is a place of which the record says: The full-service tooth hall of Glassford Hill Road - family dentistry in Prescott Valley. Go and see it with your own eyes. Take nothing away — a picture, a sketch, or a few honest lines will serve. Write what the place is, and what stands nearest it, so the next traveler can find it too.”", "hints": ["The place is in Prescott Valley, in the Prescott Valley country. It is a real place, and the Hearth's record holds it.", "The full-service tooth hall of Glassford Hill Road - family dentistry in Prescott Valley.", "The full-service tooth hall of Glassford Hill Road - family dentistry in Prescott Valley.", "Look on the Hearth's lists for the stop numbered G00280. That is the place the charge means.", "Go to Prescott Valley Dental Group in Prescott Valley (stop G00280). See it with your own eyes, take its picture or sketch it, and write what the place is and what stands nearest it. That is what you bring back — take nothing away, and leave the place as you found it."]}, {"id": "quest-g00282", "hold": "Prescott Valley", "locationRef": "G00282", "title": "A Charge in Prescott Valley", "storyText": "Muggy weighted the traveler's map with mugs and pointed toward the Prescott Valley country. “In Prescott Valley is a place of which the record says: The family tooth hall of Florentine Road - two Larson brothers keep it in Prescott Valley. Go and see it with your own eyes. Take nothing away — a picture, a sketch, or a few honest lines will serve. Write what the place is, and what stands nearest it, so the next traveler can find it too.”", "hints": ["The place is in Prescott Valley, in the Prescott Valley country. It is a real place, and the Hearth's record holds it.", "The family tooth hall of Florentine Road - two Larson brothers keep it in Prescott Valley.", "The family tooth hall of Florentine Road - two Larson brothers keep it in Prescott Valley.", "Look on the Hearth's lists for the stop numbered G00282. That is the place the charge means.", "Go to Larson Dental in Prescott Valley (stop G00282). See it with your own eyes, take its picture or sketch it, and write what the place is and what stands nearest it. That is what you bring back — take nothing away, and leave the place as you found it."]}, {"id": "quest-g00283", "hold": "Prescott Valley", "locationRef": "G00283", "title": "A Charge in Prescott Valley", "storyText": "Muggy weighted the traveler's map with mugs and pointed toward the Prescott Valley country. “In Prescott Valley is a place of which the record says: The tooth hall of Florentine Road in Prescott Valley - Dr. Go and see it with your own eyes. Take nothing away — a picture, a sketch, or a few honest lines will serve. Write what the place is, and what stands nearest it, so the next traveler can find it too.”", "hints": ["The place is in Prescott Valley, in the Prescott Valley country. It is a real place, and the Hearth's record holds it.", "The tooth hall of Florentine Road in Prescott Valley - Dr.", "The tooth hall of Florentine Road in Prescott Valley - Dr.", "Look on the Hearth's lists for the stop numbered G00283. That is the place the charge means.", "Go to PV Dentistry in Prescott Valley (stop G00283). See it with your own eyes, take its picture or sketch it, and write what the place is and what stands nearest it. That is what you bring back — take nothing away, and leave the place as you found it."]}, {"id": "quest-g00284", "hold": "Prescott Valley", "locationRef": "G00284", "title": "A Charge in Prescott Valley", "storyText": "Muggy weighted the traveler's map with mugs and pointed toward the Prescott Valley country. “In Prescott Valley is a place of which the record says: The jaw and face surgeons of Florentine Road - oral surgery for the Prescott holds. Go and see it with your own eyes. Take nothing away — a picture, a sketch, or a few honest lines will serve. Write what the place is, and what stands nearest it, so the next traveler can find it too.”", "hints": ["The place is in Prescott Valley, in the Prescott Valley country. It is a real place, and the Hearth's record holds it.", "The jaw and face surgeons of Florentine Road - oral surgery for the Prescott holds.", "The jaw and face surgeons of Florentine Road - oral surgery for the Prescott holds.", "Look on the Hearth's lists for the stop numbered G00284. That is the place the charge means.", "Go to Yavapai Oral & Facial Surgery in Prescott Valley (stop G00284). See it with your own eyes, take its picture or sketch it, and write what the place is and what stands nearest it. That is what you bring back — take nothing away, and leave the place as you found it."]}, {"id": "quest-g00285", "hold": "Prescott Valley", "locationRef": "G00285", "title": "A Charge in Prescott Valley", "storyText": "Muggy weighted the traveler's map with mugs and pointed toward the Prescott Valley country. “In Prescott Valley is a place of which the record says: The family tooth hall of Pav Way in Prescott Valley - Dr. Go and see it with your own eyes. Take nothing away — a picture, a sketch, or a few honest lines will serve. Write what the place is, and what stands nearest it, so the next traveler can find it too.”", "hints": ["The place is in Prescott Valley, in the Prescott Valley country. It is a real place, and the Hearth's record holds it.", "The family tooth hall of Pav Way in Prescott Valley - Dr.", "The family tooth hall of Pav Way in Prescott Valley - Dr.", "Look on the Hearth's lists for the stop numbered G00285. That is the place the charge means.", "Go to Bradshaw Family Dental in Prescott Valley (stop G00285). See it with your own eyes, take its picture or sketch it, and write what the place is and what stands nearest it. That is what you bring back — take nothing away, and leave the place as you found it."]}, {"id": "quest-g00015", "hold": "Show Low", "locationRef": "G00015", "title": "A Charge in Show Low", "storyText": "Muggy weighted the traveler's map with mugs and pointed toward the Show Low country. “In Show Low is a place of which the record says: The apothecaries of Deuce of Clubs - Show Low's own CVS, standing alone among the pines. Go and see it with your own eyes. Take nothing away — a picture, a sketch, or a few honest lines will serve. Write what the place is, and what stands nearest it, so the next traveler can find it too.”", "hints": ["The place is in Show Low, in the Show Low country. It is a real place, and the Hearth's record holds it.", "The apothecaries of Deuce of Clubs - Show Low's own CVS, standing alone among the pines.", "The apothecaries of Deuce of Clubs - Show Low's own CVS, standing alone among the pines.", "Look on the Hearth's lists for the stop numbered G00015. That is the place the charge means.", "Go to CVS Pharmacy - Show Low in Show Low (stop G00015). See it with your own eyes, take its picture or sketch it, and write what the place is and what stands nearest it. That is what you bring back — take nothing away, and leave the place as you found it."]}, {"id": "quest-g00016", "hold": "Show Low", "locationRef": "G00016", "title": "A Charge in Show Low", "storyText": "Muggy weighted the traveler's map with mugs and pointed toward the Show Low country. “In Show Low is a place of which the record says: The apothecaries of White Mountain Road - Show Low's Walgreens, for prescriptions and daily needs. Go and see it with your own eyes. Take nothing away — a picture, a sketch, or a few honest lines will serve. Write what the place is, and what stands nearest it, so the next traveler can find it too.”", "hints": ["The place is in Show Low, in the Show Low country. It is a real place, and the Hearth's record holds it.", "The apothecaries of White Mountain Road - Show Low's Walgreens, for prescriptions and daily needs.", "The apothecaries of White Mountain Road - Show Low's Walgreens, for prescriptions and daily needs.", "Look on the Hearth's lists for the stop numbered G00016. That is the place the charge means.", "Go to Walgreens - Show Low in Show Low (stop G00016). See it with your own eyes, take its picture or sketch it, and write what the place is and what stands nearest it. That is what you bring back — take nothing away, and leave the place as you found it."]}, {"id": "quest-g00017", "hold": "Show Low", "locationRef": "G00017", "title": "A Charge in Show Low", "storyText": "Muggy weighted the traveler's map with mugs and pointed toward the Show Low country. “In Show Low is a place of which the record says: The apothecaries inside Show Low's Safeway - prescriptions and vaccines on Deuce of Clubs. Go and see it with your own eyes. Take nothing away — a picture, a sketch, or a few honest lines will serve. Write what the place is, and what stands nearest it, so the next traveler can find it too.”", "hints": ["The place is in Show Low, in the Show Low country. It is a real place, and the Hearth's record holds it.", "The apothecaries inside Show Low's Safeway - prescriptions and vaccines on Deuce of Clubs.", "The apothecaries inside Show Low's Safeway - prescriptions and vaccines on Deuce of Clubs.", "Look on the Hearth's lists for the stop numbered G00017. That is the place the charge means.", "Go to Safeway Pharmacy - Show Low in Show Low (stop G00017). See it with your own eyes, take its picture or sketch it, and write what the place is and what stands nearest it. That is what you bring back — take nothing away, and leave the place as you found it."]}, {"id": "quest-g00019", "hold": "Show Low", "locationRef": "G00019", "title": "A Charge in Show Low", "storyText": "Muggy weighted the traveler's map with mugs and pointed toward the Show Low country. “In Show Low is a place of which the record says: The hospital's own apothecary - Summit Healthcare's retail pharmacy in Building A. Go and see it with your own eyes. Take nothing away — a picture, a sketch, or a few honest lines will serve. Write what the place is, and what stands nearest it, so the next traveler can find it too.”", "hints": ["The place is in Show Low, in the Show Low country. It is a real place, and the Hearth's record holds it.", "The hospital's own apothecary - Summit Healthcare's retail pharmacy in Building A.", "The hospital's own apothecary - Summit Healthcare's retail pharmacy in Building A.", "Look on the Hearth's lists for the stop numbered G00019. That is the place the charge means.", "Go to Summit Healthcare Pharmacy in Show Low (stop G00019). See it with your own eyes, take its picture or sketch it, and write what the place is and what stands nearest it. That is what you bring back — take nothing away, and leave the place as you found it."]}, {"id": "quest-g00031", "hold": "Show Low", "locationRef": "G00031", "title": "A Charge in Show Low", "storyText": "Muggy weighted the traveler's map with mugs and pointed toward the Show Low country. “In Show Low is a place of which the record says: An eclectic cafe-bakery with a full espresso bar, fruit smoothies, baked-from-scratch sweet treats, sandwiches, wraps, bountiful salads, and stacked-up burgers — as if a kindly alchemist had enchanted a diner. Go and see it with your own eyes. Take nothing away — a picture, a sketch, or a few honest lines will serve. Write what the place is, and what stands nearest it, so the next traveler can find it too.”", "hints": ["The place is in Show Low, in the Show Low country. It is a real place, and the Hearth's record holds it.", "An eclectic cafe-bakery with a full espresso bar, fruit smoothies, baked-from-scratch sweet treats, sandwiches, wraps, bountiful salads, and stacked-up burgers — as if a kindly alchemist had enchanted a diner.", "An eclectic cafe-bakery with a full espresso bar, fruit smoothies, baked-from-scratch sweet treats, sandwiches, wraps, bountiful salads, and stacked-up burgers — as if a kindly alchemist had enchanted a diner.", "Look on the Hearth's lists for the stop numbered G00031. That is the place the charge means.", "Go to Persnikkity’s Cafe in Show Low (stop G00031). See it with your own eyes, take its picture or sketch it, and write what the place is and what stands nearest it. That is what you bring back — take nothing away, and leave the place as you found it."]}, {"id": "quest-g00185", "hold": "Pinetop and Lakeside", "locationRef": "G00185", "title": "A Charge in Pinetop", "storyText": "Muggy weighted the traveler's map with mugs and pointed toward the Pinetop and Lakeside country. “In Pinetop is a place of which the record says: Hail, traveler — Pinetop's full-line charity thrift hall and donation center, with daily color-tag and senior, military, and student specials. Go and see it with your own eyes. Take nothing away — a picture, a sketch, or a few honest lines will serve. Write what the place is, and what stands nearest it, so the next traveler can find it too.”", "hints": ["The place is in Pinetop, in the Pinetop and Lakeside country. It is a real place, and the Hearth's record holds it.", "Hail, traveler — Pinetop's full-line charity thrift hall and donation center, with daily color-tag and senior, military, and student specials.", "Hail, traveler — Pinetop's full-line charity thrift hall and donation center, with daily color-tag and senior, military, and student specials.", "Look on the Hearth's lists for the stop numbered G00185. That is the place the charge means.", "Go to Goodwill of Central & Northern Arizona — White Mountain (Pinetop) in Pinetop (stop G00185). See it with your own eyes, take its picture or sketch it, and write what the place is and what stands nearest it. That is what you bring back — take nothing away, and leave the place as you found it."]}, {"id": "quest-g00187", "hold": "Pinetop and Lakeside", "locationRef": "G00187", "title": "A Charge in Pinetop", "storyText": "Muggy weighted the traveler's map with mugs and pointed toward the Pinetop and Lakeside country. “In Pinetop is a place of which the record says: In its own words, the premier furniture resale shop in Pinetop-Lakeside — new furniture alongside one-of-a-kind consignment pieces. Go and see it with your own eyes. Take nothing away — a picture, a sketch, or a few honest lines will serve. Write what the place is, and what stands nearest it, so the next traveler can find it too.”", "hints": ["The place is in Pinetop, in the Pinetop and Lakeside country. It is a real place, and the Hearth's record holds it.", "In its own words, the premier furniture resale shop in Pinetop-Lakeside — new furniture alongside one-of-a-kind consignment pieces.", "In its own words, the premier furniture resale shop in Pinetop-Lakeside — new furniture alongside one-of-a-kind consignment pieces.", "Look on the Hearth's lists for the stop numbered G00187. That is the place the charge means.", "Go to Pinetop Warehouse in Pinetop (stop G00187). See it with your own eyes, take its picture or sketch it, and write what the place is and what stands nearest it. That is what you bring back — take nothing away, and leave the place as you found it."]}, {"id": "quest-g00188", "hold": "Pinetop and Lakeside", "locationRef": "G00188", "title": "A Charge in Lakeside", "storyText": "Muggy weighted the traveler's map with mugs and pointed toward the Pinetop and Lakeside country. “In Lakeside is a place of which the record says: Every penny spent at the DOGhouse goes directly back to the Humane Society of the White Mountains — thrift in the old Hawkeye Feed Store. Go and see it with your own eyes. Take nothing away — a picture, a sketch, or a few honest lines will serve. Write what the place is, and what stands nearest it, so the next traveler can find it too.”", "hints": ["The place is in Lakeside, in the Pinetop and Lakeside country. It is a real place, and the Hearth's record holds it.", "Every penny spent at the DOGhouse goes directly back to the Humane Society of the White Mountains — thrift in the old Hawkeye Feed Store.", "Every penny spent at the DOGhouse goes directly back to the Humane Society of the White Mountains — thrift in the old Hawkeye Feed Store.", "Look on the Hearth's lists for the stop numbered G00188. That is the place the charge means.", "Go to The DOGhouse Thrift Shop in Lakeside (stop G00188). See it with your own eyes, take its picture or sketch it, and write what the place is and what stands nearest it. That is what you bring back — take nothing away, and leave the place as you found it."]}, {"id": "quest-g00189", "hold": "Pinetop and Lakeside", "locationRef": "G00189", "title": "A Charge in Lakeside", "storyText": "Muggy weighted the traveler's map with mugs and pointed toward the Pinetop and Lakeside country. “In Lakeside is a place of which the record says: A volunteer-run senior-center thrift shop — every purchase funds hot meals for seniors, the food bank, and senior activities. Go and see it with your own eyes. Take nothing away — a picture, a sketch, or a few honest lines will serve. Write what the place is, and what stands nearest it, so the next traveler can find it too.”", "hints": ["The place is in Lakeside, in the Pinetop and Lakeside country. It is a real place, and the Hearth's record holds it.", "A volunteer-run senior-center thrift shop — every purchase funds hot meals for seniors, the food bank, and senior activities.", "A volunteer-run senior-center thrift shop — every purchase funds hot meals for seniors, the food bank, and senior activities.", "Look on the Hearth's lists for the stop numbered G00189. That is the place the charge means.", "Go to Purple Door Thrift Store in Lakeside (stop G00189). See it with your own eyes, take its picture or sketch it, and write what the place is and what stands nearest it. That is what you bring back — take nothing away, and leave the place as you found it."]}, {"id": "quest-g00191", "hold": "Pinetop and Lakeside", "locationRef": "G00191", "title": "A Charge in Lakeside", "storyText": "Muggy weighted the traveler's map with mugs and pointed toward the Pinetop and Lakeside country. “In Lakeside is a place of which the record says: A charming treasure trove of art, antiques, vintage finds, and cabin décor — antique furniture, collectibles, crystal, and vintage clothing. Go and see it with your own eyes. Take nothing away — a picture, a sketch, or a few honest lines will serve. Write what the place is, and what stands nearest it, so the next traveler can find it too.”", "hints": ["The place is in Lakeside, in the Pinetop and Lakeside country. It is a real place, and the Hearth's record holds it.", "A charming treasure trove of art, antiques, vintage finds, and cabin décor — antique furniture, collectibles, crystal, and vintage clothing.", "A charming treasure trove of art, antiques, vintage finds, and cabin décor — antique furniture, collectibles, crystal, and vintage clothing.", "Look on the Hearth's lists for the stop numbered G00191. That is the place the charge means.", "Go to Suzy's Consignment Shop in Lakeside (stop G00191). See it with your own eyes, take its picture or sketch it, and write what the place is and what stands nearest it. That is what you bring back — take nothing away, and leave the place as you found it."]}, {"id": "quest-g00008", "hold": "Sedona", "locationRef": "G00008", "title": "A Charge in Sedona", "storyText": "Muggy weighted the traveler's map with mugs and pointed toward the Sedona country. “In Sedona is a place of which the record says: The apothecaries of Airport Road - Sedona's CVS, for prescriptions, flu draughts and daily needs. Go and see it with your own eyes. Take nothing away — a picture, a sketch, or a few honest lines will serve. Write what the place is, and what stands nearest it, so the next traveler can find it too.”", "hints": ["The place is in Sedona, in the Sedona country. It is a real place, and the Hearth's record holds it.", "The apothecaries of Airport Road - Sedona's CVS, for prescriptions, flu draughts and daily needs.", "The apothecaries of Airport Road - Sedona's CVS, for prescriptions, flu draughts and daily needs.", "Look on the Hearth's lists for the stop numbered G00008. That is the place the charge means.", "Go to CVS Pharmacy - Sedona in Sedona (stop G00008). See it with your own eyes, take its picture or sketch it, and write what the place is and what stands nearest it. That is what you bring back — take nothing away, and leave the place as you found it."]}, {"id": "quest-g00040", "hold": "Sedona", "locationRef": "G00040", "title": "A Charge in Sedona", "storyText": "Muggy weighted the traveler's map with mugs and pointed toward the Sedona country. “In Sedona is a place of which the record says: A family-owned Italian inn on Sedona’s west side, serving wood-fired pizzas, house-made pasta, fresh seafood, and rich desserts. Go and see it with your own eyes. Take nothing away — a picture, a sketch, or a few honest lines will serve. Write what the place is, and what stands nearest it, so the next traveler can find it too.”", "hints": ["The place is in Sedona, in the Sedona country. It is a real place, and the Hearth's record holds it.", "A family-owned Italian inn on Sedona’s west side, serving wood-fired pizzas, house-made pasta, fresh seafood, and rich desserts.", "A family-owned Italian inn on Sedona’s west side, serving wood-fired pizzas, house-made pasta, fresh seafood, and rich desserts.", "Look on the Hearth's lists for the stop numbered G00040. That is the place the charge means.", "Go to Gerardo’s Pizzeria in Sedona (stop G00040). See it with your own eyes, take its picture or sketch it, and write what the place is and what stands nearest it. That is what you bring back — take nothing away, and leave the place as you found it."]}, {"id": "quest-g00042", "hold": "Sedona", "locationRef": "G00042", "title": "A Charge in Sedona", "storyText": "Muggy weighted the traveler's map with mugs and pointed toward the Sedona country. “In Sedona is a place of which the record says: A tidy roadside inn — hot breakfast at dawn and a warm bed by dusk; the reliable rest on any road. Go and see it with your own eyes. Take nothing away — a picture, a sketch, or a few honest lines will serve. Write what the place is, and what stands nearest it, so the next traveler can find it too.”", "hints": ["The place is in Sedona, in the Sedona country. It is a real place, and the Hearth's record holds it.", "A tidy roadside inn — hot breakfast at dawn and a warm bed by dusk; the reliable rest on any road.", "A tidy roadside inn — hot breakfast at dawn and a warm bed by dusk; the reliable rest on any road.", "Look on the Hearth's lists for the stop numbered G00042. That is the place the charge means.", "Go to Holiday Inn Express in Sedona (stop G00042). See it with your own eyes, take its picture or sketch it, and write what the place is and what stands nearest it. That is what you bring back — take nothing away, and leave the place as you found it."]}, {"id": "quest-g00051", "hold": "Sedona", "locationRef": "G00051", "title": "A Charge in Sedona", "storyText": "Muggy weighted the traveler's map with mugs and pointed toward the Sedona country. “In Sedona is a place of which the record says: The canyon sanctuary — adobe casitas in red-rock Boynton Canyon, a destination spa, and a hundred guided adventures. Go and see it with your own eyes. Take nothing away — a picture, a sketch, or a few honest lines will serve. Write what the place is, and what stands nearest it, so the next traveler can find it too.”", "hints": ["The place is in Sedona, in the Sedona country. It is a real place, and the Hearth's record holds it.", "The canyon sanctuary — adobe casitas in red-rock Boynton Canyon, a destination spa, and a hundred guided adventures.", "The canyon sanctuary — adobe casitas in red-rock Boynton Canyon, a destination spa, and a hundred guided adventures.", "Look on the Hearth's lists for the stop numbered G00051. That is the place the charge means.", "Go to Enchantment Resort in Sedona (stop G00051). See it with your own eyes, take its picture or sketch it, and write what the place is and what stands nearest it. That is what you bring back — take nothing away, and leave the place as you found it."]}, {"id": "quest-g00052", "hold": "Sedona", "locationRef": "G00052", "title": "A Charge in Sedona", "storyText": "Muggy weighted the traveler's map with mugs and pointed toward the Sedona country. “In Sedona is a place of which the record says: The creekside dream — cottages on Oak Creek, lanterns at dusk, and dinners worth writing home about. Go and see it with your own eyes. Take nothing away — a picture, a sketch, or a few honest lines will serve. Write what the place is, and what stands nearest it, so the next traveler can find it too.”", "hints": ["The place is in Sedona, in the Sedona country. It is a real place, and the Hearth's record holds it.", "The creekside dream — cottages on Oak Creek, lanterns at dusk, and dinners worth writing home about.", "The creekside dream — cottages on Oak Creek, lanterns at dusk, and dinners worth writing home about.", "Look on the Hearth's lists for the stop numbered G00052. That is the place the charge means.", "Go to L'Auberge de Sedona in Sedona (stop G00052). See it with your own eyes, take its picture or sketch it, and write what the place is and what stands nearest it. That is what you bring back — take nothing away, and leave the place as you found it."]}, {"id": "quest-g00011", "hold": "Cottonwood", "locationRef": "G00011", "title": "A Charge in Cottonwood", "storyText": "Muggy weighted the traveler's map with mugs and pointed toward the Cottonwood country. “In Cottonwood is a place of which the record says: The apothecaries inside Cottonwood's Safeway - prescriptions and vaccines on East Cottonwood Street. Go and see it with your own eyes. Take nothing away — a picture, a sketch, or a few honest lines will serve. Write what the place is, and what stands nearest it, so the next traveler can find it too.”", "hints": ["The place is in Cottonwood, in the Cottonwood country. It is a real place, and the Hearth's record holds it.", "The apothecaries inside Cottonwood's Safeway - prescriptions and vaccines on East Cottonwood Street.", "The apothecaries inside Cottonwood's Safeway - prescriptions and vaccines on East Cottonwood Street.", "Look on the Hearth's lists for the stop numbered G00011. That is the place the charge means.", "Go to Safeway Pharmacy - Cottonwood in Cottonwood (stop G00011). See it with your own eyes, take its picture or sketch it, and write what the place is and what stands nearest it. That is what you bring back — take nothing away, and leave the place as you found it."]}, {"id": "quest-g00013", "hold": "Cottonwood", "locationRef": "G00013", "title": "A Charge in Cottonwood", "storyText": "Muggy weighted the traveler's map with mugs and pointed toward the Cottonwood country. “In Cottonwood is a place of which the record says: The hospital's own apothecaries - prescriptions for the whole valley, inside Verde Valley Medical Center. Go and see it with your own eyes. Take nothing away — a picture, a sketch, or a few honest lines will serve. Write what the place is, and what stands nearest it, so the next traveler can find it too.”", "hints": ["The place is in Cottonwood, in the Cottonwood country. It is a real place, and the Hearth's record holds it.", "The hospital's own apothecaries - prescriptions for the whole valley, inside Verde Valley Medical Center.", "The hospital's own apothecaries - prescriptions for the whole valley, inside Verde Valley Medical Center.", "Look on the Hearth's lists for the stop numbered G00013. That is the place the charge means.", "Go to VVMC Retail Pharmacy in Cottonwood (stop G00013). See it with your own eyes, take its picture or sketch it, and write what the place is and what stands nearest it. That is what you bring back — take nothing away, and leave the place as you found it."]}, {"id": "quest-g00014", "hold": "Cottonwood", "locationRef": "G00014", "title": "A Charge in Cottonwood", "storyText": "Muggy weighted the traveler's map with mugs and pointed toward the Cottonwood country. “In Cottonwood is a place of which the record says: The clinic apothecaries of Cottonwood Street - Genoa's in-clinic pharmacy for mind-healing care. Go and see it with your own eyes. Take nothing away — a picture, a sketch, or a few honest lines will serve. Write what the place is, and what stands nearest it, so the next traveler can find it too.”", "hints": ["The place is in Cottonwood, in the Cottonwood country. It is a real place, and the Hearth's record holds it.", "The clinic apothecaries of Cottonwood Street - Genoa's in-clinic pharmacy for mind-healing care.", "The clinic apothecaries of Cottonwood Street - Genoa's in-clinic pharmacy for mind-healing care.", "Look on the Hearth's lists for the stop numbered G00014. That is the place the charge means.", "Go to Genoa Healthcare - Cottonwood in Cottonwood (stop G00014). See it with your own eyes, take its picture or sketch it, and write what the place is and what stands nearest it. That is what you bring back — take nothing away, and leave the place as you found it."]}, {"id": "quest-g00214", "hold": "Cottonwood", "locationRef": "G00214", "title": "A Charge in Cottonwood", "storyText": "Muggy weighted the traveler's map with mugs and pointed toward the Cottonwood country. “In Cottonwood is a place of which the record says: A proper general-goods market with a deli and grill hiding inside it, on Main Street in Cottonwood — the kind of stop where a traveler can stock a picnic, grab drinks and necessities, and sit down to a sandwich made to o Go and see it with your own eyes. Take nothing away — a picture, a sketch, or a few honest lines will serve. Write what the place is, and what stands nearest it, so the next traveler can find it too.”", "hints": ["The place is in Cottonwood, in the Cottonwood country. It is a real place, and the Hearth's record holds it.", "A proper general-goods market with a deli and grill hiding inside it, on Main Street in Cottonwood — the kind of stop where a traveler can stock a picnic, grab drinks and necessities, and sit down to a sandwich made to o", "A proper general-goods market with a deli and grill hiding inside it, on Main Street in Cottonwood — the kind of stop where a traveler can stock a picnic, grab drinks and necessities, and sit down to a sandwich made to o", "Look on the Hearth's lists for the stop numbered G00214. That is the place the charge means.", "Go to Verde Lea Market Deli & Grill in Cottonwood (stop G00214). See it with your own eyes, take its picture or sketch it, and write what the place is and what stands nearest it. That is what you bring back — take nothing away, and leave the place as you found it."]}, {"id": "quest-g00258", "hold": "Cottonwood", "locationRef": "G00258", "title": "A Charge in Cottonwood", "storyText": "Muggy weighted the traveler's map with mugs and pointed toward the Cottonwood country. “In Cottonwood is a place of which the record says: The peak family's tooth-healers — Dr. Bryan Shanahan's hall at Suite C, where same-day crowns are shaped as if by spellcraft. Go and see it with your own eyes. Take nothing away — a picture, a sketch, or a few honest lines will serve. Write what the place is, and what stands nearest it, so the next traveler can find it too.”", "hints": ["The place is in Cottonwood, in the Cottonwood country. It is a real place, and the Hearth's record holds it.", "The peak family's tooth-healers — Dr.", "Bryan Shanahan's hall at Suite C, where same-day crowns are shaped as if by spellcraft.", "Look on the Hearth's lists for the stop numbered G00258. That is the place the charge means.", "Go to Peak Family Dental Care in Cottonwood (stop G00258). See it with your own eyes, take its picture or sketch it, and write what the place is and what stands nearest it. That is what you bring back — take nothing away, and leave the place as you found it."]}, {"id": "quest-g00006", "hold": "Camp Verde", "locationRef": "G00006", "title": "A Charge in Camp Verde", "storyText": "Muggy weighted the traveler's map with mugs and pointed toward the Camp Verde country. “In Camp Verde is a place of which the record says: The apothecaries of Finnie Flat Road - Camp Verde's CVS, for prescriptions, flu draughts and daily needs. Go and see it with your own eyes. Take nothing away — a picture, a sketch, or a few honest lines will serve. Write what the place is, and what stands nearest it, so the next traveler can find it too.”", "hints": ["The place is in Camp Verde, in the Camp Verde country. It is a real place, and the Hearth's record holds it.", "The apothecaries of Finnie Flat Road - Camp Verde's CVS, for prescriptions, flu draughts and daily needs.", "The apothecaries of Finnie Flat Road - Camp Verde's CVS, for prescriptions, flu draughts and daily needs.", "Look on the Hearth's lists for the stop numbered G00006. That is the place the charge means.", "Go to CVS Pharmacy - Camp Verde in Camp Verde (stop G00006). See it with your own eyes, take its picture or sketch it, and write what the place is and what stands nearest it. That is what you bring back — take nothing away, and leave the place as you found it."]}, {"id": "quest-g00007", "hold": "Camp Verde", "locationRef": "G00007", "title": "A Charge in Camp Verde", "storyText": "Muggy weighted the traveler's map with mugs and pointed toward the Camp Verde country. “In Camp Verde is a place of which the record says: The apothecaries of Finnie Flat Road - Camp Verde's Walgreens, for prescriptions, shots and daily needs. Go and see it with your own eyes. Take nothing away — a picture, a sketch, or a few honest lines will serve. Write what the place is, and what stands nearest it, so the next traveler can find it too.”", "hints": ["The place is in Camp Verde, in the Camp Verde country. It is a real place, and the Hearth's record holds it.", "The apothecaries of Finnie Flat Road - Camp Verde's Walgreens, for prescriptions, shots and daily needs.", "The apothecaries of Finnie Flat Road - Camp Verde's Walgreens, for prescriptions, shots and daily needs.", "Look on the Hearth's lists for the stop numbered G00007. That is the place the charge means.", "Go to Walgreens - Camp Verde in Camp Verde (stop G00007). See it with your own eyes, take its picture or sketch it, and write what the place is and what stands nearest it. That is what you bring back — take nothing away, and leave the place as you found it."]}, {"id": "quest-g00043", "hold": "Camp Verde", "locationRef": "G00043", "title": "A Charge in Camp Verde", "storyText": "Muggy weighted the traveler's map with mugs and pointed toward the Camp Verde country. “In Camp Verde is a place of which the record says: The cozy hearth — plump beds, hot breakfast, and a pool to soak road-weary feet. Go and see it with your own eyes. Take nothing away — a picture, a sketch, or a few honest lines will serve. Write what the place is, and what stands nearest it, so the next traveler can find it too.”", "hints": ["The place is in Camp Verde, in the Camp Verde country. It is a real place, and the Hearth's record holds it.", "The cozy hearth — plump beds, hot breakfast, and a pool to soak road-weary feet.", "The cozy hearth — plump beds, hot breakfast, and a pool to soak road-weary feet.", "Look on the Hearth's lists for the stop numbered G00043. That is the place the charge means.", "Go to Comfort Inn (Camp Verde) in Camp Verde (stop G00043). See it with your own eyes, take its picture or sketch it, and write what the place is and what stands nearest it. That is what you bring back — take nothing away, and leave the place as you found it."]}, {"id": "quest-g00044", "hold": "Camp Verde", "locationRef": "G00044", "title": "A Charge in Camp Verde", "storyText": "Muggy weighted the traveler's map with mugs and pointed toward the Camp Verde country. “In Camp Verde is a place of which the record says: The sunny motor inn — a clean bed, a fair price, and the road at thy door. Go and see it with your own eyes. Take nothing away — a picture, a sketch, or a few honest lines will serve. Write what the place is, and what stands nearest it, so the next traveler can find it too.”", "hints": ["The place is in Camp Verde, in the Camp Verde country. It is a real place, and the Hearth's record holds it.", "The sunny motor inn — a clean bed, a fair price, and the road at thy door.", "The sunny motor inn — a clean bed, a fair price, and the road at thy door.", "Look on the Hearth's lists for the stop numbered G00044. That is the place the charge means.", "Go to Days Inn (Camp Verde) in Camp Verde (stop G00044). See it with your own eyes, take its picture or sketch it, and write what the place is and what stands nearest it. That is what you bring back — take nothing away, and leave the place as you found it."]}, {"id": "quest-g00069", "hold": "Camp Verde", "locationRef": "G00069", "title": "A Charge in Camp Verde", "storyText": "Muggy weighted the traveler's map with mugs and pointed toward the Camp Verde country. “In Camp Verde is a place of which the record says: Verde Brewing Company is an independent craft brewery and gastropub tucked into an industrial park off the beaten track in Camp Verde, pouring twelve of its own brews — no magic required, just malt, hops, and patience. Go and see it with your own eyes. Take nothing away — a picture, a sketch, or a few honest lines will serve. Write what the place is, and what stands nearest it, so the next traveler can find it too.”", "hints": ["The place is in Camp Verde, in the Camp Verde country. It is a real place, and the Hearth's record holds it.", "Verde Brewing Company is an independent craft brewery and gastropub tucked into an industrial park off the beaten track in Camp Verde, pouring twelve of its own brews — no magic required, just malt, hops, and patience.", "Verde Brewing Company is an independent craft brewery and gastropub tucked into an industrial park off the beaten track in Camp Verde, pouring twelve of its own brews — no magic required, just malt, hops, and patience.", "Look on the Hearth's lists for the stop numbered G00069. That is the place the charge means.", "Go to Verde Brewing Company in Camp Verde (stop G00069). See it with your own eyes, take its picture or sketch it, and write what the place is and what stands nearest it. That is what you bring back — take nothing away, and leave the place as you found it."]}];
+  function questBoxFor(q, opts){
+    opts = opts || {};
+    var fs = el("fieldset", "quest-choice");
+    fs.appendChild(el("legend", null, "\u25C6 A Sealed Charge from the Hearth"));
+    fs.appendChild(el("h3", null, q.title));
+    fs.appendChild(el("p", null, q.storyText));
+    /* NO "FOR YOUR VISIT" LINE (the Admin's ruling, 2026-12-20):
+       the directions that line carried are the LAST HINT now,
+       whole — exactly where to go, what to do, what to bring
+       back, the stop named there and only there. The box shows
+       the charge's story and the Hint button, and no place is
+       named on the box. */
+    fs.appendChild(el("p", "qvisit", "The clues are fictional. Nothing is hidden at the stop."));
+    if(opts.hold){
+      fs.appendChild(el("p", null, "Hold: " + opts.hold + "."));
+    }
+    if(opts.onRemove){
+      var rmWrap = el("p", null);
+      var rmBtn = el("button", "btn", "Take this quest out");
+      rmBtn.type = "button";
+      rmBtn.addEventListener("click", opts.onRemove);
+      rmWrap.appendChild(rmBtn);
+      fs.appendChild(rmWrap);
+    }
+    if(q.hints && q.hints.length){
+      var questHints = q.hints.slice();
+      var hintShown = 0;
+      var btnWrap = el("p", null);
+      var hintBtn = el("button", "btn", "Hint");
+      hintBtn.type = "button";
+      var hintList = el("div", "qhintlist");
+      hintBtn.addEventListener("click", function(){
+        if(hintShown >= questHints.length) return;
+        hintList.appendChild(el("p", null, "Hint " + (hintShown + 1) + ": " + questHints[hintShown]));
+        hintShown++;
+        if(hintShown >= questHints.length){ hintBtn.textContent = "No more hints"; hintBtn.disabled = true; }
+      });
+      btnWrap.appendChild(hintBtn);
+      fs.appendChild(btnWrap);
+      fs.appendChild(hintList);
+    }
+    return fs;
+  }
+
+  var addQuestState = {};
+  function addQuestBlock(c){
+    var wrap = el("div", "backstory");
+    wrap.appendChild(el("h3", null, "Add a quest"));
+    wrap.appendChild(el("p", null, "Thou mayest hold five quests in all. Pick the hold the quest stands in, and the Hearth will offer one drawn from that hold's places."));
+    var sel = document.createElement("select");
+    QUEST_HOLDS.forEach(function(h){
+      var o = document.createElement("option"); o.value = h; o.textContent = h; sel.appendChild(o);
+    });
+    wrap.appendChild(sel);
+    var offerBtn = el("button", "btn", "Offer a quest +");
+    offerBtn.type = "button";
+    var offerHere = el("div", null);
+    wrap.appendChild(offerBtn);
+    wrap.appendChild(offerHere);
+    offerBtn.addEventListener("click", function(){
+      var hold = sel.value;
+      var held = {};
+      if(c.backstoryQuest && c.backstoryQuest.locationRef) held[c.backstoryQuest.locationRef] = true;
+      (c.extraQuests || []).forEach(function(q){ if(q.locationRef) held[q.locationRef] = true; });
+      var pool = EXTRA_QUEST_POOL.filter(function(q){ return q.hold === hold && !held[q.locationRef]; });
+      offerHere.innerHTML = "";
+      if(!pool.length){
+        offerHere.appendChild(el("p", null, "No quest is ready in that hold that thou dost not already hold."));
+        return;
+      }
+      var idx = addQuestState[hold] || 0;
+      var q = pool[idx % pool.length];
+      offerHere.appendChild(questBoxFor(q, { hold: q.hold }));
+      var take = el("button", "btn", "Take this quest");
+      take.type = "button";
+      take.addEventListener("click", function(){
+        c.extraQuests = (c.extraQuests instanceof Array) ? c.extraQuests : [];
+        c.extraQuests.push({ id: q.id, title: q.title, storyText: q.storyText,
+          journalPrompt: q.hints[q.hints.length - 1], locationRef: q.locationRef,
+          hold: q.hold, hints: q.hints.slice() });
+        save(); render();
+      });
+      offerHere.appendChild(take);
+      if(pool.length > 1){
+        var another = el("button", "btn", "Try another");
+        another.type = "button";
+        another.addEventListener("click", function(){
+          addQuestState[hold] = ((addQuestState[hold] || 0) + 1) % pool.length;
+          offerBtn.click();
+        });
+        offerHere.appendChild(another);
+      }
+    });
+    return wrap;
+  }
+
+  function backstoryBlock(c, idx){
+    var box = el("div", "backstory");
+    box.appendChild(el("h3", null, backstoryIsDefault(c)
+      ? "Thy backstory \u2014 the Mysterious Stranger"
+      : "Thy backstory \u2014 made Before the Hearth"));
+    var parts = String(c.backstory).split(/\n\n+/);
+    for(var i=0;i<parts.length;i++){
+      if(parts[i]) box.appendChild(el("p", null, parts[i]));
+    }
+    // box.appendChild(voiceBlock(c, idx)); // Legacy Muse remote playback, retained for review.
+    // Approved local scope: the visible default Mysterious Stranger or imported fictional story and its accepted original special quest.
+    // No identity/PIN/code, contact fields, linked traveler names, extras, potion cards or raw storage.
+    if(typeof c.backstory === "string" && c.backstory.trim()){
+      box.setAttribute("data-hearth-narrate", "character-backstory-" + idx);
+      box.setAttribute("data-hearth-title", "Thy backstory");
+      box.setAttribute("data-hearth-provider", "");
+    }
+    if(c.backstoryQuest){
+      box.appendChild(questBox(c));
+    }
+    var extras = (c.extraQuests instanceof Array) ? c.extraQuests : [];
+    extras.forEach(function(q, qi){
+      box.appendChild(questBoxFor(q, { hold: q.hold, onRemove: function(){
+        c.extraQuests.splice(qi, 1); save(); render();
+      }}));
+    });
+    if((c.backstoryQuest ? 1 : 0) + extras.length < 5){
+      box.appendChild(addQuestBlock(c));
+    }
+    if(c.leanings && c.leanings.length){
+      box.appendChild(el("p", null, "Thy leanings: " + c.leanings.join(", ") + " — set Before the Hearth, and written here as thou picked them."));
+    }
+    if(c.backstoryPicks && c.backstoryPicks.length){
+      box.appendChild(el("p", "bqtitle", "The Hearth's picks for thee"));
+      var ul = el("ul", null);
+      for(var j=0;j<c.backstoryPicks.length;j++){
+        var pk = c.backstoryPicks[j];
+        ul.appendChild(el("li", null, pk.name + " \u2014 " + pk.flavor + (pk.hasFictionalCatch ? " (a catch, in the story only)" : "")));
+      }
+      box.appendChild(ul);
+    }
+    return box;
+  }
+
+  function buildCard(idx){
+    var c = chars[idx];
+    var card = el("div", "card");
+
+    var h = el("h2", null, "Thy Character");
+    card.appendChild(h);
+
+    /* the portrait — plain, as taken or picked; the dressing is not
+       built. The card stands in two parts (the Admin's word,
+       2026-12-13): the picture off to the RIGHT, whole — made
+       smaller to fit, never cropped, and no taller than the card's
+       words need — and the card's words on the LEFT. In his words:
+       "That way you're saving some real estate but you're showing
+       the whole picture." The kept picture itself does not change;
+       this is the showing only. */
+    var row = el("div", "cardrow");
+    var words = el("div", "wordscol");
+    var piccol = el("div", "piccol");
+    var frame = el("div", "frame" + (c.portrait ? "" : " empty"));
+    var img = null, noneWord = null;
+    if(c.portrait){
+      img = document.createElement("img");
+      img.src = c.portrait;
+      img.alt = "The character's portrait";
+      frame.appendChild(img);
+    } else {
+      noneWord = el("span", "none", "No portrait yet — as the road will remember you.");
+      frame.appendChild(noneWord);
+    }
+    piccol.appendChild(frame);
+
+    var fileInp = document.createElement("input");
+    fileInp.type = "file";
+    fileInp.accept = "image/*";
+    fileInp.style.display = "none";
+    piccol.appendChild(fileInp);
+
+    var picBtn = el("button", "btn", c.portrait ? "Change the Portrait" : "Take or Pick a Portrait");
+    picBtn.type = "button";
+    picBtn.addEventListener("click", function(){ fileInp.click(); });
+    piccol.appendChild(picBtn);
+    row.appendChild(words);
+    row.appendChild(piccol);
+    card.appendChild(row);
+
+    fileInp.addEventListener("change", function(){
+      var f = fileInp.files && fileInp.files[0];
+      if(f) takePortrait(idx, f, function(){ render(); });
+    });
+
+    var kept = el("p", "kept", "");
+    saveLines.push(kept);
+
+    words.appendChild(field("Character name", c.name, function(v){
+      c.name = v; save();
+    }));
+    words.appendChild(field("By-name", c.byname, function(v){
+      c.byname = v; save();
+    }));
+    /* the single-person fields, in the singular (the Admin's
+       order, 2026-12-16): one person stands on this page, so the
+       words speak to one — thou, not they. */
+    words.appendChild(field("Where thou camest from", c.from, function(v){
+      c.from = v; save();
+    }));
+    words.appendChild(field("Where thou art going", c.going, function(v){
+      c.going = v; save();
+    }));
+
+    /* the sex and the age group (the Admin's order, 2026-12-19):
+       two of the character's own variables, standing with the
+       rest and changed the same way — the sex as Male or Female,
+       one always standing (Female when the keeping names none),
+       and the age group as one of the nine bands (30–39 when the
+       keeping names none). No true age and no birth date stands
+       anywhere: the band alone is kept. A change writes through
+       to the keeping at once, like every other variable here. */
+    if(c.sex !== "male" && c.sex !== "female"){ c.sex = "female"; }
+    if(AGE_GROUPS.indexOf(c.ageGroup) < 0){ c.ageGroup = "30-39"; }
+    /* the character's voice (the Admin's order, 2026-12-19):
+       the record carries its voice by the voice's road name,
+       and the voice follows the sex and the band — a record
+       that names no voice, or one whose voice is not the
+       voice for its sex and band, is read as that voice, the
+       same reading the import names for a file without one */
+    if(c.voice !== voiceNameFor(c.sex, c.ageGroup)){ c.voice = voiceNameFor(c.sex, c.ageGroup); }
+    var sexBlock = el("div", "pickblock");
+    sexBlock.appendChild(el("p", "pickq", "Sex"));
+    sexBlock.appendChild(pickBtn("Male", c.sex === "male", function(){
+      c.sex = "male"; c.voice = voiceNameFor(c.sex, c.ageGroup); save(); render();
+    }));
+    sexBlock.appendChild(pickBtn("Female", c.sex === "female", function(){
+      c.sex = "female"; c.voice = voiceNameFor(c.sex, c.ageGroup); save(); render();
+    }));
+    words.appendChild(sexBlock);
+    var ageBlock = el("div", "pickblock");
+    ageBlock.appendChild(el("p", "pickq", "Age group"));
+    ageBlock.appendChild(el("p", "picknote",
+      "One band stands — never a birth date, never an exact age."));
+    AGE_GROUPS.forEach(function(band){
+      ageBlock.appendChild(pickBtn(ageWords(band), c.ageGroup === band, function(){
+        c.ageGroup = band; c.voice = voiceNameFor(c.sex, c.ageGroup); save(); render();
+      }));
+    });
+    words.appendChild(ageBlock);
+
+    /* the book person: "The book is sent to this one" stands on this
+       card as a plain label — not a button — and the Government name
+       and email fields stand open under it at all times, filled in
+       like every other field on the page (the Admin's word,
+       2026-12-13: no button, no tap-to-expand, no hidden step).
+       On a one-character page this card is the book person's card.
+       The name field carries the word whole, with its sound
+       written beside it (the Admin's word, 2026-12-16):
+       "Government name (GUH-V-MENT)". */
+    if(c.book){
+      words.appendChild(el("p", "booklabel", "The book is sent to this one"));
+      var bookFields = el("div", "bookfields");
+      bookFields.appendChild(field("Government name (GUH-V-MENT)", c.govname, function(v){
+        c.govname = v; save();
+      }));
+      bookFields.appendChild(field("Email", c.email, function(v){
+        c.email = v; save();
+      }, "email"));
+      bookFields.appendChild(el("p", "bookline", "The finished book is sent to this email."));
+      words.appendChild(bookFields);
+    }
+
+    markOneSaveLine(kept);
+    card.appendChild(kept);
+    if(c.backstory) card.appendChild(backstoryBlock(c, idx));
+
+    /* No "take this person off" stands on the page (the
+       one-character round, 2026-12-16): the page holds the one
+       character, and nothing on it takes a character away — so a
+       character standing after the first in an older keeping can
+       never be dropped from here. */
+
+    return card;
+  }
+
+  /* read the picked picture, settle it to a size this device can hold,
+     and keep it as the portrait */
+  function takePortrait(idx, file, done){
+    var reader = new FileReader();
+    reader.onload = function(){
+      var dataUrl = String(reader.result || "");
+      var image = new Image();
+      image.onload = function(){
+        try{
+          var maxDim = 480;
+          var w = image.width, h = image.height;
+          var scale = Math.min(1, maxDim / Math.max(w, h));
+          var cv = document.createElement("canvas");
+          cv.width = Math.max(1, Math.round(w * scale));
+          cv.height = Math.max(1, Math.round(h * scale));
+          var ctx = cv.getContext("2d");
+          ctx.drawImage(image, 0, 0, cv.width, cv.height);
+          chars[idx].portrait = cv.toDataURL("image/jpeg", 0.85);
+        }catch(e){
+          chars[idx].portrait = dataUrl;
+        }
+        save();
+        done();
+      };
+      image.onerror = function(){
+        chars[idx].portrait = dataUrl;
+        save();
+        done();
+      };
+      image.src = dataUrl;
+    };
+    reader.onerror = function(){ done(); };
+    reader.readAsDataURL(file);
+  }
+
+  /* No "add another person" road stands on this page (the
+     one-character round, 2026-12-16): each person makes a page
+     of their own, under their own PIN. */
+
+  /* ---------- THE VISIT ROAD (the cross-device round, 2026-12-15;
+     the key changed by the PIN round, 2026-12-16) ----------
+     The Admin's order: a guest makes their visit on any device,
+     saves it at the Hearth by pressing a button that says so, and
+     fetches it on any other device. The key was the arrival date
+     plus the GOVMNT name; at the Admin's word of 2026-12-16 the
+     key is now a four-digit PIN, set on this page and used alone.
+     The visit's keeping goes up as ONE file through the small
+     program standing between (mogollons-journal-send), under
+     visits/by-pin/<pin>.json in the GitHub repo for Mogollon's
+     Hearth, and the menu's fetch button reads it back the same
+     road. Beside the visits stands the list, visits/pins.json:
+     each PIN in use, naming the visit it belongs to (its arrival
+     day and GOVMNT name). The PIN block above checks the list
+     before a PIN stands, and every save checks it again, so no
+     two visits ever share a PIN. The local keeping stays the
+     working copy; the repo copy is what crosses devices. The
+     GOVMNT name stands in this file on the keeping side only —
+     it never stands in the story or the book, as settled. Nothing
+     is sent until the guest presses the button: no save is silent
+     or automatic. */
+  var JOURNAL_SEND_ROAD = "https://mogollons-journal-send.claypnw.workers.dev/";
+  var START_KEY = "mhJournalStart";
+  var DATES_KEY = "mhJournalDayDates";
+  var WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  var MONTHS = ["January", "February", "March", "April", "May", "June", "July",
+    "August", "September", "October", "November", "December"];
+  function isoOf(d) {
+    function p2(n) { return (n < 10 ? "0" : "") + n; }
+    return d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate());
+  }
+  function parseISO(s) {
+    var p = String(s || "").split("-");
+    if (p.length !== 3) return null;
+    var d = new Date(+p[0], +p[1] - 1, +p[2]);
+    return isNaN(d.getTime()) ? null : d;
+  }
+  function loadStart() {
+    var raw = null;
+    try { raw = localStorage.getItem(START_KEY); } catch (e) { raw = null; }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(raw || "") || !parseISO(raw)) return null;
+    return raw;
+  }
+  /* the name righted once, the way the design settles: extra
+     spaces taken out, the ends trimmed, the letters as the guest
+     wrote them otherwise left alone */
+  function rightName(s) {
+    return String(s || "").replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "");
+  }
+  function slugName(s) {
+    return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "guest";
+  }
+  /* One write of one file into the repo, through the small program
+     standing between — the Journal page's own form: a wait-worthy
+     failure earns a wait and another try, up to 3 tries in all. */
+  function ghPutFile(pathInRepo, text) {
+    var waits = [700, 1600];
+    var opts = {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ path: pathInRepo, text: text })
+    };
+    function tryOnce(tryNo) {
+      return fetch(JOURNAL_SEND_ROAD, opts).then(function (r) {
+        if (r.ok) return r;
+        return r.text().then(function (bodyText) {
+          var err = new Error("the send road answered " + r.status + (bodyText ? ": " + bodyText.slice(0, 300) : ""));
+          err.ghStatus = r.status;
+          throw err;
+        });
+      }).catch(function (err) {
+        var worth = mhWaitsWorth(err) || err.ghStatus === 429 ||
+                    (err.ghStatus >= 500 && err.ghStatus < 600);
+        if (tryNo < waits.length && worth) {
+          return new Promise(function (resolve) { setTimeout(resolve, waits[tryNo]); })
+            .then(function () { return tryOnce(tryNo + 1); });
+        }
+        throw err;
+      });
+    }
+    return tryOnce(0);
+  }
+  /* One read of one file from the repo, through the small program
+     standing between — ghPutFile's twin: the same tries, the same
+     routine. Resolves with the file's text. A 404 stands apart —
+     no file under that path — and is answered for by the caller. */
+  function ghReadFile(pathInRepo) {
+    var waits = [700, 1600];
+    var opts = {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ path: pathInRepo, read: true })
+    };
+    function tryOnce(tryNo) {
+      return fetch(JOURNAL_SEND_ROAD, opts).then(function (r) {
+        if (r.ok) return r.json().then(function (ans) { return String(ans.text || ""); });
+        return r.text().then(function (bodyText) {
+          var err = new Error("the read road answered " + r.status + (bodyText ? ": " + bodyText.slice(0, 300) : ""));
+          err.ghStatus = r.status;
+          throw err;
+        });
+      }).catch(function (err) {
+        var worth = mhWaitsWorth(err) || err.ghStatus === 429 ||
+                    (err.ghStatus >= 500 && err.ghStatus < 600);
+        if (tryNo < waits.length && worth) {
+          return new Promise(function (resolve) { setTimeout(resolve, waits[tryNo]); })
+            .then(function () { return tryOnce(tryNo + 1); });
+        }
+        throw err;
+      });
+    }
+    return tryOnce(0);
+  }
+  /* THE PIN, and the list of the PINs in use. The PIN stands in
+     this device's keeping under mhJournalPin, set by the PIN
+     block above. The list stands in the repo at visits/pins.json:
+     {kind, updatedAt, pins: {<pin>: {arrival, govname, savedAt}}}.
+     It is the one book of which PIN fetches which visit: a PIN
+     the list names for another visit is taken; a PIN the list
+     does not name is free. A list that does not stand yet reads
+     as an empty list — no PIN has ever been claimed. */
+  var PIN_KEY = "mhJournalPin";
+  var PIN_LIST_PATH = "visits/pins.json";
+  function loadPin() {
+    var raw = null;
+    try { raw = localStorage.getItem(PIN_KEY); } catch (e) { raw = null; }
+    return /^\d{4}$/.test(raw || "") ? raw : "";
+  }
+  function savePin(pin) {
+    try { localStorage.setItem(PIN_KEY, pin); } catch (e) { mhErrLog("keeping the PIN on this device", e, "the PIN could not be kept on this device; the page went on"); }
+  }
+  function readPinList() {
+    return ghReadFile(PIN_LIST_PATH).then(function (text) {
+      var list = null;
+      try { list = JSON.parse(text); } catch (e) { list = null; }
+      if (!list || list.kind !== "hearths-door-pins" || !list.pins || typeof list.pins !== "object") {
+        throw new Error("the file that answered for the PIN list was not the list");
+      }
+      return list;
+    }).catch(function (err) {
+      if (err && err.ghStatus === 404) return { kind: "hearths-door-pins", updatedAt: "", pins: {} };
+      throw err;
+    });
+  }
+  /* ---------- THE CODE (the code round, 2026-12-17) ----------
+     The Admin's design, in his first draft of 2026-12-16: every
+     character gets a code — four letters, a word of the dragon
+     tongue — made by this page at the character's save, handed
+     out in order from the standing list below, never the same
+     one twice. The code is NOT the PIN and does not replace it:
+     the PIN fetches the visit; the code names the character —
+     for the linking that comes later in the draft, and for the
+     host's hand, which finds a character by its code in the list.
+     The code is kept three ways, all naming the same word: on
+     this device under mhJournalCode, in the list entry beside
+     the PIN, and in the visit file itself, so a fetch brings it
+     back with the visit. It stands at the window's top-right, in
+     the chip above, every time this page opens with that
+     character standing in it.
+     THE LIST'S OWN FIX (the more-than-one-ending round,
+     2026-12-17): eight words of this list as first written
+     stood at three letters — HUN, ZIN, VUR, YOL, LOK, MIR,
+     FUS, AAL — while every road that reads a code (this
+     page's own loadCode and link box, During the Visit, the
+     Journal, the ending page) takes a code as four letters,
+     as the Admin's design says and the help says. A character
+     handed a three-letter word held a code no road could
+     read back: the chip never stood, the visit file carried
+     no code, and the word could not be typed as a link. The
+     fault slept because the first codes handed out (DOVA,
+     THUM, KAAL) are four letters; it woke the first time a
+     third traveler stood on one stay. The eight words now
+     stand at four letters, each keeping its word's face —
+     the last letter doubled. The order stands as it stood,
+     and the three words already handed out in their true
+     form (DOVA, THUM, KAAL) are untouched.
+     THE PICK-LIST ROUND (2026-12-17): the doubled forms then
+     came out the same day, at the Admin's word — in their
+     places stand true four-letter words of the dragon tongue,
+     of the same kind as the rest of the list: JOOR, KRII,
+     GAAN, HAAS, SLEN, IISS, FRUL, and FAAL. No code already
+     handed out changed.
+     THE TWO-FORM CODE (the Admin's design, 2026-12-17, stated
+     as how it is): every code has two forms. THE KEY, back end
+     only: the word, and when the word has three letters a dash
+     at the end makes it four — the word JUS has the key
+     "JUS-". A word of four letters has no dash; its key is the
+     word itself. THE SEEN CODE: the word alone — the only form
+     a guest ever sees, in the blue box, the checkoff list,
+     During the Visit, and the book. The eight short words
+     stand back in their places (HUN, ZIN, VUR, YOL, LOK, MIR,
+     FUS, AAL) and the eight replacement words are out. Every
+     place that keeps or matches a code uses the key; every
+     place that shows a code shows the word alone. The dash was
+     tested through every road before this build (the dash-key
+     round, 2026-12-17): no road cuts, trims, or changes it. */
+  var CODE_KEY = "mhJournalCode";
+  var CODE_WORDS = ["DOVA", "THUM", "KAAL", "HUN", "ZIN", "VUR", "YOL", "LOK", "MIR", "FUS",
+    "DREM", "SUUM", "LAAS", "LEIN", "SHUL", "TIID", "WULD", "OFAN", "PAAZ", "STIN",
+    "SIIV", "WAHL", "AHRK", "FENT", "HAAL", "KIIN", "KRIL", "LAAT", "NAAL", "VOTH",
+    "AAL", "KRAH", "ALOK", "BRON", "GRAH"];
+  /* the two forms of a code: keyOf makes the key from a word;
+     seenOf makes the seen code from a key or a word; isKey
+     tests a kept value as a key — four letters, or three
+     letters and the dash. */
+  function keyOf(word) { return word.length === 3 ? word + "-" : word; }
+  function seenOf(code) { return String(code || "").replace(/-$/, ""); }
+  function isKey(c) { return /^[A-Z]{4}$/.test(c || "") || /^[A-Z]{3}-$/.test(c || ""); }
+  function loadCode() {
+    var raw = null;
+    try { raw = localStorage.getItem(CODE_KEY); } catch (e) { raw = null; }
+    return isKey(raw || "") ? raw : "";
+  }
+  function saveCode(code) {
+    try { localStorage.setItem(CODE_KEY, code); } catch (e) { mhErrLog("keeping the code on this device", e, "the code could not be kept on this device; the page went on"); }
+  }
+  /* ---------- THE LINKS (the link round, 2026-12-17) ----------
+     The Admin's first draft of 2026-12-16: at the bottom of this
+     page, a box holds the travelers this character is linked
+     to. As first built the codes were typed in, one after the
+     other with a comma between them; the pick-list round
+     (2026-12-17) took the typing out — the people are listed
+     and checked in, in the pick list below. The links are kept
+     on this device under mhJournalLinks, ride in the visit
+     file at the save beside the code, and stand in the list
+     entry too, so a fetch brings them to any device and During
+     the Visit can ask, at each stop, who stood with this
+     traveler there. */
+  var LINKS_KEY = "mhJournalLinks";
+  function loadLinks() {
+    var v = keptJSON(LINKS_KEY, []);
+    if (!v || v.length === undefined) return [];
+    var out = [];
+    for (var i = 0; i < v.length; i++) {
+      var c = String(v[i] || "").toUpperCase();
+      if (isKey(c) && out.indexOf(c) === -1) out.push(c);
+    }
+    return out;
+  }
+  function saveLinks(codes) {
+    try { localStorage.setItem(LINKS_KEY, JSON.stringify(codes)); } catch (e) { mhErrLog("keeping the links on this device", e, "the links could not be kept on this device; the page went on"); }
+  }
+  /* THE PICK LIST (the pick-list round, 2026-12-17): the typed
+     box is out. The list names every character in the PIN list
+     whose story has not ended — each by name, with their code
+     beside the name, and a box to check. The name is read the
+     ending page's own way: the list names the PIN behind the
+     code, and that visit's file names the character. Checking
+     or unchecking settles the keeping at once, in the same
+     keeping as before (loadLinks / saveLinks), and the save
+     below carries the links into the visit file and the list
+     entry as it always has. This character's own name never
+     stands in the list; a person whose story has ended does
+     not stand in it. A kept link to someone not standing in
+     the list (their story has ended, or the list could not be
+     read) is left as it stands. If the PIN list cannot be
+     read, the page says so in plain words, the list stands
+     empty, and nothing is written. */
+  var linkListEl = document.getElementById("linkList");
+  var linkNoteEl = document.getElementById("linkNote");
+  function linkNoteFromRows(rows) {
+    var named = [];
+    rows.forEach(function (r) { if (r.cb.checked) named.push(r.who); });
+    if (!linkNoteEl) return;
+    if (named.length) {
+      linkNoteEl.textContent = "Checked in: " + named.join(", ") + ". Save thy visit below, and the link is kept.";
+      linkNoteEl.className = "kept yes";
+    } else {
+      linkNoteEl.textContent = "No fellow travelers stand checked in yet.";
+      linkNoteEl.className = "kept";
+    }
+  }
+  function settleLinkChecks(rows) {
+    var kept = loadLinks();
+    rows.forEach(function (r) {
+      var at = kept.indexOf(r.code);
+      if (r.cb.checked && at === -1) kept.push(r.code);
+      if (!r.cb.checked && at !== -1) kept.splice(at, 1);
+    });
+    saveLinks(kept);
+    linkNoteFromRows(rows);
+  }
+  function buildLinkList() {
+    if (!linkListEl) return;
+    readPinList().then(function (list) {
+      var mine = loadCode();
+      var myPin = "";
+      try { myPin = localStorage.getItem(PIN_KEY) || ""; } catch (e) { myPin = ""; }
+      var people = [];
+      if (list && list.pins) {
+        for (var pin in list.pins) {
+          var e = list.pins[pin];
+          if (!e || pin === myPin || e.ended) continue;
+          var code = String(e.code || "").toUpperCase();
+          if (!isKey(code) || code === mine) continue;
+          people.push({ pin: pin, code: code });
+        }
+      }
+      if (!people.length) {
+        linkListEl.innerHTML = "";
+        if (linkNoteEl) { linkNoteEl.textContent = "No other traveler has come to the Hearth yet. When one does, their name will stand here to check in."; linkNoteEl.className = "kept"; }
+        return;
+      }
+      var kept = loadLinks();
+      var rows = [];
+      linkListEl.innerHTML = "";
+      people.forEach(function (p) {
+        var row = document.createElement("label");
+        row.className = "linkrow";
+        var cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.checked = kept.indexOf(p.code) !== -1;
+        var span = document.createElement("span");
+        span.className = "linkwho";
+        span.textContent = seenOf(p.code);
+        row.appendChild(cb);
+        row.appendChild(span);
+        linkListEl.appendChild(row);
+        var rec = { code: p.code, cb: cb, who: seenOf(p.code), span: span };
+        rows.push(rec);
+        cb.addEventListener("change", function () { settleLinkChecks(rows); });
+        ghReadFile("visits/by-pin/" + p.pin + ".json").then(function (text) {
+          var v = JSON.parse(text);
+          var nm = (v.characters && v.characters[0] && v.characters[0].name) || "";
+          rec.who = (nm ? nm : seenOf(p.code)) + " (" + seenOf(p.code) + ")";
+          span.textContent = rec.who;
+          linkNoteFromRows(rows);
+        }).catch(function () {
+          rec.who = seenOf(p.code) + " \u2014 the name could not be read";
+          span.textContent = rec.who;
+          linkNoteFromRows(rows);
+        });
+      });
+      linkNoteFromRows(rows);
+    }).catch(function (err) {
+      mhErrLog("reading the list of fellow travelers", err, "the page said the list could not be read and nothing was changed");
+      linkListEl.innerHTML = "";
+      if (linkNoteEl) { linkNoteEl.textContent = "The list of fellow travelers could not be read just now, so no names stand here. Thy links as they stand are kept \u2014 nothing was changed. Try again when the connection is stronger."; linkNoteEl.className = "kept bad"; }
+    });
+  }
+  buildLinkList();
+  /* the chip at the window's top-right: the code stands there
+     whenever one stands for the character in this keeping, and
+     the chip hides when none does */
+  function showCode() {
+    var chip = document.getElementById("codeChip");
+    if (!chip) return;
+    var code = loadCode();
+    if (code) { chip.textContent = "Thy code: " + seenOf(code); chip.hidden = false; }
+    else { chip.textContent = ""; chip.hidden = true; }
+  }
+  /* ---------- THE FIVE TAPS (the pick-list round, 2026-12-17) ----------
+     The Admin's word: the blue code box is a button. Five taps
+     fast — five taps inside three seconds; a tap older than
+     three seconds falls out of the count, so five slow taps do
+     nothing — put the character's code back into the bucket and
+     pick at random again from it (the character's own word
+     stands in the bucket, so the same code may come up; that is
+     fine). It can be done again the same way. The new code is
+     written everywhere the old one was kept, in this one act:
+     this device's keeping, the PIN list entry, and this visit's
+     file; and every other open entry whose links named the old
+     code is brought to the new code in the same list writing,
+     and that fellow's visit file is brought to it too, the
+     visit files one at a time (the road writes to one
+     repository, and writings sent together can crowd each
+     other out; a file that will not come is tried once more
+     after a wait and named in the line if it still will not).
+     NOT carried by these roads, named plain: a fellow's own
+     device keeps the old code in its links until they fetch
+     their visit again (the fetch writes the visit file's links
+     into the device, so the new code comes with it); the marks
+     already made at stops on a fellow's device, and stories
+     already filed at the Hearth, keep the code they were made
+     under. A character not yet saved at the Hearth (no PIN or
+     no code standing) is told to save first, in plain words. */
+  var chipTaps = [];
+  var repickBusy = false;
+  function repickCode() {
+    if (repickBusy) return;
+    var pin = "";
+    try { pin = localStorage.getItem(PIN_KEY) || ""; } catch (e) { pin = ""; }
+    var old = loadCode();
+    var note = document.getElementById("saveVisitNote");
+    if (!/^\d{4}$/.test(pin) || !old) {
+      if (note) { note.textContent = "There is no code to pick again yet \u2014 set thy PIN and save thy visit at the Hearth first, and the code will stand here."; note.className = "kept bad"; }
+      return;
+    }
+    repickBusy = true;
+    if (note) { note.textContent = "Picking thy code again\u2026"; note.className = "kept"; }
+    readPinList().then(function (list) {
+      if (!list || !list.pins || !list.pins[pin]) throw new Error("this visit does not stand in the Hearth's book yet");
+      var fresh = nextCode(list, pin);
+      if (!fresh) throw new Error("the bucket of codes stands empty");
+      var touchedVisits = [];
+      for (var p in list.pins) {
+        var e = list.pins[p];
+        if (!e) continue;
+        if (p === pin) { e.code = fresh; continue; }
+        if (e.links && e.links.indexOf(old) !== -1) {
+          e.links = e.links.map(function (c) { return c === old ? fresh : c; });
+          touchedVisits.push(p);
+        }
+      }
+      list.updatedAt = new Date().toISOString();
+      return ghPutFile(PIN_LIST_PATH, JSON.stringify(list, null, 2)).then(function () {
+        saveCode(fresh);
+        showCode();
+        function bringFile(fp, isOwn) {
+          function once() {
+            return ghReadFile("visits/by-pin/" + fp + ".json").then(function (text) {
+              var v = JSON.parse(text);
+              if (isOwn) v.code = fresh;
+              else if (v.links && v.links.indexOf(old) !== -1) v.links = v.links.map(function (c) { return c === old ? fresh : c; });
+              else return null;
+              return ghPutFile("visits/by-pin/" + fp + ".json", JSON.stringify(v, null, 2));
+            }).catch(function (err) { if (err && err.ghStatus === 404) return null; throw err; });
+          }
+          return once().catch(function () {
+            return new Promise(function (resolve) { setTimeout(resolve, 2500); }).then(once);
+          });
+        }
+        var chain = bringFile(pin, true);
+        var unbrought = 0;
+        chain = chain.catch(function (err) { unbrought++; mhErrLog("bringing this visit's file to the new code", err, "the code stands changed in the Hearth's book; this visit's file could not be brought to it and the page said so"); });
+        touchedVisits.forEach(function (fp) {
+          chain = chain.then(function () { return bringFile(fp, false); })
+            .catch(function (err) { unbrought++; mhErrLog("bringing a fellow's visit file to the new code", err, "the code stands changed in the Hearth's book; the fellow's file could not be brought to it and the page said so"); });
+        });
+        return chain.then(function () { return unbrought; });
+      }).then(function (unbrought) {
+        repickBusy = false;
+        if (note) {
+          if (unbrought) {
+            note.textContent = "\u2713 Thy code is changed: it is now " + seenOf(fresh) + ", and it stands at the top of this page and in the Hearth's book. " + unbrought + (unbrought === 1 ? " visit file could" : " visit files could") + " not be brought to the new code just now \u2014 tell thy host, and he can set them right.";
+            note.className = "kept yes";
+          } else if (fresh === old) {
+            note.textContent = "\u2713 The bucket gave thee the same code again: " + seenOf(fresh) + ". It stands as it stood.";
+            note.className = "kept yes";
+          } else {
+            note.textContent = "\u2713 Thy code is changed: it is now " + seenOf(fresh) + ", and it stands at the top of this page. The Hearth's book and thy fellows' links were brought to the new code.";
+            note.className = "kept yes";
+          }
+        }
+      });
+    }).catch(function (err) {
+      repickBusy = false;
+      mhErrLog("picking the code again", err, "the code stands as it stood and the page said so");
+      if (note) { note.textContent = "Thy code could not be picked again just now. It stands as it stood \u2014 nothing was changed here. Try again when the connection is stronger."; note.className = "kept bad"; }
+    });
+  }
+  (function () {
+    var chip = document.getElementById("codeChip");
+    if (!chip) return;
+    chip.addEventListener("click", function () {
+      var now = Date.now();
+      chipTaps = chipTaps.filter(function (t) { return now - t <= 3000; });
+      chipTaps.push(now);
+      if (chipTaps.length >= 5) { chipTaps = []; repickCode(); }
+    });
+  })();
+  /* a code an OPEN story in the list names for another visit
+     is that visit's own while its story is open.
+     THE BUCKET IS PER VISIT (the Admin's word, 2026-12-17):
+     an entry carrying the ending's mark (ended, written by
+     the ending page) holds nothing — its code stands back in
+     the bucket for the next visit. */
+  function codeTaken(list, code, notPin) {
+    for (var p in list.pins) {
+      if (p !== notPin && list.pins[p] && list.pins[p].code === code && !list.pins[p].ended) return true;
+    }
+    return false;
+  }
+  /* The words no open story holds — the bucket this visit
+     picks from. */
+  function bucketWords(list, notPin) {
+    var free = [];
+    for (var i = 0; i < CODE_WORDS.length; i++) {
+      if (!codeTaken(list, keyOf(CODE_WORDS[i]), notPin)) free.push(keyOf(CODE_WORDS[i]));
+    }
+    return free;
+  }
+  /* THE RANDOM PICK (the Admin's word, 2026-12-17): the code
+     is picked at random from the bucket — no one can know
+     ahead who gets what code. The in-order hand-out is out.
+     An empty answer means the bucket stands empty — no code
+     is invented past the list. */
+  function nextCode(list, notPin) {
+    var free = bucketWords(list, notPin || "");
+    if (!free.length) return "";
+    return free[Math.floor(Math.random() * free.length)];
+  }
+  /* the code this visit stands under, settled against the list
+     at the save: the one its own list entry already carries;
+     else the one this device keeps, when no open story carries
+     it; else a random pick from the bucket */
+  function settleCode(list, key, entry) {
+    if (entry && entry.code) return String(entry.code);
+    var kept = loadCode();
+    if (kept && !codeTaken(list, kept, key.pin)) return kept;
+    return nextCode(list, key.pin);
+  }
+  /* whose visit a list entry names, against this page's facts as
+     they stand: the entry is this visit's own when its arrival
+     day and GOVMNT name match the ones standing here. */
+  function pinEntryIsMine(entry, arrival, gov) {
+    return !!entry && entry.arrival === arrival && rightName(entry.govname) === rightName(gov);
+  }
+  function bookGov() {
+    var gov = "";
+    for (var i = 0; i < chars.length; i++) if (chars[i].book) gov = rightName(chars[i].govname);
+    return gov;
+  }
+  /* the visit key, from the keepings as they stand: the PIN,
+     and — for the list entry that names this visit — the arrival
+     day and the book person's GOVMNT name, righted. A half that
+     does not stand is named, so the page can say what is missing. */
+  function visitKey() {
+    var arrival = loadStart();
+    if (!arrival) return { missing: "arrival" };
+    var gov = bookGov();
+    if (!gov) return { missing: "name" };
+    var pin = loadPin();
+    if (!pin) return { missing: "pin" };
+    return { pin: pin, arrival: arrival, govname: gov, path: "visits/by-pin/" + pin + ".json" };
+  }
+  function keptJSON(key, fallback) {
+    try {
+      var raw = localStorage.getItem(key);
+      if (!raw) return fallback;
+      var v = JSON.parse(raw);
+      return (v === null || v === undefined) ? fallback : v;
+    } catch (e) { mhErrLog("reading the " + key + " keeping for the save", e, "the damaged keeping was read as not standing and the save went on without it"); return fallback; }
+  }
+  /* the visit as it stands, whole, in the keepings' own shapes */
+  function buildVisit(key) {
+    save();
+    return {
+      kind: "hearths-door-visit",
+      key: { pin: key.pin, arrival: key.arrival, govname: key.govname },
+      code: loadCode(),
+      links: loadLinks(),
+      savedAt: new Date().toISOString(),
+      characters: JSON.parse(JSON.stringify(chars)),
+      picks: keptJSON("mhJournalPicks", []),
+      start: key.arrival,
+      dayDates: keptJSON(DATES_KEY, []),
+      quest: keptJSON("mhJournalQuest", {}),
+      savedDays: keptJSON("mhJournalSavedDays", {}),
+      bookOrder: keptJSON("mhJournalBookOrder", null),
+      day: keptJSON("mhJournalDay", 0)
+    };
+  }
+  /* the leave ask's measure (the Admin's word, 2026-12-16):
+     the visit as this page holds it, taken when the page has
+     settled and renewed at every save that stands — declared
+     here, worked at the foot of this script. */
+  var basePrint = null;
+  var saveBusy = false;
+  function saveVisit() {
+    if (saveBusy) return;
+    var note = document.getElementById("saveVisitNote");
+    var key = visitKey();
+    if (key.missing === "arrival") {
+      note.textContent = "Thy visit cannot be saved yet — the day you arrive does not stand. Set it at the top of this page first.";
+      note.className = "kept bad";
+      return;
+    }
+    if (key.missing === "name") {
+      note.textContent = "Thy visit cannot be saved yet — the Government name does not stand. It stands on this page, under \u201cThe book is sent to this one.\u201d";
+      note.className = "kept bad";
+      return;
+    }
+    if (key.missing === "pin") {
+      note.textContent = "Thy visit cannot be saved yet — thy PIN does not stand. Set it in the PIN block above, under \u201cThy PIN.\u201d";
+      note.className = "kept bad";
+      return;
+    }
+    saveBusy = true;
+    note.textContent = "Saving\u2026";
+    note.className = "kept";
+    /* the list is checked first, and this visit's claim on the
+       PIN is written into it before the visit itself goes up, so
+       no second visit can take the PIN in between. A PIN the
+       list names for another visit stops the save in plain
+       words; a list that cannot be read stops it too — a PIN is
+       never claimed on an unchecked list. */
+    readPinList().then(function (list) {
+      var entry = list.pins[key.pin];
+      if (entry && !pinEntryIsMine(entry, key.arrival, key.govname)) {
+        saveBusy = false;
+        note.textContent = "Thy visit cannot be saved — that PIN now stands taken by another visit. Set a new PIN in the block above, under \u201cThy PIN.\u201d";
+        note.className = "kept bad";
+        return null;
+      }
+      /* THE CODE, settled at the save (the code round,
+         2026-12-17): the visit's code is settled against the
+         list before the claim is written — the one its entry
+         already carries, the one this device keeps, or a
+         random pick from the bucket of words no open story
+         holds (the pick-list round, 2026-12-17: the pick is
+         random, and a code an ended story held stands free
+         again). A bucket standing empty stops the save in
+         plain words: no code is invented past the list. The
+         code is written into the list entry with the claim,
+         and into the visit file below, and kept on this
+         device, so all three name the same word. */
+      var code = settleCode(list, key, entry);
+      if (!code) {
+        saveBusy = false;
+        note.textContent = "Thy visit cannot be saved yet \u2014 no code stands free for a new character. Tell thy host.";
+        note.className = "kept bad";
+        return null;
+      }
+      if (code !== loadCode()) saveCode(code);
+      list.pins[key.pin] = { arrival: key.arrival, govname: key.govname, savedAt: new Date().toISOString(), code: code, links: loadLinks() };
+      list.updatedAt = new Date().toISOString();
+      return ghPutFile(PIN_LIST_PATH, JSON.stringify(list, null, 2)).then(function () {
+        return ghPutFile(key.path, JSON.stringify(buildVisit(key), null, 2));
+      }).then(function () {
+        saveBusy = false;
+        basePrint = visitPrint();
+        showCode();
+        note.textContent = "\u2713 Thy visit stands saved at the Hearth — fetch it on any device with thy PIN. Thy code is " + seenOf(code) + " \u2014 it stands at the top of this page.";
+        note.className = "kept yes";
+        /* the landing after a save that stands (the Admin's word,
+           2026-12-17, from his own try on the tablet): the page
+           refreshes itself and stands at the top, so the reader
+           lands at the page's head, not at its foot where the
+           button stands. The measure above is renewed first, and
+           the refreshed page takes its own measure as it settles,
+           so the page reads as saved and no leave ask stands in
+           the road. The refresh stands in its own try: a refresh
+           that cannot be worked never dresses a landed save as
+           failed. */
+        try {
+          if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+          location.reload();
+        } catch (e) { mhErrLog("refreshing the page after the save", e, "the save stands whole at the Hearth; the page could not refresh itself, so it stands as it stands with the saved line showing"); }
+      });
+    }).catch(function (err) {
+      saveBusy = false;
+      mhErrLog("saving the visit at the Hearth", err, "the save was worked through the routine and could not be worked past; the visit stands kept whole on this device, nothing was claimed saved, and the page said so plainly");
+      note.textContent = "Thy visit could not be saved just now. It stands kept whole on this device — nothing is lost. Try again when the connection is stronger.";
+      note.className = "kept bad";
+    });
+  }
+  document.getElementById("saveVisitBtn").addEventListener("click", saveVisit);
+
+  /* ---------- the PIN block: setting the PIN ----------
+     The guest types four digits and presses the button. The
+     list is read first: a PIN it names for another visit is
+     refused in the Admin's own settled words — "Sorry — that
+     one is taken" — and the guest types another. A free PIN, or
+     this visit's own standing PIN, is kept on this device under
+     mhJournalPin; the claim on it is written into the list at
+     the next save. A list that cannot be read leaves the PIN
+     unset — a PIN is never taken on an unchecked list. */
+  var pinField = document.getElementById("pinField");
+  var pinNote = document.getElementById("pinNote");
+  function showPin() {
+    var pin = loadPin();
+    if (pin) {
+      pinField.value = pin;
+      pinNote.textContent = "Thy PIN stands: " + pin + ". It is the key that fetches thy visit on another device.";
+      pinNote.className = "kept";
+    }
+  }
+  var pinBusy = false;
+  document.getElementById("pinSetBtn").addEventListener("click", function () {
+    if (pinBusy) return;
+    var v = String(pinField.value || "").replace(/\s+/g, "");
+    if (!/^\d{4}$/.test(v)) {
+      pinNote.textContent = "A PIN stands as four digits — no more, no fewer. Type four digits.";
+      pinNote.className = "kept bad";
+      return;
+    }
+    pinBusy = true;
+    pinNote.textContent = "Checking thy PIN\u2026";
+    pinNote.className = "kept";
+    readPinList().then(function (list) {
+      pinBusy = false;
+      var entry = list.pins[v];
+      if (entry && !pinEntryIsMine(entry, loadStart(), bookGov())) {
+        pinNote.textContent = "Sorry \u2014 that one is taken. Type another PIN.";
+        pinNote.className = "kept bad";
+        return;
+      }
+      savePin(v);
+      pinNote.textContent = "\u2713 Thy PIN stands: " + v + ". It is the key that fetches thy visit on another device.";
+      pinNote.className = "kept yes";
+    }).catch(function (err) {
+      pinBusy = false;
+      mhErrLog("checking the PIN against the list", err, "the list could not be read, so the PIN was not taken; the page said so plainly and the guest may try again");
+      pinNote.textContent = "Thy PIN could not be checked just now, so it does not stand yet. Try again when the connection is stronger.";
+      pinNote.className = "kept bad";
+    });
+  });
+  showPin();
+  showCode();
+
+  /* ---------- the arrival day, set on this page ----------
+     One keeping (mhJournalStart), two doors: this field and the
+     Journal page's first day read and write the same keeping, as
+     settled 2026-12-12. Picking the day here also stands it as the
+     first day's date in the days' dates keeping, the way the
+     Journal page's own first-day pick does. The calendar is the
+     Journal's own: one month at a time, its name at its top,
+     arrows at its sides, and no date before today offered. */
+  var arriveBtn = document.getElementById("arriveBtn");
+  var arriveCal = document.getElementById("arriveCal");
+  var arriveNote = document.getElementById("arriveNote");
+  var calOpen = false, calY = 0, calM = 0;
+  function dateWords(iso) {
+    var d = parseISO(iso);
+    if (!d) return "";
+    return WEEKDAYS[d.getDay()] + ", " + MONTHS[d.getMonth()] + " " + d.getDate();
+  }
+  function showArrival() {
+    var iso = loadStart();
+    arriveBtn.textContent = iso ? dateWords(iso) : "Tap to pick the date";
+  }
+  function calendarHTML() {
+    var sel = loadStart();
+    var first = new Date(calY, calM, 1);
+    var lead = first.getDay();
+    var dim = new Date(calY, calM + 1, 0).getDate();
+    var h = '<div class="jcal">';
+    h += '<div class="jcal-head"><button type="button" class="jcal-nav" data-calnav="-1" aria-label="The month before">\u2190</button>';
+    h += '<span class="jcal-title">' + MONTHS[calM] + " " + calY + "</span>";
+    h += '<button type="button" class="jcal-nav" data-calnav="1" aria-label="The month after">\u2192</button></div>';
+    h += '<div class="jcal-week"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></div>';
+    h += '<div class="jcal-grid">';
+    for (var b = 0; b < lead; b++) h += '<span class="jcal-blank"></span>';
+    var todayISO = isoOf(new Date());
+    for (var dn = 1; dn <= dim; dn++) {
+      var iso = isoOf(new Date(calY, calM, dn));
+      var past = iso < todayISO;
+      h += '<button type="button" class="jcal-day' + (iso === sel ? " on" : "") + (past ? " past" : "") + '" data-caldate="' + iso + '"' + (past ? " disabled" : "") + ">" + dn + "</button>";
+    }
+    h += "</div></div>";
+    return h;
+  }
+  function drawCalendar() { arriveCal.innerHTML = calOpen ? calendarHTML() : ""; }
+  arriveBtn.addEventListener("click", function () {
+    calOpen = !calOpen;
+    if (calOpen) {
+      var iso = loadStart();
+      var d = iso ? parseISO(iso) : new Date();
+      calY = d.getFullYear(); calM = d.getMonth();
+    }
+    drawCalendar();
+  });
+  arriveCal.addEventListener("click", function (ev) {
+    var t = ev.target;
+    while (t && t !== arriveCal && !t.getAttribute("data-caldate") && !t.getAttribute("data-calnav")) t = t.parentNode;
+    if (!t || t === arriveCal) return;
+    var nav = t.getAttribute("data-calnav");
+    if (nav) {
+      calM += parseInt(nav, 10);
+      while (calM < 0) { calM += 12; calY--; }
+      while (calM > 11) { calM -= 12; calY++; }
+      drawCalendar();
+      return;
+    }
+    var iso = t.getAttribute("data-caldate");
+    if (!iso || t.disabled) return;
+    if (iso < isoOf(new Date())) {
+      arriveNote.textContent = "That date has already gone by, so nothing was changed — the day you arrive must be today or a day still to come.";
+      arriveNote.className = "kept bad";
+      return;
+    }
+    try { localStorage.setItem(START_KEY, iso); } catch (e) { mhErrLog("keeping the arrival day", e, "the arrival day could not be kept and the page went on"); }
+    try {
+      var rawD = localStorage.getItem(DATES_KEY);
+      if (rawD) {
+        var dd = JSON.parse(rawD);
+        if (dd && dd.length !== undefined) { dd[0] = iso; localStorage.setItem(DATES_KEY, JSON.stringify(dd)); }
+      }
+    } catch (e) { mhErrLog("standing the arrival day as the first day's date", e, "the days' dates keeping was left as it stood and the page went on"); }
+    arriveNote.textContent = "";
+    calOpen = false;
+    drawCalendar();
+    showArrival();
+  });
+  showArrival();
+
+  /* ---------- THE BACKSTORY IMPORT (the import round, 2026-12-19;
+     the Admin's word the same day) ----------
+     A guest who made a backstory on the Before the Hearth page
+     brings it in here as the file that page downloads
+     (hearth-character.json, of the form "mogollons-hearth/
+     backstory", version 1). The file is read on this device
+     alone; nothing is sent anywhere. Every check is a rule the
+     Hearth already holds: the file form's own limits, this
+     page's arrival rule (no day before today), the card in the
+     file matching the character it travels with, and the picks
+     in their order — two morning beverages, two teas, then two
+     night drinks, each pick's catch its own brew's. A file
+     that fails any check brings NOTHING in: the
+     page names the faults in plain words and the character
+     stands as it stood. A file that passes is shown first and
+     is brought in only when the guest taps "Bring it in".
+     Bringing it in writes the character's name, where they came
+     from, and where they are going; stands the arrival day by
+     this page's own road (the same two writings the calendar
+     makes); and sets the backstory, the special quest when one
+     was taken up, and the six picks onto the character, where
+     they ride in the visit file at the save and stand in the
+     book when the book is made. The file also carries the
+     character's sex and age group (the Admin's order,
+     2026-12-19): the sex is checked as one of the two — male or
+     female — and the age group as one of the nine bands; a file
+     that names no sex is read as female, and a file that names
+     no band is read as 30–39, and the showing names each such
+     reading in plain words before anything is brought in.
+     The file also carries the character's voice, by the
+     voice's road name (the Admin's order, 2026-12-19): it is
+     checked as a voice the Hearth knows and as the voice for
+     the file's sex and age group, and it is kept on the
+     character, so the same voice reads the character here as
+     read it Before the Hearth; a file that names no voice is
+     read as the voice for its sex and age group, and the
+     showing names that reading too.
+     Guest words are written with textContent only, never as
+     HTML. */
+  /* the sex and the age group (the Admin's order, 2026-12-19):
+     the character's sex — "male" or "female", Female the standing
+     default — and the age group, one of the nine bands, 30–39 the
+     standing default. The bands are the only age ever kept: no
+     birth date and no exact age stands in any file or keeping. */
+  var AGE_GROUPS = ["under-18","18-29","30-39","40-49","50-59","60-69","70-79","80-89","90+"];
+  function ageWords(band){
+    if(band === "under-18") return "Under 18";
+    if(band === "90+") return "90 and over";
+    return String(band || "").replace("-", "\u2013");
+  }
+  function sexWords(sex){ return sex === "male" ? "Male" : "Female"; }
+  /* the locked voices (the Admin's approvals, 2026-12-19; the
+     same picks stand in the Hearth ITIL, entry 3.15, and in
+     the map beside the maker): the voice's age feel by band,
+     and the voice's road name by sex and feel. THE VOICE GOES
+     WITH THE RECORD (the Admin's order, 2026-12-19): the
+     character file names its voice by this road name, this
+     page checks it and keeps it on the character, and every
+     ask and request this page sends names it — so the same
+     voice reads the character here as read it Before the
+     Hearth, and no making for the character is ever made in
+     another voice. */
+  var VOICE_FEELS = { "under-18":"young", "18-29":"young",
+    "30-39":"middle", "40-49":"middle", "50-59":"older",
+    "60-69":"older", "70-79":"eldest", "80-89":"eldest",
+    "90+":"eldest" };
+  var VOICE_NAMES = {
+    female: { young:"Cradling Moon", middle:"Wary Drawbridge",
+      older:"Arch Clock", eldest:"Disapproving Bubble" },
+    male: { young:"Sanguine Bell", middle:"Jaded Scroll",
+      older:"Methodical Cobblestone", eldest:"Weary Driftwood" } };
+  function voiceNameFor(sex, band){
+    var s = (sex === "male") ? "male" : "female";
+    return VOICE_NAMES[s][VOICE_FEELS[band] || "middle"];
+  }
+  function voiceKnown(name){
+    for(var s in VOICE_NAMES){ for(var f in VOICE_NAMES[s]){
+      if(VOICE_NAMES[s][f] === name) return true; } }
+    return false;
+  }
+  /* THE LOCAL NARRATOR (fix E, 2026-12-22): the narrator for the seven
+     local voices of the shared player, picked by the same feel the road
+     names use, and a small speed step in the player marks the feel
+     (young a little faster, eldest a little slower). THE NARRATOR GOES
+     WITH THE RECORD, as the voice always has (the Admin's order,
+     2026-12-19): it is kept on the character as "narrator", rides the
+     visit file at the save, and is announced to the shared player on
+     every render, so this page and Before the Hearth read the
+     character in the same voice all through the visit. */
+  var NARRATOR_FEELS = { young:1.05, middle:1, older:0.95, eldest:0.9 };
+  var NARRATORS = {
+    female: { young:"heart", middle:"bryony", older:"maeve", eldest:"hadley" },
+    male: { young:"miles", middle:"hugh", older:"edwin", eldest:"edwin" } };
+  function narratorFor(sex, band){
+    var s = (sex === "male") ? "male" : "female";
+    return NARRATORS[s][VOICE_FEELS[band] || "middle"];
+  }
+  function narratorKnown(key){
+    for(var s in NARRATORS){ for(var f in NARRATORS[s]){
+      if(NARRATORS[s][f] === key) return true; } }
+    return false;
+  }
+  function settleNarrator(){
+    var c = chars && chars[0];
+    if(!c) return false;
+    var want = narratorFor(c.sex, c.ageGroup);
+    var changed = false;
+    if(c.narrator !== want){ c.narrator = want; changed = true; }
+    var detail = { voice: c.narrator,
+      speed: NARRATOR_FEELS[VOICE_FEELS[c.ageGroup] || "middle"],
+      sex: c.sex, ageGroup: c.ageGroup };
+    window.hearthCharacterVoice = detail;
+    try{ document.dispatchEvent(new CustomEvent("hearth-narration-character", { detail: detail })); }catch(e){}
+    return changed;
+  }
+  var IMPORT_POTIONS = { "frostleaf":"P01", "ember-orchard":"P02", "sunspire":"P03",
+    "snowberry-seal":"P04", "mistveil-velvet":"P05", "caravan-gold":"P06",
+    "lake-honrich-glass":"P07", "millers-copper":"P08", "night-watch":"P09",
+    "guilds-cut":"P10", "forgefire":"M01", "black-glass":"M02",
+    "velothi-snowcap":"M04", "ebony-ingot":"M06", "blackbriar-ember":"N01",
+    "smugglers-passage":"N02", "crimson-watchwing":"N03", "storm-over-honrich":"N04",
+    "roadrash-ipa":"B01", "arizona-trail-ale":"B03", "bruzzi-vidal-blanc":"W01" };
+  /* The picks' kinds, catches, and strong shelf (the Admin's
+     orders, 2026-12-19): the six picks are two morning
+     beverages, two teas, and two night drinks, in that order; a
+     pick's catch must be its own brew's catch; and a strong
+     night drink — the book's Night Elixirs and the Tankards & Grapes shelf inside them — is only in the picks of a
+     character whose age group is 30–39 or older, the book
+     reserving those drinks for adults 21 and over. */
+  var IMPORT_KINDS = { "forgefire":"morning", "black-glass":"morning",
+    "velothi-snowcap":"morning", "ebony-ingot":"morning",
+    "frostleaf":"tea", "ember-orchard":"tea", "sunspire":"tea",
+    "snowberry-seal":"tea", "mistveil-velvet":"tea", "caravan-gold":"tea",
+    "lake-honrich-glass":"tea", "millers-copper":"tea",
+    "night-watch":"night", "guilds-cut":"night", "blackbriar-ember":"night",
+    "smugglers-passage":"night", "crimson-watchwing":"night",
+    "storm-over-honrich":"night", "roadrash-ipa":"night",
+    "arizona-trail-ale":"night", "bruzzi-vidal-blanc":"night" };
+  var IMPORT_CATCHES = { "millers-copper":true, "night-watch":true,
+    "guilds-cut":true, "blackbriar-ember":true, "smugglers-passage":true,
+    "crimson-watchwing":true, "storm-over-honrich":true, "roadrash-ipa":true,
+    "arizona-trail-ale":true, "bruzzi-vidal-blanc":true };
+  var IMPORT_GROWN = { "blackbriar-ember":true, "smugglers-passage":true,
+    "crimson-watchwing":true, "storm-over-honrich":true, "roadrash-ipa":true,
+    "arizona-trail-ale":true, "bruzzi-vidal-blanc":true };
+  var IMPORT_QUESTS = { "hart-of-the-rim":"", "the-thing-with-two-names":"G00083",
+    "a-cup-for-the-road":"G00221", "the-waystone-in-the-water":"A09",
+    "the-bear-and-the-unbelieved":"" };
+  /* the added quests' pool stands with the quest box above;
+     the import checks an added quest against that same pool */
+  var IMPORT_EXTRA = {};
+  EXTRA_QUEST_POOL.forEach(function(q){ IMPORT_EXTRA[q.id] = q; });
+  /* The trades (the Admin's orders, 2026-12-19): Before the
+     Hearth now offers a big list of the trades people hold in
+     Skyrim — the trades themselves, never the helper level —
+     and a guest may type a trade of their own, which rides the
+     file as written. IMPORT_TRADE_KEYS are the story keys the
+     page tells a trade's story with; IMPORT_TRADE_NAMES is
+     each key's own listed name; IMPORT_TRADE_OLD_LABELS are
+     the two card wordings the page used before this day, kept
+     so a file made by the page that morning still comes in;
+     IMPORT_LISTED_TRADES is the page's whole list, name to
+     key, and must stand as the page's list stands. */
+  var IMPORT_TRADE_KEYS = ["smith","scout","healer","scribe","trader","inn","cook","adventurer","assassin"];
+  var IMPORT_TRADE_NAMES = {"smith":"Smith","scout":"Scout","healer":"Herbalist","scribe":"Scribe","trader":"Caravan trader","inn":"Innkeeper","cook":"Cook","adventurer":"Adventurer","assassin":"Assassin"};
+  var IMPORT_TRADE_OLD_LABELS = {"smith":"Smith’s apprentice","scout":"Trail scout"};
+  var IMPORT_LISTED_TRADES = {"Adventurer":"adventurer","Alchemist":"healer","Apothecary":"healer","Armorer":"smith","Assassin":"assassin","Baker":"cook","Bard":"scribe","Beekeeper":"cook","Blacksmith":"smith","Butcher":"cook","Candlemaker":"smith","Carpenter":"smith","Caravan trader":"trader","Clothier":"trader","Cook":"cook","Courier":"scout","Enchanter":"scribe","Explorer":"adventurer","Farmer":"cook","Fence":"trader","Fisher":"scout","Fletcher":"smith","Forester":"scout","Guard":"adventurer","Healer":"healer","Herbalist":"healer","Hostler":"inn","Hunter":"scout","Innkeeper":"inn","Jeweler":"smith","Lumberjack":"scout","Mage":"scribe","Mercenary":"adventurer","Merchant":"trader","Miller":"cook","Miner":"smith","Peddler":"trader","Priest":"healer","Sailor":"scout","Scholar":"scribe","Scout":"scout","Scribe":"scribe","Shopkeeper":"trader","Smith":"smith","Soldier":"adventurer","Tanner":"smith","Thief":"scout","Trader":"trader"};
+  var IMPORT_GOALS = ["promise","missing","start","riddle","belong"];
+  var IMPORT_ROADS = ["new","newroute","return"];
+  var IMPORT_LEANINGS = ["fairies","hunting","the road","song","horses","dragons","the sea","cooking","the stars","smithing","tales","gardens"];
+  function importSeason(iso){
+    var m = Number(iso.slice(5, 7));
+    return (m === 12 || m <= 2) ? "winter" : m <= 5 ? "spring" : m <= 8 ? "summer" : "fall";
+  }
+  function importDayOk(iso){
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return false;
+    var d = parseISO(iso);
+    return !!d && isoOf(d) === iso;
+  }
+  function checkImport(v){
+    var bad = [];
+    function need(cond, words){ if(!cond) bad.push(words); }
+    if(!v || typeof v !== "object" || v instanceof Array){
+      return ["the file does not hold a character at all."];
+    }
+    need(v.schema === "mogollons-hearth/backstory",
+      "the file is not a Before the Hearth character file \u2014 its form line does not stand as the Hearth knows it.");
+    need(v.version === 1,
+      "the file's form is a version this page does not know.");
+    need(typeof v.characterName === "string" && v.characterName.trim().length >= 1 && v.characterName.trim().length <= 60,
+      "the character name does not stand, or stands longer than 60 letters.");
+    need(typeof v.backstory === "string" && v.backstory.trim().length >= 1 && v.backstory.length <= 4000,
+      "the backstory does not stand, or stands longer than 4,000 letters.");
+    if(v.sex !== undefined && v.sex !== null){
+      need(v.sex === "male" || v.sex === "female",
+        "the sex in the file does not stand as the Hearth knows it \u2014 male or female.");
+    }
+    if(v.ageGroup !== undefined && v.ageGroup !== null){
+      need(AGE_GROUPS.indexOf(v.ageGroup) >= 0,
+        "the age group in the file does not stand as one of the Hearth's nine bands.");
+    }
+    /* the voice (the Admin's order, 2026-12-19): the file
+       names the voice its story was read in, by the voice's
+       road name; it must be a voice the Hearth knows, and
+       the voice for the file's own sex and age group
+       (each read with its default when the file names none).
+       A file that names no voice is read as that voice, and
+       the showing names the reading before bring-in. */
+    if(v.voice !== undefined && v.voice !== null){
+      var effSex = (v.sex === "male" || v.sex === "female") ? v.sex : "female";
+      var effBand = AGE_GROUPS.indexOf(v.ageGroup) >= 0 ? v.ageGroup : "30-39";
+      need(typeof v.voice === "string" && voiceKnown(v.voice),
+        "the voice in the file is not a voice the Hearth knows.");
+      if(typeof v.voice === "string" && voiceKnown(v.voice)){
+        need(v.voice === voiceNameFor(effSex, effBand),
+          "the voice in the file is not the voice for its sex and age group.");
+      }
+    }
+    /* the local narrator (fix E, 2026-12-22): a file may name the
+       narrator of the seven local voices that stands with its
+       character; when it names one, it must be a narrator this
+       page knows. A file that names none is read as the narrator
+       for its sex and age group, and the settle keeps it so. */
+    if(v.narrator !== undefined && v.narrator !== null){
+      need(typeof v.narrator === "string" && narratorKnown(v.narrator),
+        "the narrator in the file is not one of the local voices this page knows.");
+    }
+    var dayOk = typeof v.arrivalDate === "string" && importDayOk(v.arrivalDate);
+    need(dayOk, "the arrival day does not stand as a true day, in the form year-month-day.");
+    if(dayOk){
+      need(v.arrivalDate >= isoOf(new Date()),
+        "the arrival day in the file has already gone by \u2014 the day you arrive must be today or a day still to come.");
+      need(v.season === importSeason(v.arrivalDate),
+        "the season in the file does not match its arrival day.");
+    }
+    var a = (v.answers && typeof v.answers === "object") ? v.answers : {};
+    need(!!v.answers && typeof v.answers === "object", "the answers do not stand in the file.");
+    if(v.answers && typeof v.answers === "object"){
+      /* a listed trade, a story key from an older file, or a
+         trade the guest typed in their own words — each rides
+         as written, under the same plain length limit a typed
+         place rides under in spirit: at most 40 letters. */
+      need(a.formerLife === "" || (typeof a.formerLife === "string" && a.formerLife.length <= 40),
+        "the answer for what they did before traveling is not a trade the Hearth takes — a trade from the Hearth's list, or one written in of at most 40 letters.");
+      need(a.reasonForTravel === "" || IMPORT_GOALS.indexOf(a.reasonForTravel) >= 0,
+        "the answer for why they set out names a road the Hearth does not know.");
+      need(a.experience === "" || IMPORT_ROADS.indexOf(a.experience) >= 0,
+        "the answer for how well they know the road names a road the Hearth does not know.");
+      need(a.scale === "grounded" || a.scale === "epic",
+        "the answer for how big the stakes should be does not stand as the Hearth knows it.");
+      need(typeof a.appearance === "string" && a.appearance.length <= 140,
+        "the answer for what stands out about their appearance stands longer than 140 letters.");
+      need(typeof a.pastDetail === "string" && a.pastDetail.length <= 220,
+        "the answer for the thing from their past stands longer than 220 letters.");
+      need(typeof a.origin === "string" && a.origin.length <= 50,
+        "the answer for where this trip began stands longer than 50 letters.");
+      need(typeof a.destination === "string" && a.destination.length <= 50,
+        "the answer for where they are headed stands longer than 50 letters.");
+      need(typeof a.seen === "string" && a.seen.length <= 150,
+        "the answer for what they have seen stands longer than 150 letters.");
+      if(a.leanings !== undefined && a.leanings !== null){
+        var lOk = a.leanings instanceof Array && a.leanings.length <= 3 &&
+          a.leanings.every(function(t){ return typeof t === "string" && t.length >= 1 && t.length <= 30 &&
+            (IMPORT_LEANINGS.indexOf(t) >= 0 || t === t.toLowerCase()); });
+        need(lOk, "the leanings do not stand in their form \u2014 up to three picks, each from the Hearth's list or a written-in love of at most 30 letters.");
+      }
+    }
+    var picks = v.recommendedPotions;
+    need(!!picks && picks instanceof Array && picks.length === 6,
+      "the file does not hold the Hearth's six picks.");
+    if(picks instanceof Array){
+      for(var i=0;i<picks.length;i++){
+        var pk = picks[i] || {};
+        if(!Object.prototype.hasOwnProperty.call(IMPORT_POTIONS, pk.id)){
+          bad.push("a pick names a brew the Hearth does not know: \u201c" + String(pk.id) + "\u201d.");
+          continue;
+        }
+        need(typeof pk.hasFictionalCatch === "boolean" && pk.hasFictionalCatch === !!IMPORT_CATCHES[pk.id],
+          "a pick's catch does not match its brew.");
+        if(pk.recipeId !== undefined) need(pk.recipeId === IMPORT_POTIONS[pk.id],
+          "a pick's recipe number does not match its brew.");
+        if(pk.recipeFragment !== undefined) need(pk.recipeFragment === "#recipe-" + IMPORT_POTIONS[pk.id],
+          "a pick's recipe link does not match its brew.");
+      }
+    }
+    if(picks instanceof Array && picks.length === 6){
+      var kinds = picks.map(function(x){ return x && IMPORT_KINDS[x.id]; });
+      need(kinds.join(",") === "morning,morning,tea,tea,night,night",
+        "the picks are not in their order \u2014 two morning beverages, two teas, then two night drinks.");
+      if(v.ageGroup === "under-18" || v.ageGroup === "18-29"){
+        need(!picks.some(function(x){ return x && IMPORT_GROWN[x.id]; }),
+          "a strong night drink is among the picks of a character in a young age group \u2014 the book pours those only for grown travelers.");
+      }
+    }
+    var card = v.characterCard;
+    var cardWhole = !!card && typeof card === "object" && card.style === "hearth-traveler-v1" &&
+      !!card.front && typeof card.front === "object" && !!card.back && typeof card.back === "object";
+    need(cardWhole,
+      "the traveler card in the file is missing, or does not stand whole in the form the Hearth knows.");
+    if(cardWhole){
+      need(card.front.name === v.characterName && card.front.arrivalDate === v.arrivalDate && card.front.season === v.season,
+        "the traveler card in the file does not match the character it travels with.");
+      /* The card's trade (the "Surprise me" fault of 2026-12-19
+         and the big trade list, the same day): the answers
+         carry the trade as the guest gave it — a listed name,
+         a trade typed in their own words, a story key from an
+         older file, or nothing at all for "Surprise me," while
+         the card carries the trade's name and the key of the
+         story material it was told with. The card stands when:
+         for "Surprise me," its name is a listed trade whose
+         key is its key (or an older card wording for its key);
+         for a listed name, its name and key are that trade's
+         own; for a typed trade, its name is the typed words
+         and its key is one of the story keys; for an older
+         file's key, its key is that key and its name is that
+         key's listed name or its older card wording. Anything
+         else is refused, in the same plain words. */
+      var fl = a.formerLife, roleOk = false;
+      if(typeof fl === "string" && card.front && typeof card.front === "object"){
+        var rName = card.front.role, rKey = card.front.roleId;
+        if(fl === ""){
+          roleOk = IMPORT_LISTED_TRADES[rName] === rKey ||
+            IMPORT_TRADE_OLD_LABELS[rKey] === rName ||
+            IMPORT_TRADE_NAMES[rKey] === rName;
+        } else if(IMPORT_LISTED_TRADES[fl]){
+          roleOk = rName === fl && rKey === IMPORT_LISTED_TRADES[fl];
+        } else if(rName === fl){
+          roleOk = IMPORT_TRADE_KEYS.indexOf(rKey) >= 0;
+        } else if(IMPORT_TRADE_KEYS.indexOf(fl) >= 0){
+          roleOk = rKey === fl && (rName === IMPORT_TRADE_NAMES[fl] || rName === IMPORT_TRADE_OLD_LABELS[fl]);
+        }
+      }
+      need(roleOk,
+        "the traveler card's trade does not match the character's former trade.");
+      need(card.front.origin === a.origin && card.front.destination === a.destination,
+        "the traveler card's road does not match the character's road.");
+      var ids = (picks instanceof Array) ? picks.map(function(x){ return x && x.id; }) : [];
+      var bids = card.back.potionIds;
+      need(bids instanceof Array && bids.length === ids.length && bids.every(function(x, j){ return x === ids[j]; }),
+        "the back of the traveler card does not name the same six picks, in their order.");
+    }
+    if(v.specialQuest !== undefined && v.specialQuest !== null){
+      var q = v.specialQuest;
+      var qOk = !!q && typeof q === "object" &&
+        Object.prototype.hasOwnProperty.call(IMPORT_QUESTS, q.id) &&
+        q.locationRef === IMPORT_QUESTS[q.id] &&
+        typeof q.title === "string" && q.title.length > 0 &&
+        typeof q.storyText === "string" && q.storyText.length > 0 &&
+        typeof q.journalPrompt === "string" && q.journalPrompt.length > 0;
+      need(qOk, "the special quest names a charge the Hearth does not know, or a stop that is not its own.");
+      if(qOk && q.hints !== undefined && q.hints !== null){
+        var hOk = q.hints instanceof Array && q.hints.length >= 4 && q.hints.length <= 5 &&
+          q.hints.every(function(h){ return typeof h === "string" && h.length > 0 && h.length <= 300; });
+        need(hOk, "the special quest's hints do not stand in their form \u2014 a list of four or five short hints.");
+      }
+    }
+    if(v.extraQuests !== undefined && v.extraQuests !== null){
+      var exOk = v.extraQuests instanceof Array;
+      need(exOk, "the added quests do not stand in their form \u2014 a list of quests.");
+      if(exOk){
+        var placesSeen = {};
+        if(v.specialQuest && v.specialQuest.locationRef) placesSeen[v.specialQuest.locationRef] = true;
+        var totalQ = (v.specialQuest ? 1 : 0) + v.extraQuests.length;
+        need(totalQ <= 5, "the file names more than five quests in all \u2014 five is the most a character may hold.");
+        v.extraQuests.forEach(function(x, xi){
+          var src = x && IMPORT_EXTRA[x.id];
+          var oneOk = !!src && x.locationRef === src.locationRef && x.hold === src.hold &&
+            typeof x.title === "string" && x.title.length > 0 &&
+            typeof x.storyText === "string" && x.storyText.length > 0;
+          need(oneOk, "added quest " + (xi + 1) + " names a quest the Hearth does not know, a stop that is not its own, or a hold that is not its own.");
+          if(oneOk){
+            need(!placesSeen[x.locationRef], "added quest " + (xi + 1) + " names a place this character already holds a quest for \u2014 one quest per place.");
+            placesSeen[x.locationRef] = true;
+            var xhOk = x.hints instanceof Array && x.hints.length >= 4 && x.hints.length <= 5 &&
+              x.hints.every(function(h){ return typeof h === "string" && h.length > 0 && h.length <= 300; });
+            need(xhOk, "added quest " + (xi + 1) + "'s hints do not stand in their form \u2014 a list of four or five short hints.");
+          }
+        });
+      }
+    }
+    return bad;
+  }
+  var importBtn = document.getElementById("importBtn");
+  var importFile = document.getElementById("importFile");
+  var importNote = document.getElementById("importNote");
+  var importPreview = document.getElementById("importPreview");
+  importBtn.addEventListener("click", function(){ importFile.click(); });
+  importFile.addEventListener("change", function(){
+    var f = importFile.files && importFile.files[0];
+    importFile.value = "";
+    if(!f) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      var v = null;
+      try { v = JSON.parse(String(reader.result || "")); }
+      catch(e){
+        mhErrLog("reading the character file", e, "the file could not be read as a character file; nothing was brought in and the page said so plainly");
+        importPreview.innerHTML = "";
+        importNote.textContent = "That file could not be read as a character file, so nothing was brought in. Thy character stands as it stood.";
+        importNote.className = "kept bad";
+        return;
+      }
+      var bad = checkImport(v);
+      importPreview.innerHTML = "";
+      if(bad.length){
+        importNote.textContent = "The file was not brought in. " + bad.map(function(w){ return w.charAt(0).toUpperCase() + w.slice(1); }).join(" ");
+        importNote.className = "kept bad";
+        return;
+      }
+      importNote.textContent = "";
+      importNote.className = "kept";
+      var show = el("div", "importshow");
+      show.appendChild(el("p", null, "This file holds the backstory of " + v.characterCard.front.name + ", out of " + v.characterCard.front.origin + ", bound for " + v.characterCard.front.destination + "."));
+      if(v.sex === "male" || v.sex === "female"){
+        show.appendChild(el("p", null, "Sex: " + sexWords(v.sex) + "."));
+      } else {
+        show.appendChild(el("p", null, "The file names no sex, so the character stands as Female."));
+      }
+      if(AGE_GROUPS.indexOf(v.ageGroup) >= 0){
+        show.appendChild(el("p", null, "Age group: " + ageWords(v.ageGroup) + "."));
+      } else {
+        show.appendChild(el("p", null, "The file names no age group, so the band stands as 30\u201339."));
+      }
+      if(typeof v.voice === "string" && voiceKnown(v.voice)){
+        // show.appendChild(el("p", null, "Voice: " + v.voice + " \u2014 the voice that read this story Before the Hearth, and the voice that reads it here."));
+        show.appendChild(el("p", null, "Legacy voice saved in the file: " + v.voice + ". On this page the story is read in the local voice that stands with the character for its sex and age group."));
+      } else {
+        var showSex = (v.sex === "male" || v.sex === "female") ? v.sex : "female";
+        var showBand = AGE_GROUPS.indexOf(v.ageGroup) >= 0 ? v.ageGroup : "30-39";
+        // show.appendChild(el("p", null, "The file names no voice, so its voice is read as " + voiceNameFor(showSex, showBand) + " \u2014 the voice for its sex and age group."));
+        show.appendChild(el("p", null, "The file names no legacy voice. The older record will keep its compatible default, " + voiceNameFor(showSex, showBand) + ". On this page the story is read in the local voice for its sex and age group."));
+      }
+      show.appendChild(el("p", null, "Arrival: " + dateWords(v.arrivalDate) + " \u2014 " + v.season + ". The story stands at " + v.backstory.length + " letters."));
+      show.appendChild(el("p", null, "\u201c" + v.backstory.slice(0, 140).replace(/\s+/g, " ") + (v.backstory.length > 140 ? "\u2026" : "") + "\u201d"));
+      if(v.specialQuest) show.appendChild(el("p", null, "With the special quest: " + v.specialQuest.title + "."));
+      if(v.extraQuests && v.extraQuests.length) show.appendChild(el("p", null, "With " + v.extraQuests.length + " added quest" + (v.extraQuests.length > 1 ? "s" : "") + ", in the holds: " + v.extraQuests.map(function(x){ return x.hold; }).join(", ") + "."));
+      if(v.answers && v.answers.leanings instanceof Array && v.answers.leanings.length)
+        show.appendChild(el("p", null, "Its leanings: " + v.answers.leanings.join(", ") + "."));
+      show.appendChild(el("p", null, "Its six picks: " + v.recommendedPotions.map(function(x){ return x.name; }).join(", ") + "."));
+      show.appendChild(el("p", null, "Bringing it in sets thy name, thy road, and thy arrival day from the file, and stands the backstory on thy character. What stands on thy character now is replaced."));
+      var bring = el("button", "btn", "Bring it in");
+      bring.type = "button";
+      bring.addEventListener("click", function(){ applyImport(v); });
+      var leave = el("button", "btn", "Not now");
+      leave.type = "button";
+      leave.addEventListener("click", function(){
+        importPreview.innerHTML = "";
+        importNote.textContent = "Nothing was brought in. Thy character stands as it stood.";
+        importNote.className = "kept";
+      });
+      show.appendChild(bring);
+      show.appendChild(leave);
+      importPreview.appendChild(show);
+    };
+    reader.onerror = function(){
+      mhErrLog("reading the character file", new Error("the file could not be read"), "nothing was brought in and the page said so plainly");
+      importNote.textContent = "That file could not be read, so nothing was brought in. Thy character stands as it stood.";
+      importNote.className = "kept bad";
+    };
+    reader.readAsText(f);
+  });
+  function applyImport(v){
+    var c = chars[0];
+    c.name = v.characterCard.front.name;
+    c.from = v.characterCard.front.origin;
+    c.going = v.characterCard.front.destination;
+    /* the sex and the age group ride in with the character (the
+       Admin's order, 2026-12-19): the file's own values when it
+       names them; a file that names neither is read as Female
+       and 30–39, as the showing said in plain words. */
+    c.sex = (v.sex === "male" || v.sex === "female") ? v.sex : "female";
+    c.ageGroup = AGE_GROUPS.indexOf(v.ageGroup) >= 0 ? v.ageGroup : "30-39";
+    /* the voice comes in with the character (the Admin's
+       order, 2026-12-19): the file's own voice when it names
+       one — checked above as the voice for its sex and age
+       group — and that voice when it names none, as the
+       showing said in plain words. It is kept on the character
+       from here on, and written into the visit file at the
+       save. */
+    c.voice = (typeof v.voice === "string" && voiceKnown(v.voice)) ? v.voice : voiceNameFor(c.sex, c.ageGroup);
+    /* the local narrator comes in with the character too (fix E,
+       2026-12-22): the file's own narrator when it names a known
+       local voice, and the narrator for its sex and age group when
+       it names none. */
+    c.narrator = (typeof v.narrator === "string" && narratorKnown(v.narrator)) ? v.narrator : narratorFor(c.sex, c.ageGroup);
+    c.backstory = String(v.backstory).replace(/^\s+|\s+$/g, "");
+    c.leanings = (v.answers && v.answers.leanings instanceof Array) ? v.answers.leanings.slice() : [];
+    c.backstoryQuest = v.specialQuest ? {
+      id: v.specialQuest.id, title: v.specialQuest.title,
+      storyText: v.specialQuest.storyText, journalPrompt: v.specialQuest.journalPrompt,
+      locationRef: v.specialQuest.locationRef,
+      hints: (v.specialQuest.hints instanceof Array) ? v.specialQuest.hints.slice() : null } : null;
+    c.extraQuests = (v.extraQuests instanceof Array) ? v.extraQuests.map(function(x){
+      return { id: x.id, title: x.title, storyText: x.storyText,
+        journalPrompt: x.journalPrompt || x.hints[x.hints.length - 1],
+        locationRef: x.locationRef, hold: x.hold,
+        hints: (x.hints instanceof Array) ? x.hints.slice() : null };
+    }) : [];
+    c.backstoryPicks = v.recommendedPotions.map(function(pk){
+      return { id: pk.id, name: pk.name, flavor: pk.flavor, storyEffect: pk.storyEffect,
+        bestFor: pk.bestFor, hasFictionalCatch: !!pk.hasFictionalCatch,
+        whyItFits: pk.whyItFits || "", recipeId: pk.recipeId || IMPORT_POTIONS[pk.id],
+        recipeFragment: pk.recipeFragment || ("#recipe-" + IMPORT_POTIONS[pk.id]) };
+    });
+    /* the arrival day, by this page's own road: the same two
+       writings the calendar makes when a day is picked here */
+    try { localStorage.setItem(START_KEY, v.arrivalDate); }
+    catch(e){ mhErrLog("keeping the arrival day from the character file", e, "the arrival day could not be kept and the page went on"); }
+    try {
+      var rawD = localStorage.getItem(DATES_KEY);
+      if(rawD){
+        var dd = JSON.parse(rawD);
+        if(dd && dd.length !== undefined){ dd[0] = v.arrivalDate; localStorage.setItem(DATES_KEY, JSON.stringify(dd)); }
+      }
+    } catch(e){ mhErrLog("standing the arrival day from the character file as the first day's date", e, "the days' dates keeping was left as it stood and the page went on"); }
+    /* the voice request (the timing round, 2026-12-19 — the
+       Admin's design): the bring-in tap is the trigger. The
+       request is filed at this same moment, carrying the story,
+       the sex, and the age group — and the visit's PIN and code
+       when they stand — and the backstory block drawn below
+       starts in its grayed, being-made form. The story carried
+       is the reading's whole form (the Admin's order,
+       2026-12-19): the backstory, and the character's accepted
+       quest after it when one stands. A filing that fails is
+       not the end of the road: the visit's own voice check
+       names the character once the visit is saved, and the
+       voice is made from the saved visit. */
+//     voiceMakingStory = voiceStoryOf(c);
+//     voiceMakingIndex = 0;
+//     (function(){
+//       var key = visitKey();
+//       var code = loadCode();
+//       var body = { voicerequest: true, name: c.name, arrival: v.arrivalDate,
+//         sex: c.sex, ageGroup: c.ageGroup, voiceName: c.voice, story: voiceStoryOf(c), index: 0 };
+//       if(key && !key.missing && key.pin && code){ body.pin = key.pin; body.code = seenOf(code); }
+//       fetch(JOURNAL_SEND_ROAD, { method: "POST", headers: { "Content-Type": "application/json" },
+//         body: JSON.stringify(body) })
+//       .catch(function(e){ mhErrLog("filing the voice request at the bring-in", e, "the visit's own voice check still names the character once the visit is saved"); });
+//     })();
+    save();
+    render();
+    showArrival();
+    importPreview.innerHTML = "";
+    importNote.textContent = "\u2713 Thy backstory stands on thy character \u2014 scroll up to read it on the card. Save thy visit at the Hearth, below, to keep it with thy visit.";
+    importNote.className = "kept yes";
+  }
+
+  // Local narration is requested only by the common player's explicit user action.
+  // Read the visible/current character record, not arbitrary DOM, forms or storage.
+  document.addEventListener("hearth-narration-request", function(event){
+    var detail = event.detail || {};
+    if(detail.id !== "character-backstory-0" || typeof detail.provide !== "function") return;
+    var visibleCard = document.querySelector('#cards [data-hearth-narrate="character-backstory-0"]');
+    if(!visibleCard || visibleCard.hidden || !visibleCard.isConnected) return;
+    var c = chars[0];
+    if(!c || typeof c.backstory !== "string") return;
+    var story = c.backstory.trim().slice(0, 4000);
+    if(!story) return;
+    // Preserve only the original accepted quest that arrived in the validated import.
+    var q = c.backstoryQuest;
+    if(!backstoryIsDefault(c) && q && typeof q.title === "string" && typeof q.storyText === "string" && q.title.trim() && q.storyText.trim()){
+      story += "\n\nSpecial quest: " + q.title.slice(0, 200) + "\n" + q.storyText.slice(0, 4000);
+    }
+    detail.provide({title:"Thy backstory", text:story});
+  });
+  render();
+
+  /* ---------- THE LEAVE ASK (the Admin's word, 2026-12-16) ----------
+     If the guest has made or changed the character and taps Back
+     toward the menu without having saved at the Hearth, a pop-up
+     stops the road and says so: the character is not saved, and
+     to scroll to the bottom of the page and tap the save button
+     to save it. Its buttons are the way back to the page to save
+     (which also brings the save block into view) and the way to
+     leave without saving — the guest's own choice, plainly
+     worded. A page with nothing changed brings no pop-up: the
+     measure is the visit as this page holds it — the character,
+     the arrival day, and the PIN — read against the measure
+     taken when the page settled (below, after the first render)
+     and renewed at every save that stands (in saveVisit above).
+     The road watched is this page's own Back button, the road
+     the guest is told to take; the browser's own arrow stands
+     outside it, as it stands outside the books' save ask. */
+  function visitPrint(){
+    return JSON.stringify({ chars: chars, start: loadStart() || "", pin: loadPin(), links: loadLinks() });
+  }
+  basePrint = visitPrint();
+  var leaveAsk = document.getElementById("leaveAsk");
+  document.getElementById("backBtn").addEventListener("click", function(ev){
+    if(visitPrint() !== basePrint){
+      ev.preventDefault();
+      leaveAsk.hidden = false;
+    }
+  });
+  document.getElementById("leaveStay").addEventListener("click", function(){
+    leaveAsk.hidden = true;
+    var block = document.getElementById("saveBlock");
+    if(block && block.scrollIntoView) block.scrollIntoView();
+  });
+  document.getElementById("leaveGo").addEventListener("click", function(){
+    location.href = "journal-menu.html";
+  });
+})();
+</script>
+  <!-- THE HELP TAB: the band-aid door to the help page, opening
+       it at this page's own part (the help round, 2026-12-13). -->
+  <a class="mh-help-tab" href="help.html?from=character#character" aria-label="help"><span class="mh-help-band"><span class="mh-help-onband">help</span></span></a>
+  <script type="module" src="./shared/narration.mjs"></script>
+</body>
+</html>
