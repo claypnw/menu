@@ -82,8 +82,10 @@
     color:#4a2a0e;white-space:nowrap;
   }
 </style>
+<link rel="stylesheet" href="./shared/narration.css">
 </head>
 <body>
+<div data-hearth-player></div>
   <a class="mh-help-tab" href="help-menus.html" aria-label="help"><span class="mh-help-band"><span class="mh-help-onband">help</span></span></a>
 
   <div class="sheet">
@@ -180,5 +182,7 @@
   tryDay(0);
 })();
 </script>
+<script type="module" src="./hearth-adapter.mjs" data-hearth-family="menu"></script>
+<script type="module" src="./shared/narration.mjs"></script>
 </body>
 </html>
