@@ -99,6 +99,16 @@
     color:#4a2a0e;white-space:nowrap;
   }
 </style>
+<link rel="stylesheet" href="shared/narration.css">
+<script type="module" src="shared/narration.mjs"></script>
+<style>
+.menu-narration {margin:0 0 1rem;padding:.75rem 1rem;background:#f7f0df;border:1px solid var(--line,#8f8068);border-radius:10px;color:var(--ink,#211e19)}
+.menu-narration h2 {font:700 1.12rem Georgia,serif;color:var(--wood-deep,#2f1a12);margin:.3rem 0 .4rem}
+.menu-narration p {margin:.35rem 0;line-height:1.45}
+.menu-narration ul {margin:.5rem 0;padding-left:1.2rem;line-height:1.4}
+.menu-narration ul li {margin:.2rem 0}
+.fixture-note {margin:.7rem 0;color:var(--muted,#6b6257);font-size:.86rem;line-height:1.4}
+</style>
 </head>
 <body>
   <a class="menu-back" href="admin-menu.html">&larr; Back</a>
@@ -110,20 +120,22 @@
     <h1>The Leanings</h1>
     <hr class="rule" />
     <p class="intro">The list of loves that Before the Hearth offers at its question <b>What do they love?</b> This page is on the Admin menu, and only you and Muggy change what is on it. Before the Hearth reads this page's record when it opens, and offers the loves that stand here.</p>
+    <div data-hearth-player></div>
+<section data-hearth-narrate="leanings-help" data-hearth-title="The Leanings help"><h2>The Leanings</h2><p>The list of loves that Before the Hearth offers at its question What do they love? This page allows the keeper to change the list. The list and its contents are not read aloud.</p></section>
 
-    <div id="status" class="status" role="status" aria-live="polite">Reading the leanings...</div>
+    <div id="status" class="status" role="status" aria-live="polite" data-hearth-private>Reading the leanings...</div>
 
     <section aria-labelledby="leanHeading">
       <h2 id="leanHeading">The loves</h2>
       <p class="small">Change a love's words, take a love out, or add a new one — then save. A love is a short term, at most 30 letters; it is kept in small letters, the way the character file carries it. The guest's own written-in loves are not on this list and are not kept here — a guest writes those on Before the Hearth itself, more than one, parted by commas.</p>
-      <div id="leanList"></div>
+      <div id="leanList" data-hearth-private></div>
       <p id="leanEmpty" class="empty" hidden>No loves stand on the list.</p>
-      <div class="actions">
+      <div class="actions" data-hearth-private>
         <button id="addBtn" type="button">Add a love</button>
       </div>
     </section>
 
-    <div class="actions">
+    <div class="actions" data-hearth-private>
       <button id="saveBtn" type="button">Save the leanings</button>
       <button id="reloadBtn" type="button">Read the record again</button>
     </div>

@@ -82,6 +82,16 @@
     color:#4a2a0e;white-space:nowrap;
   }
 </style>
+<link rel="stylesheet" href="shared/narration.css">
+<script type="module" src="shared/narration.mjs"></script>
+<style>
+.menu-narration {margin:0 0 1rem;padding:.75rem 1rem;background:#f7f0df;border:1px solid var(--line,#8f8068);border-radius:10px;color:var(--ink,#211e19)}
+.menu-narration h2 {font:700 1.12rem Georgia,serif;color:var(--wood-deep,#2f1a12);margin:.3rem 0 .4rem}
+.menu-narration p {margin:.35rem 0;line-height:1.45}
+.menu-narration ul {margin:.5rem 0;padding-left:1.2rem;line-height:1.4}
+.menu-narration ul li {margin:.2rem 0}
+.fixture-note {margin:.7rem 0;color:var(--muted,#6b6257);font-size:.86rem;line-height:1.4}
+</style>
 </head>
 <body>
   <a class="mh-help-tab" href="help-menus.html" aria-label="help"><span class="mh-help-band"><span class="mh-help-onband">help</span></span></a>
@@ -93,7 +103,17 @@
       <h1>Locals Menu</h1>
       <hr class="rule" />
       <p class="sub">For our neighbors — the town and the holds</p>
-      <nav>
+      <div data-hearth-player></div>
+<section class="menu-narration" data-hearth-narrate="locals-menu-guide" data-hearth-title="Locals Menu choices">
+  <h2>Locals Menu choices</h2><p>Here are the doors open to our neighbors in the town and the holds.</p><ul><li><strong>The Steward’s Ledger.</strong> Public meetings of the Hold.</li>
+<li><strong>The Morning Scroll.</strong> Today’s paper.</li>
+<li><strong>Trails and Finds in the Holds.</strong> Trails, parks and painted wonders of the holds.</li>
+<li><strong>Yard &amp; Estate Sales.</strong> This week’s sheet.</li>
+<li><strong>The Gilded Pages of the Holds.</strong> Business directory.</li>
+<li><strong>Mogollon’s Hearth.</strong> Build page &amp; prop inventory.</li>
+<li id="narrated-return-admin" hidden><strong>Return to Admin Menu.</strong> Back to the keeper’s menu.</li></ul>
+</section>
+      <nav data-hearth-exclude>
         <a class="btn" href="https://morning-scroll-53x.pages.dev/stewards-ledger.html?from=locals">
           <span class="t">The Steward&rsquo;s Ledger</span><span class="d">Public meetings of the Hold</span>
         </a>
@@ -125,6 +145,7 @@
   // (?from=admin) in the address. The guests' plain road never shows it.
   if (new URLSearchParams(window.location.search).get("from") === "admin") {
     document.getElementById("return-admin").hidden = false;
+    document.getElementById("narrated-return-admin").hidden = false;
   }
 </script>
 <script>

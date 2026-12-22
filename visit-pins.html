@@ -141,6 +141,16 @@
     color:#4a2a0e;white-space:nowrap;
   }
 </style>
+<link rel="stylesheet" href="shared/narration.css">
+<script type="module" src="shared/narration.mjs"></script>
+<style>
+.menu-narration {margin:0 0 1rem;padding:.75rem 1rem;background:#f7f0df;border:1px solid var(--line,#8f8068);border-radius:10px;color:var(--ink,#211e19)}
+.menu-narration h2 {font:700 1.12rem Georgia,serif;color:var(--wood-deep,#2f1a12);margin:.3rem 0 .4rem}
+.menu-narration p {margin:.35rem 0;line-height:1.45}
+.menu-narration ul {margin:.5rem 0;padding-left:1.2rem;line-height:1.4}
+.menu-narration ul li {margin:.2rem 0}
+.fixture-note {margin:.7rem 0;color:var(--muted,#6b6257);font-size:.86rem;line-height:1.4}
+</style>
 </head>
 <body>
   <a class="menu-back" href="admin-menu.html">&larr; Back</a>
@@ -152,24 +162,26 @@
     <h1>Visit PINs</h1>
     <hr class="rule" />
     <p class="intro">Find a guest's visit by its four-digit PIN. Open a visit to see the information stored for it, change any of its fields, or change its PIN when the guest has forgotten the old one. You can also make a new character record here, and take a record out whole.</p>
+    <div data-hearth-player></div>
+<section data-hearth-narrate="visit-pins-help" data-hearth-title="Visit PINs help"><h2>Visit PINs</h2><p>This page is for authorized keepers to look up a guest’s visit and manage visit information. Private visit records and PINs are not read aloud.</p></section>
 
-    <div id="status" class="status" role="status" aria-live="polite">Loading the PIN list...</div>
+    <div id="status" class="status" role="status" aria-live="polite" data-hearth-private>Loading the PIN list...</div>
     <button id="reloadBtn" type="button">Read the list again</button>
 
-    <div class="searchbox">
+    <div class="searchbox" data-hearth-private>
       <label for="search">Search by PIN, name, or arrival date</label>
       <input id="search" type="search" autocomplete="off" placeholder="Type a PIN, a name, or a date" />
     </div>
     <p id="count" class="count"></p>
     <section aria-labelledby="listHeading">
       <h2 id="listHeading">PINs in use</h2>
-      <div id="pinList" class="pin-list"></div>
+      <div id="pinList" class="pin-list" data-hearth-private></div>
     </section>
 
     <section aria-labelledby="createHeading">
       <h2 id="createHeading">Make a new character record</h2>
       <p class="small">Fill in the record and press <strong>Create record</strong>. The record is saved the same way the character page saves it, so the guest can fetch it with the PIN on any device. The character name, the Government name, the arrival date, and the PIN must stand; the rest can be filled in now or edited later.</p>
-      <div class="form-grid">
+      <div class="form-grid" data-hearth-private>
         <label for="cName">Character name
           <input id="cName" type="text" autocomplete="off" />
         </label>
@@ -218,14 +230,14 @@
       <p id="createStatus" class="small" role="status" aria-live="polite"></p>
     </section>
 
-    <section id="detail" class="detail" hidden aria-labelledby="detailHeading">
+    <section id="detail" class="detail" hidden aria-labelledby="detailHeading" data-hearth-private>
       <h2 id="detailHeading">Visit information</h2>
-      <div id="detailBody"></div>
+      <div id="detailBody" data-hearth-private></div>
 
-      <div class="change-box">
+      <div class="change-box" data-hearth-private>
         <h3>Edit this record</h3>
         <p>Change any of these fields and press <strong>Save changes</strong>. The fields stand on the book character — in a one-character record, that is the character itself. Everything else stored in the visit (picks, days, quests, story pieces) is left as it stands. Changing the arrival date also moves the visit's start, and Day 1's date when Day 1 still stands on the old date.</p>
-        <div class="form-grid">
+        <div class="form-grid" data-hearth-private>
           <label for="eName">Character name
             <input id="eName" type="text" autocomplete="off" />
           </label>
@@ -271,11 +283,11 @@
         <p id="editStatus" class="small" role="status" aria-live="polite"></p>
       </div>
 
-      <div class="change-box warning">
+      <div class="change-box warning" data-hearth-private>
         <h3>Change this visit's PIN</h3>
         <p>Use this when a guest has forgotten the PIN. Type a new four-digit PIN and press <strong>Change PIN</strong>.</p>
         <p><strong>After a change:</strong> the old PIN will no longer fetch this visit, because the PIN list no longer names it. The old visit file itself remains in the repository, unfetchable.</p>
-        <div class="change-grid">
+        <div class="change-grid" data-hearth-private>
           <label for="newPin">New four-digit PIN
             <input id="newPin" type="text" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="1234" />
           </label>
@@ -283,7 +295,7 @@
         </div>
         <p id="changeStatus" class="small" role="status" aria-live="polite"></p>
       </div>
-      <div class="change-box warning">
+      <div class="change-box warning" data-hearth-private>
         <h3>Delete this record</h3>
         <p>This takes the record out whole: the PIN leaves the list and the visit file is removed from the repository. <strong>This cannot be undone.</strong> The button asks twice — press it once, read the check, then press it again to delete.</p>
         <button id="deleteBtn" class="danger" type="button">Delete this record</button>
