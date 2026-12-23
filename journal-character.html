@@ -350,6 +350,10 @@
 
 <script>
 (function(){
+  /* This page is tied to a character: the shared player follows the
+     character rule for its default voice here, not the random roll
+     every other page gets (Clay's design, 2026-12-22). */
+  window.hearthCharacterPage = true;
   /* ---------- THE ERROR ROUTINE (Clay's standard, 2026-12-13) ----------
      This routine stands in this program from the start, and every
      road runs through it. Its aim: mitigate any abnormal end; an
