@@ -1127,7 +1127,7 @@
     if (!total) {
       h += '<p class="empty">No stops picked yet.</p>' +
         '<p class="empty">Turn to <a href="https://gilded-pages.pages.dev/">the Gilded Pages</a> or ' +
-        '<a href="https://claypnw.github.io/test-stand/trails-and-finds.html">Trails and Finds</a> and tap \u201CAdd to my Journal\u201D beside a place\u2019s name.</p>';
+        '<a href="trails-and-finds.html">Trails and Finds</a> and tap \u201CAdd to my Journal\u201D beside a place\u2019s name.</p>';
     } else {
       var items = days[curDay] || [];
       var q = questOf(curDay);
@@ -1188,8 +1188,13 @@
         h += "</div>";
       });
       var road = roadOrder(items);
+      /* the map is Google Maps, not a drawn in-page map (settled
+         design; the Leaflet drawing code came out 2026-12-14 and
+         its failure notice was left standing as this box's words —
+         the false-failure fix, 2026-12-22): the box now says only
+         what stands, that the road stands in the button below */
       if (road.length) {
-        h += '<div class="mapbox mapnone"><p class="mapnone">The map could not be drawn — the day\u2019s stops stand in the list above, and its road stands in the Google Maps button below.</p></div>';
+        h += '<div class="mapbox mapnone"><p class="mapnone">The day\u2019s stops stand in the list above, and its road stands in the Google Maps button below.</p></div>';
       } else if (items.length) {
         h += '<div class="mapbox mapnone"><p class="mapnone">No stop on this day carries a point, so no road is drawn upon the map. The day\u2019s stops stand in its words above.</p></div>';
       }
