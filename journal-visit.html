@@ -556,7 +556,25 @@
     var byName = {};
     if(stops){
       for(var i = 0; i < stops.length; i++){
-        if(stops[i].source === "trails") byName[normName(stops[i].name)] = stops[i];
+        if(stops[i].source !== "trails") continue;
+        byName[normName(stops[i].name)] = stops[i];
+        /* A stop may also answer to another card's name (its "aka" list):
+           the Payson OHV card stands for the South Pine staging area, the
+           staging area whose point the card itself prints. A name already
+           claimed by a stop's own name is never taken over. */
+        var aka = stops[i].aka || [];
+        for(var k = 0; k < aka.length; k++){
+          var ak = normName(aka[k]);
+          if(!byName[ak]) byName[ak] = stops[i];
+        }
+      }
+      /* One card's place stands in the record under the Gilded side with
+         the very same name (the Payson Candle Factory): let an exact name
+         match join it, only where no Trails stop carries that name. */
+      for(var j = 0; j < stops.length; j++){
+        if(stops[j].source !== "gilded") continue;
+        var gk = normName(stops[j].name);
+        if(!byName[gk]) byName[gk] = stops[j];
       }
     }
     if(data.codes){
