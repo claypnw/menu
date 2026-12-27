@@ -286,9 +286,8 @@
   "use strict";
   var VISIT_KEY = "mhJournalVisit";
   var CHAR_KEY = "mhJournalCharacters";
-  var RECORD_REL = "stop-points.json";
   var RECORD_ABS = "https://claypnw.github.io/test-stand/stop-points.json";
-  var TRAILS_REL = "trails-data.json";
+  var TRAILS_INDEX_ABS = "https://claypnw.github.io/test-stand/trails-index.json";
   var TRAILS_ABS = "https://claypnw.github.io/test-stand/trails-data.json";
 
   /* ---------- THE ERROR ROUTINE (Clay's standard, 2026-12-13) ----------
@@ -551,13 +550,20 @@
   }
   function buildTrailsCodes(data){
     var map = {};
-    if(!data || !data.sections) return map;
+    if(!data) return map;
     var byName = {};
     if(stops){
       for(var i = 0; i < stops.length; i++){
         if(stops[i].source === "trails") byName[normName(stops[i].name)] = stops[i];
       }
     }
+    if(data.codes){
+      Object.keys(data.codes).forEach(function(code){
+        map[code] = { name: data.codes[code], stop: byName[normName(data.codes[code])] || null };
+      });
+      return map;
+    }
+    if(!data.sections) return map;
     data.sections.forEach(function(sec){
       (sec.cards || []).forEach(function(htmlStr){
         var nm = /<h3>([\s\S]*?)<\/h3>/.exec(htmlStr);
@@ -571,9 +577,9 @@
     return map;
   }
   function loadRecord(){
-    fetchJson(RECORD_REL, RECORD_ABS).then(function(data){
+    fetchJson(RECORD_ABS, RECORD_ABS).then(function(data){
       stops = (data && data.stops) ? data.stops : [];
-      fetchJson(TRAILS_REL, TRAILS_ABS).then(function(tdata){
+      fetchJson(TRAILS_INDEX_ABS, TRAILS_ABS).then(function(tdata){
         trailsCodes = buildTrailsCodes(tdata);
         trailsTried = true;
       }).catch(function(err){
