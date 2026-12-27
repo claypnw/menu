@@ -4,6 +4,8 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Mogollon's Hearth</title>
+<link rel="icon" type="image/png" sizes="32x32" href="hearth-icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="hearth-icon-192.png">
 <style>
   :root {
     --bg: #241a12; --paper: #f3eee3; --ink: #211e19; --muted: #6b6257;
@@ -88,24 +90,40 @@
       <hr class="rule" />
       <p class="sub">Your doors to everything</p>
       <nav>
-        <a class="btn" href="https://claypnw.github.io/morning-scroll/?from=front">
+        <a class="btn" id="front-scroll" href="https://morning-scroll-53x.pages.dev/?from=front">
           <span class="t">Morning Scroll</span><span class="d">Today&rsquo;s paper</span>
         </a>
-        <a class="btn" href="https://claypnw.github.io/morning-scroll/yard-sales.html?from=front">
+        <a class="btn" href="https://morning-scroll-53x.pages.dev/yard-sales.html?from=front">
           <span class="t">Yard &amp; Estate Sales</span><span class="d">This week&rsquo;s sheet</span>
         </a>
-        <a class="btn" href="https://claypnw.github.io/gilded-pages/?from=front">
+        <a class="btn" href="https://gilded-pages.pages.dev/?from=front">
           <span class="t">Gilded Pages</span><span class="d">Business directory</span>
         </a>
-        <a class="btn" href="https://claypnw.github.io/mogollon-s-hearth-build-page/?from=front">
+        <a class="btn" href="https://mogollon-s-hearth-build-page.pages.dev/?from=front">
           <span class="t">Mogollon&rsquo;s Hearth</span><span class="d">Build page &amp; prop inventory</span>
         </a>
-        <a class="btn" href="https://claypnw.github.io/morning-scroll/stewards-ledger.html?from=front">
+        <a class="btn" href="https://morning-scroll-53x.pages.dev/stewards-ledger.html?from=front">
           <span class="t">The Steward&rsquo;s Ledger</span><span class="d">Public meetings of the Hold</span>
         </a>
       </nav>
     </div>
   </div>
   <footer>Where the Rim touches the Sky &middot; opens in your browser, no apps needed</footer>
+
+<script>
+  (function () {
+    try {
+      var d = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'America/Phoenix', year: 'numeric',
+        month: '2-digit', day: '2-digit'
+      }).format(new Date());
+      var a = document.getElementById('front-scroll');
+      if (a) {
+        a.href = 'https://morning-scroll-53x.pages.dev/edition-' +
+          d + '.html?from=front';
+      }
+    } catch (e) {}
+  })();
+</script>
 </body>
 </html>
